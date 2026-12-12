@@ -1,0 +1,191 @@
+<!doctype html>
+<!--
+  Projeto do MotionMaker. Este arquivo É o vídeo: cada cena é uma camada de tela cheia, e a animação é a linha do tempo
+  do script no fim. O motor de render tira os quadros daqui.
+
+  Regras deste arquivo (a skill confere):
+  - As tabelas T (tempos), CENAS e SONS ficam no começo do script e são lidas pelos scripts da skill.
+    Mude um tempo em T e a prancha e os sons acompanham.
+  - Cada cena tem dois invólucros: #cN (as trocas mexem nele) e #cN-in (a deriva mexe nele).
+    S.cenas() deixa só a primeira visível; cada S.troca() mostra a que entra e esconde a que sai.
+  - Marca, fontes e sons são escritos pelos scripts entre as marcas "marca:inicio", "fontes:inicio" e "sons:inicio".
+  - O conteúdo abaixo é um exemplo que funciona. Troque tudo pelo roteiro aprovado.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>motionmaker</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/estudio/acabamento.js"></script>
+<script src="assets/estudio/efeitos.js"></script>
+<script src="assets/estudio/estudio.js"></script>
+<style>
+  /* fontes:inicio */
+  /* fontes:fim */
+
+  /* marca:inicio */
+  :root {
+    --fundo: #0E1A1F; --tinta: #F2EFE8; --destaque: #FF5C39; --apoio: #1F3A44; --suave: #9DB0B6;
+    --fonte-titulo: "Archivo Black", sans-serif; --fonte-texto: "Montserrat", sans-serif;
+  }
+  /* marca:fim */
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--fundo); }
+  #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--tinta); background: var(--fundo);
+          font-family: var(--fonte-texto); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+  .camada { position: absolute; inset: 0; }
+  .cena { position: absolute; inset: 0; }
+  .cena-in { position: absolute; inset: 0; transform-origin: 50% 45%; }
+
+  /* fundo com um ponto de luz (o olho vai para onde está a luz) */
+  #fundo { background:
+      radial-gradient(ellipse 70% 42% at 50% 40%, color-mix(in srgb, var(--apoio) 70%, transparent) 0%, transparent 70%),
+      radial-gradient(ellipse 120% 80% at 50% 110%, color-mix(in srgb, var(--destaque) 14%, transparent) 0%, transparent 60%),
+      var(--fundo); }
+
+  /* tipografia: títulos grandes e fechados, texto de apoio menor; nunca abaixo de 28 px */
+  .rotulo { font-family: var(--fonte-texto); font-weight: 700; font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--suave); }
+  .titulo { font-family: var(--fonte-titulo); font-weight: 400; font-size: 108px; line-height: 1; letter-spacing: -0.02em; }
+  .texto { font-family: var(--fonte-texto); font-weight: 600; font-size: 46px; line-height: 1.2; }
+  .numero { font-family: var(--fonte-titulo); font-size: 132px; line-height: 1; letter-spacing: -0.03em; color: var(--destaque); }
+
+  /* área segura do vertical (Reels, TikTok e Shorts ao mesmo tempo), já com folga para a câmera andar:
+     texto entre x 160 e 850 e y 300 e 840; abaixo de y 840, só até x 760 e y 1200. Grafismo sem texto vai a qualquer lugar. */
+  .bloco { position: absolute; left: 160px; right: 230px; }
+  .bloco-centro { position: absolute; left: 230px; right: 230px; text-align: center; }
+  .cartao { position: absolute; left: 160px; right: 230px; border-radius: 40px; overflow: hidden;
+            background: linear-gradient(160deg, color-mix(in srgb, var(--apoio) 92%, white 8%) 0%, var(--apoio) 100%);
+            border: 2px solid color-mix(in srgb, var(--tinta) 12%, transparent); }
+  .item { display: flex; align-items: center; gap: 24px; font-size: 42px; font-weight: 600; padding: 22px 0; }
+  .item svg { flex: none; width: 56px; height: 56px; color: var(--destaque); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="12" data-fps="30">
+  <div id="tremor" class="camada">
+    <div id="camT" class="camada">
+      <div id="cam" class="camada">
+        <div id="fundo" class="camada"></div>
+
+        <!-- Cena 1: abertura. O quadro 0 já mostra o rótulo e o traço: é a capa no celular. -->
+        <div id="c1" class="cena">
+          <div id="c1-in" class="cena-in">
+            <div class="bloco" style="top: 420px;" data-layout-allow-overlap>
+              <div id="c1-rotulo" class="rotulo">Exemplo do MotionMaker</div>
+              <div id="c1-traco" style="width: 120px; height: 8px; border-radius: 8px; background: var(--destaque); margin-top: 26px;"></div>
+              <div id="c1-titulo" class="titulo" style="margin-top: 34px;">Sua ideia vira</div>
+              <div id="c1-chave" class="titulo" style="color: var(--destaque);">vídeo</div>
+            </div>
+            <!-- grafismo sem texto: pode ocupar a parte de baixo, fora da área segura -->
+            <svg id="c1-orbita" class="camada" viewBox="0 0 1080 1920" fill="none" aria-hidden="true">
+              <circle cx="540" cy="1420" r="400" stroke="var(--tinta)" stroke-opacity="0.14" stroke-width="2" />
+              <circle cx="540" cy="1420" r="300" stroke="var(--destaque)" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="6 18" />
+            </svg>
+            <div id="c1-ponto" style="position: absolute; left: 526px; top: 1006px; width: 28px; height: 28px; border-radius: 50%; background: var(--destaque);"></div>
+          </div>
+        </div>
+
+        <!-- Cena 2: a prova -->
+        <div id="c2" class="cena">
+          <div id="c2-in" class="cena-in">
+            <div id="c2-cartao" class="cartao" style="top: 330px; padding: 52px;">
+              <div class="rotulo">Feito no seu computador</div>
+              <div id="c2-i1" class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Roteiro escrito</div>
+              <div id="c2-i2" class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cenas aprovadas</div>
+              <div id="c2-i3" class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vídeo pronto</div>
+              <div id="c2-num" class="numero" style="margin-top: 26px;">R$ 100</div>
+              <div class="texto" style="color: var(--suave); margin-top: 6px;">de crédito</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cena 3: fecho -->
+        <div id="c3" class="cena" style="background: var(--destaque); color: var(--fundo);">
+          <div id="c3-in" class="cena-in">
+            <div class="bloco-centro" style="top: 560px;">
+              <div id="c3-marca" class="titulo" style="font-size: 104px; line-height: 1.2;" data-layout-allow-overflow>Sua Marca</div>
+              <div id="c3-chamada" class="texto" style="margin-top: 40px;">sua frase de chamada aqui</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="luzes" class="camada"></div>
+
+  <!-- sons:inicio -->
+  <!-- sons:fim -->
+</div>
+
+<script>
+// TEMPOS (segundos). A prancha e os sons leem esta tabela: mude aqui e tudo acompanha.
+const T = { orbita: 0, titulo: 0.2, chave: 1.05, troca1: 3.6, itens: 4.0, numero: 4.8, troca2: 7.8, marca: 7.95, chamada: 8.9, fim: 12 };
+
+// CENAS: nome e janela de cada cena. "fim" é o instante em que a troca para a próxima começa.
+const CENAS = [
+  { nome: "Abertura", ini: 0, fim: 3.6 },
+  { nome: "Prova", ini: 3.6, fim: 7.8 },
+  { nome: "Fecho", ini: 7.8, fim: 12 }
+];
+
+// SONS: um som em cada movimento. "em" é um tempo de T (com ajuste) ou segundos.
+// Depois de mudar, rode: node <skill>/scripts/sons.mjs colocar <pasta do projeto>
+const SONS = [
+  { som: "sopro-curto", em: "titulo + 0.12" },
+  { som: "batida", em: "chave + 0.26" },
+  { som: "sopro", em: "troca1 + 0.2" },
+  { som: "estalo", em: "itens + 0.1" },
+  { som: "estalo", em: "itens + 0.24" },
+  { som: "estalo", em: "itens + 0.38" },
+  { som: "subida", em: "numero + 1.2", dur: 1.2 },
+  { som: "chicote", em: "troca2 + 0.14" },
+  { som: "grave", em: "marca + 0.35" },
+  { som: "brilho", em: "chamada + 0.1" }
+];
+
+document.fonts.ready.then(function () {
+  var S = Estudio.iniciar({ fps: 30 });
+  S.cenas(["#c1", "#c2", "#c3"]);
+  S.esconder(["#c1-titulo", "#c1-chave", "#c2-i1", "#c2-i2", "#c2-i3", "#c3-marca", "#c3-chamada"]);
+  S.textura("#c2-cartao");
+
+  // a câmera nunca para: tremor leve no filme inteiro e deriva dentro de cada cena
+  S.tremor(0, T.fim, 0.5);
+  S.deriva("#c1-in", 0, T.troca1 + 0.4, { escala: 1.06, y: -18 });
+  S.deriva("#c2-in", T.troca1, T.troca2 + 0.4, { escala: 1.04, y: -10 });
+  S.deriva("#c3-in", T.troca2, T.fim, { escala: 1.05, y: -14 });
+
+  // cena 1: a órbita se desenha e o ponto corre por ela; o título entra letra a letra
+  S.desenha("#c1-orbita", T.orbita, { dur: 1.4, passo: 0.2 });
+  gsap.set("#c1-ponto", { transformOrigin: "14px 414px" });   // gira em volta do centro da órbita
+  S.tl.fromTo("#c1-ponto", { rotation: -10 }, { rotation: 130, duration: T.troca1, ease: "sine.inOut", immediateRender: true }, 0);
+  S.entra("#c1-titulo", T.titulo, "foco");
+  S.entra("#c1-chave", T.chave, "bate", { dy: -120 });
+
+  // troca 1: zoom que atravessa
+  S.troca("#c1", "#c2", T.troca1, "zoom");
+
+  // cena 2: o cartão já está na cena que entra (a troca mostra algo, nunca uma tela vazia)
+  S.cascata(["#c2-i1", "#c2-i2", "#c2-i3"], T.itens, { y: 40, escala: 1, dur: 0.4, passo: 0.14 });
+  S.conta("#c2-num", T.numero, { de: 100, ate: 0, dur: 1.2, prefixo: "R$ " });
+  S.pulso("#c2-num", T.numero + 1.25, { escala: 1.1 });
+
+  // troca 2: chicote
+  S.troca("#c2", "#c3", T.troca2, "chicote");
+
+  // cena 3
+  S.entra("#c3-marca", T.marca, "sobe");
+  S.entra("#c3-chamada", T.chamada, "palavra");
+
+  // luz da marca, baixa, com clarão na virada final; grão leve no filme todo
+  var luz = S.luz(0, T.fim);
+  luz.clarao(S.tl, T.troca2 + 0.1, { pico: 0.35 });
+  S.grao(0, T.fim, 0.06);
+
+  S.fim();
+});
+</script>
+</body>
+</html>
