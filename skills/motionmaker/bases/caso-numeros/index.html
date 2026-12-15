@@ -84,10 +84,11 @@
           background: radial-gradient(ellipse at 50% 85%, #B8501F 0%, #7A2E14 35%, #3A160A 75%, #24100A 100%);
           box-shadow: 0 0 0 34px #8E4A2C, 0 0 0 42px rgba(0,0,0,0.35); }
   .giz { position: absolute; inset: -300px; background-color: #26332D;
-         background-image: radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.10), transparent 40%),
-                           radial-gradient(ellipse at 75% 70%, rgba(255,255,255,0.07), transparent 45%),
-                           linear-gradient(rgba(255,255,255,0.10) 3px, transparent 3px), linear-gradient(90deg, rgba(255,255,255,0.10) 3px, transparent 3px);
-         background-size: auto, auto, 90px 90px, 90px 90px; }
+         background-image: radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.16), transparent 40%),
+                           radial-gradient(ellipse at 75% 70%, rgba(255,255,255,0.12), transparent 45%),
+                           repeating-linear-gradient(-24deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 23px),
+                           linear-gradient(rgba(255,255,255,0.17) 4px, transparent 4px), linear-gradient(90deg, rgba(255,255,255,0.17) 4px, transparent 4px);
+         background-size: auto, auto, auto, 90px 90px, 90px 90px; }
   .moldura-topo { position: absolute; left: -300px; right: -300px; top: -300px; height: 500px;
                   background: repeating-linear-gradient(180deg, #6B4226 0 30px, #5C381F 30px 34px, #7A4C2C 34px 70px); box-shadow: inset 0 -22px 0 #855531; }
   .moldura { position: absolute; left: -300px; right: -300px; top: 1280px; bottom: -300px; background: #6B4226;
@@ -108,10 +109,14 @@
   .lixo-tampa { position: absolute; width: 256px; height: 36px; border-radius: 12px; background: #3B4842; transform-origin: 0% 100%; }
 
   /* [CONTEÚDO] o recibo (cena 2): papel branco com a borda de baixo picotada */
-  .recibo { position: absolute; left: 180px; top: 525px; width: 600px; height: 690px; background: #FFFDF7; color: var(--apoio);
-            padding: 44px 36px 0; box-shadow: 0 26px 0 rgba(0,0,0,0.18);
+  .recibo { position: absolute; left: 150px; top: 520px; width: 630px; height: 980px; background: #FFFDF7; color: var(--apoio);
+            padding: 48px 34px 0; box-shadow: 0 26px 0 rgba(0,0,0,0.18);
             clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
-  .recibo .lin { font-size: 54px; margin-bottom: 26px; }
+  .recibo .lin { font-size: 64px; margin-bottom: 22px; white-space: nowrap; }
+  /* [CONTEÚDO] o número do caso desenhado: um pão por unidade, no pé do recibo (enche o papel e se vê o 42) */
+  .grade { display: grid; grid-template-columns: repeat(7, 66px); gap: 16px 14px; margin-top: 30px; }
+  .grade .pao { position: relative; width: 66px; height: 38px; box-shadow: 0 5px 0 rgba(0,0,0,0.18); }
+  .grade .pao::after { background: repeating-linear-gradient(115deg, transparent 0 9px, rgba(255,236,190,0.85) 9px 13px); }
   .recibo .traco { height: 0; border-top: 8px dashed var(--apoio); margin: 10px 0 30px; opacity: 0.6; }
 
   /* [CONTEÚDO] o toldo da fachada (cena 5): listras e a borda em ondas */
@@ -120,6 +125,11 @@
   .toldo::after { content: ""; position: absolute; left: 0; right: 0; bottom: -44px; height: 46px;
                   background: radial-gradient(circle at 45px 0, var(--destaque) 44px, transparent 45px) 0 0 / 180px 46px,
                               radial-gradient(circle at 135px 0, var(--tinta) 44px, transparent 45px) 0 0 / 180px 46px; }
+  /* [CONTEÚDO] o cesto de vime do fecho (cena 5) */
+  .cesto { position: absolute; left: 0; right: 0; bottom: 0; height: 210px; clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+           background: repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0 8px, transparent 8px 34px),
+                       repeating-linear-gradient(180deg, #C98B45 0 22px, #A86A2E 22px 30px, #D9A05A 30px 52px); }
+  .cesto::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30px; background: #8A5424; }
   .placa { position: absolute; left: 170px; top: 360px; width: 680px; height: 150px; border-radius: 18px; background: #3A2118;
            border: 8px solid #6B4226; display: flex; align-items: center; justify-content: center; }
 </style>
@@ -135,30 +145,35 @@
              [CONTEÚDO] os pães indo para a lixeira e os textos. -->
         <div id="c1" class="cena">
           <div id="c1-in" class="cena-in">
-            <div class="azulejo" data-layout-allow-overflow></div>
-            <div class="balcao" data-layout-allow-overflow></div>
+            <!-- [LÓGICA] palco em três camadas (fundo, balcão, frente) para a paralaxe; o texto fica fora delas -->
+            <div id="c1-fundo" class="azulejo" data-layout-allow-overflow></div>
+            <div id="c1-balcao" class="balcao" style="top: 1440px;" data-layout-allow-overflow></div>
             <div class="luz"></div>
+            <!-- [LÓGICA] o número enche a coluna (uns 600 de 680 px) e para antes de x 780, por causa dos botões -->
             <div class="coluna">
               <div id="c1-t1" class="t100">Jogávamos</div>
               <div id="c1-t2" class="t100">fora</div>
-              <div id="c1-42" class="num d" style="font-size: 400px; margin-top: 6px; display: inline-block;">42</div>
+              <div id="c1-42" class="num d" style="font-size: 460px; margin-top: 10px; display: inline-block;">42</div>
             </div>
-            <div id="c1-dia" class="tx peca" style="left: 170px; top: 948px; font-size: 76px;">pães por dia</div>
-            <div class="assadeira" style="left: 150px; top: 1190px; width: 510px;"></div>
-            <div id="c1-a1" class="pao" style="left: 160px; top: 1112px;"></div>
-            <div id="c1-a2" class="pao" style="left: 310px; top: 1112px;"></div>
-            <div id="c1-a3" class="pao" style="left: 460px; top: 1112px;"></div>
-            <div id="c1-b1" class="pao" style="left: 230px; top: 1060px;"></div>
-            <div id="c1-b2" class="pao" style="left: 380px; top: 1060px;"></div>
-            <div id="c1-c1" class="pao" style="left: 305px; top: 1010px;"></div>
-            <div id="c1-nova" class="peca" style="left: 150px; top: 1000px; width: 510px; height: 200px;">
+            <div id="c1-dia" class="tx peca" style="left: 170px; top: 1010px; font-size: 80px;">pães por dia</div>
+            <!-- [LÓGICA] a ação mora abaixo do texto (y 1120 a 1490) e o caminho do arco não sobe além de y 1120 -->
+            <div id="c1-frente" class="camada">
+            <div id="c1-assadeira" class="assadeira" style="left: 150px; top: 1390px; width: 520px;"></div>
+            <div id="c1-a1" class="pao" style="left: 160px; top: 1312px;"></div>
+            <div id="c1-a2" class="pao" style="left: 310px; top: 1312px;"></div>
+            <div id="c1-a3" class="pao" style="left: 460px; top: 1312px;"></div>
+            <div id="c1-b1" class="pao" style="left: 230px; top: 1258px;"></div>
+            <div id="c1-b2" class="pao" style="left: 380px; top: 1258px;"></div>
+            <div id="c1-c1" class="pao" style="left: 305px; top: 1204px;"></div>
+            <div id="c1-nova" class="peca" style="left: 150px; top: 1200px; width: 510px; height: 200px;">
               <div class="pao" style="left: 10px; top: 112px;"></div><div class="pao" style="left: 160px; top: 112px;"></div>
               <div class="pao" style="left: 310px; top: 112px;"></div><div class="pao" style="left: 80px; top: 60px;"></div>
               <div class="pao" style="left: 230px; top: 60px;"></div><div class="pao" style="left: 155px; top: 10px;"></div>
             </div>
-            <div id="c1-tampa" class="lixo-tampa" style="left: 687px; top: 1090px;" data-layout-allow-overflow></div>
-            <div class="lixo-corpo" style="left: 700px; top: 1124px;" data-layout-allow-overflow></div>
-            <div id="c1-selo" class="selo" style="left: 200px; top: 1070px; font-size: 100px; transform: rotate(-8deg);">no lixo</div>
+            <div id="c1-corpo" class="lixo-corpo" style="left: 690px; top: 1170px; width: 280px; height: 320px;" data-layout-allow-overflow></div>
+            <div id="c1-tampa" class="lixo-tampa" style="left: 672px; top: 1134px; width: 316px;" data-layout-allow-overflow></div>
+            </div>
+            <div id="c1-selo" class="selo" style="left: 190px; top: 1230px; font-size: 110px;">no lixo</div>
           </div>
         </div>
 
@@ -166,8 +181,8 @@
              sobe a cada linha, como recibo saindo; o total conta e bate. [CONTEÚDO] o recibo e os valores. -->
         <div id="c2" class="cena">
           <div id="c2-in" class="cena-in">
-            <div class="kraft" data-layout-allow-overflow></div>
-            <div class="tampo" data-layout-allow-overflow></div>
+            <div id="c2-fundo" class="kraft" data-layout-allow-overflow></div>
+            <div id="c2-tampo" class="tampo" data-layout-allow-overflow></div>
             <div class="luz"></div>
             <div class="coluna" style="top: 340px;"><div id="c2-t" class="t100" style="font-size: 108px; white-space: nowrap; color: var(--tinta);">Fiz a conta</div></div>
             <div id="c2-recibo" class="recibo">
@@ -176,7 +191,8 @@
               <div id="c2-l3" class="tx lin">× 30 dias</div>
               <div id="c2-traco" class="traco"></div>
               <div id="c2-total" class="num" style="font-size: 104px; color: var(--fundo); display: inline-block;">R$ 1.260</div>
-              <div id="c2-mes" class="tx" style="font-size: 54px; margin-top: 18px;">por mês, no lixo</div>
+              <div id="c2-mes" class="tx" style="font-size: 60px; margin-top: 18px; white-space: nowrap;">por mês, no lixo</div>
+              <div id="c2-grade" class="grade"><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div><div class="pao"></div></div>
             </div>
           </div>
         </div>
@@ -186,27 +202,27 @@
         <div id="c3" class="cena">
           <div id="c3-in" class="cena-in">
             <div class="forno" data-layout-allow-overflow></div>
-            <div class="brasa" data-layout-allow-overflow></div>
-            <div class="boca" data-layout-allow-overflow></div>
+            <div class="brasa" style="top: 1300px;" data-layout-allow-overflow></div>
+            <div class="boca" style="top: 600px; height: 900px;" data-layout-allow-overflow></div>
             <div class="coluna">
               <div id="c3-velho" data-layout-allow-occlusion class="tx pilula" style="font-size: 72px;"><span>Tudo às 5h</span></div>
               <div id="c3-t" class="t100" style="margin-top: 36px;">Agora,<br><span class="d">em 3 vezes</span></div>
             </div>
             <div id="c3-novo" class="tx peca d" style="left: 170px; top: 405px; font-size: 64px;">Quente o dia todo</div>
-            <div id="c3-r1" class="peca" style="left: 170px; top: 760px; width: 610px; height: 150px;">
-              <div class="num" style="position: absolute; left: 0; top: 30px; font-size: 96px;">6h</div>
-              <div class="assadeira" style="left: 190px; top: 96px; width: 420px;"></div>
-              <div class="pao p" style="left: 205px; top: 36px;"></div><div class="pao p" style="left: 340px; top: 36px;"></div><div class="pao p" style="left: 475px; top: 36px;"></div>
+            <div id="c3-r1" class="peca" style="left: 170px; top: 760px; width: 610px; height: 200px;">
+              <div class="num" style="position: absolute; left: 0; top: 50px; font-size: 112px;">6h</div>
+              <div class="assadeira" style="left: 200px; top: 140px; width: 410px;"></div>
+              <div class="pao" style="left: 205px; top: 64px;"></div><div class="pao" style="left: 335px; top: 64px;"></div><div class="pao" style="left: 455px; top: 64px;"></div>
             </div>
-            <div id="c3-r2" class="peca" style="left: 170px; top: 920px; width: 610px; height: 150px;">
-              <div class="num" style="position: absolute; left: 0; top: 30px; font-size: 96px;">11h</div>
-              <div class="assadeira" style="left: 190px; top: 96px; width: 420px;"></div>
-              <div class="pao p" style="left: 205px; top: 36px;"></div><div class="pao p" style="left: 340px; top: 36px;"></div><div class="pao p" style="left: 475px; top: 36px;"></div>
+            <div id="c3-r2" class="peca" style="left: 170px; top: 990px; width: 610px; height: 200px;">
+              <div class="num" style="position: absolute; left: 0; top: 50px; font-size: 112px;">11h</div>
+              <div class="assadeira" style="left: 200px; top: 140px; width: 410px;"></div>
+              <div class="pao" style="left: 205px; top: 64px;"></div><div class="pao" style="left: 335px; top: 64px;"></div><div class="pao" style="left: 455px; top: 64px;"></div>
             </div>
-            <div id="c3-r3" class="peca" style="left: 170px; top: 1080px; width: 610px; height: 150px;">
-              <div class="num" style="position: absolute; left: 0; top: 30px; font-size: 96px;">16h</div>
-              <div class="assadeira" style="left: 190px; top: 96px; width: 420px;"></div>
-              <div class="pao p" style="left: 205px; top: 36px;"></div><div class="pao p" style="left: 340px; top: 36px;"></div><div class="pao p" style="left: 475px; top: 36px;"></div>
+            <div id="c3-r3" class="peca" style="left: 170px; top: 1220px; width: 610px; height: 200px;">
+              <div class="num" style="position: absolute; left: 0; top: 50px; font-size: 112px;">16h</div>
+              <div class="assadeira" style="left: 200px; top: 140px; width: 410px;"></div>
+              <div class="pao" style="left: 205px; top: 64px;"></div><div class="pao" style="left: 335px; top: 64px;"></div><div class="pao" style="left: 455px; top: 64px;"></div>
             </div>
           </div>
         </div>
@@ -217,18 +233,24 @@
         <div id="c4" class="cena">
           <div id="c4-in" class="cena-in">
             <div class="giz" data-layout-allow-overflow></div>
-            <div class="moldura" data-layout-allow-overflow></div>
+            <div class="moldura" style="top: 1500px;" data-layout-allow-overflow></div>
             <div class="moldura-topo" data-layout-allow-overflow></div>
+            <!-- [CONTEÚDO] rabiscos de giz: pães desenhados no canto e a seta que desce junto da barra que encolhe -->
+            <svg id="c4-giz" class="peca" style="left: 0; top: 0; width: 1080px; height: 1920px;" viewBox="0 0 1080 1920" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M770 470 q60 -46 120 0 q-60 40 -120 0 z M800 462 l14 -16 M830 462 l14 -16 M860 462 l12 -14"/>
+              <path d="M790 585 q55 -42 110 0 q-55 36 -110 0 z M818 578 l12 -14 M846 578 l12 -14"/>
+              <path id="c4-seta" d="M790 820 C 830 960, 760 1100, 800 1270 M766 1236 L800 1272 L832 1232"/>
+            </svg>
             <div id="c4-t" class="coluna"><div class="t100">Um mês</div><div class="t100 d">depois</div></div>
             <div id="c4-v1" data-layout-allow-occlusion class="num peca" style="left: 190px; top: 390px; font-size: 110px;"><span>R$ 1.260</span></div>
             <div id="c4-v2" class="num peca d" style="left: 190px; top: 520px; font-size: 130px;">R$ 180</div>
-            <div id="c4-ba" class="peca" style="left: 200px; top: 745px; width: 200px; height: 415px; border-radius: 16px 16px 0 0; background: var(--tinta);"></div>
-            <div id="c4-bd" class="peca" style="left: 480px; top: 745px; width: 200px; height: 415px; border-radius: 16px 16px 0 0; background: var(--destaque);"></div>
-            <div id="c4-na" class="num peca" style="left: 200px; top: 640px; width: 200px; text-align: center; font-size: 110px;">42</div>
-            <div id="c4-nd" data-layout-allow-occlusion class="num peca" style="left: 480px; top: 640px; width: 200px; text-align: center; font-size: 110px;"><span>42</span></div>
-            <div id="c4-n6" class="num peca d" style="left: 480px; top: 960px; width: 200px; text-align: center; font-size: 140px;">6</div>
-            <div id="c4-la" class="tx peca" style="left: 200px; top: 1105px; width: 200px; text-align: center; font-size: 44px; color: var(--apoio);">antes</div>
-            <div id="c4-ld" class="tx peca" style="left: 480px; top: 1105px; width: 200px; text-align: center; font-size: 44px; color: var(--apoio);">depois</div>
+            <div id="c4-ba" class="peca" style="left: 190px; top: 770px; width: 230px; height: 620px; border-radius: 16px 16px 0 0; background: var(--tinta);"></div>
+            <div id="c4-bd" class="peca" style="left: 480px; top: 770px; width: 230px; height: 620px; border-radius: 16px 16px 0 0; background: var(--destaque);"></div>
+            <div id="c4-na" class="num peca" style="left: 190px; top: 650px; width: 230px; text-align: center; font-size: 120px;">42</div>
+            <div id="c4-nd" data-layout-allow-occlusion class="num peca" style="left: 480px; top: 650px; width: 230px; text-align: center; font-size: 120px;"><span>42</span></div>
+            <div id="c4-n6" class="num peca d" style="left: 480px; top: 1150px; width: 230px; text-align: center; font-size: 160px;">6</div>
+            <div id="c4-la" class="tx peca" style="left: 190px; top: 1330px; width: 230px; text-align: center; font-size: 48px; color: var(--apoio);">antes</div>
+            <div id="c4-ld" class="tx peca" style="left: 480px; top: 1330px; width: 230px; text-align: center; font-size: 48px; color: var(--apoio);">depois</div>
           </div>
         </div>
 
@@ -236,19 +258,21 @@
              chamada diz o que o cliente encontra lá. [CONTEÚDO] o toldo, a placa e a chamada. -->
         <div id="c5" class="cena">
           <div id="c5-in" class="cena-in">
-            <div class="azulejo" data-layout-allow-overflow></div>
-            <div class="balcao" style="top: 1320px;" data-layout-allow-overflow></div>
+            <div id="c5-fundo" class="azulejo" data-layout-allow-overflow></div>
+            <div id="c5-balcao" class="balcao" style="top: 1430px;" data-layout-allow-overflow></div>
             <div class="luz"></div>
             <div id="c5-toldo" class="toldo" data-layout-allow-overflow></div>
             <div id="c5-placa" class="placa"><div class="num" style="font-size: 56px; color: var(--tinta);">Forno da Esquina</div></div>
             <div id="c5-ganho" class="num peca d" style="left: 170px; top: 540px; font-size: 140px;">R$ 0</div>
             <div id="c5-mais" class="tx peca" style="left: 170px; top: 690px; font-size: 68px; width: 680px;">a mais no caixa, todo mês</div>
-            <div id="c5-cham" class="peca" style="left: 170px; top: 880px; padding: 18px 40px 26px; border-radius: 28px; background: var(--destaque); color: var(--apoio); transform: rotate(-3deg);">
+            <div id="c5-cham" class="peca" style="left: 170px; top: 880px; padding: 18px 40px 26px; border-radius: 28px; background: var(--destaque); color: var(--apoio);">
               <div class="num" style="font-size: 72px; line-height: 1.12;">Pão quente</div>
               <div class="num" style="font-size: 72px; line-height: 1.12;">até as 19h</div>
             </div>
-            <div id="c5-cesta" class="peca" style="left: 300px; top: 1250px; width: 500px; height: 120px;" data-layout-allow-overflow>
-              <div class="pao" style="left: 0; top: 20px;"></div><div class="pao" style="left: 170px; top: 0;"></div><div class="pao" style="left: 340px; top: 20px;"></div>
+            <div id="c5-cesta" class="peca" style="left: 230px; top: 1140px; width: 560px; height: 340px;" data-layout-allow-overflow>
+              <div class="pao" style="left: 40px; top: 60px;"></div><div class="pao" style="left: 205px; top: 40px;"></div><div class="pao" style="left: 370px; top: 60px;"></div>
+              <div class="pao" style="left: 120px; top: 10px; transform: rotate(-12deg);"></div><div class="pao" style="left: 290px; top: 4px; transform: rotate(10deg);"></div>
+              <div class="cesto"></div>
             </div>
           </div>
         </div>
@@ -307,6 +331,7 @@ const SONS = [
   { som: "toque", em: "r3 + 0.15" },
   { som: "brilho", em: "novo3 + 0.1" },
   { som: "toque", em: "pulsa + 0.15" },
+  { som: "pulo", em: "pulsa + 0.1" },
   { som: "chicote", em: "troca3 + 0.12" },
   { som: "subida", em: "bd + 0.3" },
   { som: "grave", em: "encolhe + 0.1" },
@@ -334,28 +359,36 @@ document.fonts.ready.then(function () {
   // [LÓGICA] câmera: a cena anda até 1,04 e o empurrão soma 1,03. Mais que isso leva o texto para fora da área segura.
 
   // ---- Cena 1 · o prejuízo [LÓGICA: o prejuízo em ação a cada batida; o número cresce; o selo dá o nome]
-  // [CONTEÚDO] cada pão: o quanto anda até a boca da lixeira (x 740, y 1160).
-  function joga(sel, t, left, top) { S.arco(sel, t, 0.48, { x: 0, y: 0 }, { x: 740 - left, y: 1160 - top, s: 0.8, r: 150 }, { altura: 20 }); S.tl.set(sel, { opacity: 0 }, t + 0.5); }
+  // [CONTEÚDO] cada pão: o quanto anda até a boca da lixeira (x 770, y 1150). [LÓGICA] o arco sai de baixo e o alto
+  // dele (y 1120) fica abaixo do texto: o objeto jogado nunca passa por cima da letra.
+  function joga(sel, t, left, top) { S.arco(sel, t, 0.48, { x: 0, y: 0 }, { x: 770 - left, y: 1150 - top, s: 0.8, r: 150 }, { altura: 20 }); S.tl.set(sel, { opacity: 0 }, t + 0.5); }
   S.deriva("#c1-in", 0, T.troca1 + 0.4, { de: 1.0, escala: 1.04, y: -16 });
-  S.salta("#c1-tampa", T.p1 - 0.1, { rotation: -38 }, { dur: 0.3 });
+  // [LÓGICA] profundidade: o fundo anda ao contrário, o balcão e a frente andam mais; o que pousa tem sombra.
+  S.paralaxe([["#c1-fundo", -0.6], ["#c1-balcao", 0.4], ["#c1-frente", 0.8]], 0, T.troca1 + 0.4, { x: -30, y: -14 });
+  S.sombra("#c1-corpo", { largura: 1.0, forca: 0.5 });
+  S.sombra("#c1-assadeira", { largura: 0.95 });
+  S.salta("#c1-tampa", T.p1 - 0.1, { rotation: -25 }, { dur: 0.3 });
   joga("#c1-a3", T.p1, 460, 1112); joga("#c1-b2", T.p1 + 0.07, 380, 1060); joga("#c1-c1", T.p1 + 0.14, 305, 1010);
   S.chega("#c1-dia", T.dia, { de: { x: -160, scale: 0.9 } });
   S.salta("#c1-42", T.dia, { scale: 1.08, transformOrigin: "0% 50%" });
   joga("#c1-a1", T.p2, 160, 1112); joga("#c1-a2", T.p2 + 0.07, 310, 1112); joga("#c1-b1", T.p2 + 0.14, 230, 1060);
-  S.chega("#c1-nova", T.nova, { de: { y: -520, scale: 1.1 }, dur: 0.4 });
-  S.arco("#c1-nova", T.p3, 0.5, { x: 0, y: 0 }, { x: 410, y: 160, s: 0.45, r: 30 }, { altura: 20 });
+  // [LÓGICA] a fornada nova entra pelo lado, no balcão (cair de cima passaria pelo número)
+  S.chega("#c1-nova", T.nova, { de: { x: -720, scale: 1 }, dur: 0.4 });
+  S.arco("#c1-nova", T.p3, 0.5, { x: 0, y: 0 }, { x: 425, y: -100, s: 0.45, r: 30 }, { altura: 0 });
   S.tl.set("#c1-nova", { opacity: 0 }, T.p3 + 0.52);
   S.salta("#c1-tampa", T.selo - 0.05, { rotation: 0 }, { dur: 0.25 });
-  S.chega("#c1-selo", T.selo, { de: { scale: 1.7 }, dur: 0.24 });
-  S.impacto(T.selo + 0.12, 0.9);
+  S.carimbo("#c1-selo", T.selo - 0.14);   // bate em selo + 0,12, junto do som de carimbo
   S.empurrao(T.selo + 0.15, { escala: 1.03, origem: "50% 40%" });
 
   S.troca("#c1", "#c2", T.troca1, "chicote");
 
   // ---- Cena 2 · a conta [LÓGICA: o papel chega com o título; uma linha por batida e o papel sobe junto]
   S.deriva("#c2-in", T.troca1, T.troca2 + 0.4, { de: 1.04, escala: 1.0, y: 10, giro: -1 });
+  S.paralaxe([["#c2-fundo", -0.5], ["#c2-tampo", 0.6]], T.troca1, T.troca2 + 0.4, { x: 24, y: -16 });
   S.chega("#c2-recibo", T.troca1 + 0.05, { de: { y: 500, scale: 1 }, dur: 0.45 });
   S.chega("#c2-l1", T.l1, { de: { x: -140, scale: 1 } });
+  // [CONTEÚDO] o número desenhado: os 42 pães caem no pé do recibo junto da linha que diz 42
+  S.tl.fromTo("#c2-grade .pao", { opacity: 0, scale: 0, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "back.out(2)", stagger: 0.008, immediateRender: false }, T.l1 + 0.1);
   S.salta("#c2-recibo", T.l1, { y: -6 }, { dur: 0.35 });
   S.chega("#c2-l2", T.l2, { de: { x: -140, scale: 1 } });
   S.salta("#c2-recibo", T.l2, { y: -12 }, { dur: 0.35 });
@@ -367,6 +400,8 @@ document.fonts.ready.then(function () {
   S.entra("#c2-mes", T.mes, "sobe");
   S.salta("#c2-recibo", T.amassa, { y: -18, scale: 1.02, transformOrigin: "50% 100%" }, { dur: 0.4 });
   S.circular("#c2-total", T.amassa + 0.1);
+  // [CONTEÚDO] e os 42 apagam: foram para o lixo
+  S.tl.to("#c2-grade .pao", { opacity: 0.22, y: 14, filter: "grayscale(1)", duration: 0.2, stagger: { each: 0.006, from: "end" } }, T.amassa);
   S.empurrao(T.amassa + 0.05, { escala: 1.03, origem: "50% 60%" });
 
   S.troca("#c2", "#c3", T.troca2, "empurra");
@@ -382,19 +417,24 @@ document.fonts.ready.then(function () {
   S.sai("#c3-velho", T.novo3, "acelera");
   S.entra("#c3-novo", T.novo3 + 0.1, "sobe");
   S.salta(["#c3-r1", "#c3-r2", "#c3-r3"], T.pulsa, { scale: 1.06, transformOrigin: "0% 50%" }, { dur: 0.4 });
-  S.anel(T.pulsa + 0.15, "#c3-r2", { tam: 320 });
+  S.anel(T.pulsa + 0.15, "#c3-r2", { tam: 400 });
+  // [LÓGICA] ninguém fica 1 s parado: na batida seguinte a fornada pula (cada assadeira na sua vez) e a câmera aproxima
+  S.tl.to("#c3-r1 .pao, #c3-r2 .pao, #c3-r3 .pao", { y: -46, rotation: 8, duration: 0.18, ease: "power2.out", stagger: 0.03, yoyo: true, repeat: 1 }, T.pulsa);
+  S.empurrao(T.pulsa + 0.35, { escala: 1.03, origem: "50% 60%" });
 
   S.troca("#c3", "#c4", T.troca3, "chicote");
 
   // ---- Cena 4 · a comparação [LÓGICA: começam iguais; o depois encolhe; o número velho riscado, o novo bate;
   //      o dinheiro por último]
   S.deriva("#c4-in", T.troca3, T.troca4 + 0.4, { de: 1.04, escala: 1.0, y: 12 });
+  S.tl.set("#c4-seta", { strokeDasharray: 600, strokeDashoffset: 600 }, 0);
   S.barra("#c4-ba", T.troca3 + 0.1, { eixo: "y", dur: 0.45 });
   S.barra("#c4-bd", T.bd, { eixo: "y", dur: 0.4 });
   S.chega("#c4-nd", T.bd + 0.15, { de: { y: 80 } });
   S.tl.set("#c4-ld", { opacity: 1 }, T.bd + 0.2);
   S.salta("#c4-bd", T.encolhe, { scaleY: 6 / 42 }, { dur: 0.45 });
   S.risca("#c4-nd", T.encolhe + 0.05, { grossura: 12 });
+  S.tl.fromTo("#c4-seta", { strokeDasharray: 600, strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, T.encolhe);
   S.chega("#c4-n6", T.seis, { de: { y: -160, scale: 1.4 }, dur: 0.3 });
   S.impacto(T.seis + 0.12, 0.7);
   S.sai("#c4-t", T.velho, "acelera");
@@ -407,16 +447,20 @@ document.fonts.ready.then(function () {
 
   // ---- Cena 5 · o fecho [LÓGICA: o lugar cai na tela; o ganho conta; a chamada bate como carimbo; o objeto pula]
   S.deriva("#c5-in", T.troca4, T.fim, { de: 1.0, escala: 1.04, y: -12 });
-  S.chega("#c5-toldo", T.troca4 + 0.05, { de: { y: -360, scale: 1 }, dur: 0.4 });
-  S.chega("#c5-placa", T.troca4 + 0.3, { de: { y: -220, scale: 1.1 } });
+  S.paralaxe([["#c5-fundo", -0.6], ["#c5-balcao", 0.5]], T.troca4, T.fim, { x: -26, y: -12 });
+  var sombraCesta = S.sombra("#c5-cesta", { largura: 0.9, base: 0.99, em: T.troca4 + 0.3 });
+  // [LÓGICA] a cena chega cheia: toldo, placa e o objeto do negócio entram juntos com a troca
+  S.chega("#c5-toldo", T.troca4, { de: { y: -360, scale: 1 }, dur: 0.3 });
+  S.chega("#c5-placa", T.troca4 + 0.15, { de: { y: -220, scale: 1.1 } });
+  S.chega("#c5-cesta", T.troca4 + 0.1, { de: { y: 260, scale: 1 }, dur: 0.4 });
   S.conta("#c5-ganho", T.ganho, { de: 0, ate: 1080, dur: 0.5, prefixo: "R$ " });
   S.salta("#c5-ganho", T.ganho + 0.5, { scale: 1.08, transformOrigin: "0% 50%" }, { dur: 0.3 });
   S.entra("#c5-mais", T.mais, "palavra");
-  S.chega("#c5-cham", T.cham, { de: { scale: 1.6 }, dur: 0.24 });
-  S.impacto(T.cham + 0.12, 0.8);
-  S.chega("#c5-cesta", T.cesta, { de: { y: 220, scale: 1 }, dur: 0.4 });
+  S.carimbo("#c5-cham", T.cham - 0.14, { de: 2.0, giro: -10, para: -3, forca: 0.8 });
+  S.tl.to("#c5-cesta .pao", { y: -60, rotation: -10, duration: 0.18, ease: "power2.out", stagger: 0.04, yoyo: true, repeat: 1 }, T.cesta);
   S.salta("#c5-placa", T.balanca, { rotation: -2.5 }, { dur: 0.5 });
   S.salta("#c5-cesta", T.final, { y: -40 }, { dur: 0.4 });
+  sombraCesta.sobe(T.final, 0.4, 0.2);
   S.salta("#c5-ganho", T.final, { scale: 1.0 }, { dur: 0.4 });
 
   S.grao(0, T.fim, 0.06);

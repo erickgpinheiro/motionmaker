@@ -26,6 +26,16 @@ ilustração: troque inteiro pelo caso da pessoa. O que se aproveita é a ediç�
   (42 x 1,00 x 30 = 1.260; 6 x 1,00 x 30 = 180; 1.260 - 180 = 1.080). Quem vê faz a conta de cabeça.
 - **Cada cena num palco diferente** (parede e balcão, papel sobre o balcão, o forno, o quadro de giz, a fachada) e
   sem topo liso: o terço de cima sempre tem textura, madeira ou o objeto da cena.
+- **A tela inteira trabalha:** o número do caso enche a coluna (no exemplo, o 42 em 460 px ocupa uns 600 dos 680 px)
+  e o objeto da cena desce até y 1490 (lixeira e balcão, o recibo comprido, as barras altas, o cesto). Nada de
+  terço de baixo só com fundo. Abaixo de y 1500 entram só o chão e o fundo (ali ficam a legenda e os botões).
+- **O número também desenhado:** quando a conta diz "42 pães", os 42 aparecem (os pãezinhos no pé do recibo) e
+  apagam quando a conta diz "no lixo". A pessoa vê a quantidade, não só lê.
+- **Objeto em movimento nunca passa por cima da letra:** a ação mora abaixo do texto e o arco do que é jogado
+  (`S.arco`, `altura` pequena) não sobe além da linha de baixo do texto; o que entra no balcão entra pelo lado.
+- **Profundidade:** `S.paralaxe` com o fundo, o balcão e a frente em invólucros próprios (o texto fica fora deles) e
+  `S.sombra` sob o que pousa (a lixeira, a assadeira, o cesto, que sobe e a sombra encolhe). Selo e chamada batem
+  com `S.carimbo` (já leva o tranco; o som de carimbo vai no instante que ele devolve).
 - **Câmera:** a cena sempre anda (`S.deriva`) até 1,04, e o empurrão soma 1,03. Trocas: chicote, empurra (entre
   um palco claro e um escuro, para não dar clarão), zoom.
 - **Texto:** coluna de x 170 a 850 a partir de y 390; título de 100 px com até 10 letras por linha; abaixo de

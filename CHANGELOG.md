@@ -1,10 +1,30 @@
 # Novidades do MotionMaker
 
+## 0.3.1 (15/12/2026)
+
+As bases melhores e a narração de graça.
+
+- **Segunda volta nas bases** (`bases/`). Caso com números, explicativo de conceito, follow-up em conversa e oferta
+  com fotos refeitas: a ação fica abaixo do texto, o terço de baixo não sobra vazio, a foto ocupa o quadro inteiro e
+  cada prévia é a da versão nova.
+- **Narração gratuita do computador** (`scripts/narrar.mjs`, `referencias/narracao.md`) entra em toda instalação, sem
+  chave e sem mandar o texto para fora.
+- **Três caminhos para o vídeo narrado**, pelo material que ela tem: o vídeo dela inteiro com motion e legenda por
+  cima, ela recortada no cenário, ou só a voz com motion em tela cheia. Sem gravação, a voz gratuita entra no terceiro.
+- **O `check` não trava por falso positivo**: o que não impede o vídeo vira aviso, e o render segue.
+
 ## 0.3.0 (15/12/2026)
 
 O nível de um Reel de editor: movimento com peso, o vídeo que emenda no começo, a fala da pessoa mandando no tempo e a
 entrega pronta para o celular.
 
+- **Narração gratuita do computador** (`scripts/narrar.mjs`, `referencias/narracao.md`). Quem quer narração e não quer
+  gravar ganha uma voz provisória de graça, sem chave e sem mandar texto para fora: o roteiro por batida vira a fala
+  inteira, o início e o fim de cada batida e o tempo de cada palavra (o `transcript.json` que o `legenda.mjs` lê). Usa
+  o melhor motor que a máquina tiver e cai para o seguinte: o `tts` do motor (Kokoro), Piper, `say` no Mac, a voz do
+  Windows, espeak-ng no Linux; sem nenhum, explica como gravar no celular. A skill avisa antes que é voz de máquina e
+  que a gravação dela fica melhor; a página "Como gravar a sua narração" diz como (celular a um palmo, lugar com
+  tecido, frase curta, regravar só a batida ruim).
 - **Cinco bases prontas** (`bases/`, `SKILL.md`). Sem vídeo de referência, o Claude lê as fichas, escolhe a base
   pela lógica do pedido (lançamento com pasta e laço, caso com números, follow-up em conversa, explicativo de conceito,
   oferta com fotos reais), diz qual escolheu e por quê, copia a estrutura e troca o tema inteiro. Cada base vem com

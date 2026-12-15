@@ -3,14 +3,18 @@
   BASE 5 do MotionMaker: OFERTA COM FOTOS REAIS. Leia a FICHA.md desta pasta antes de mexer.
 
   A LÓGICA (vale para qualquer negócio que divulga data, promoção ou espaço com as próprias fotos):
-    1. Cada cena trata a foto de UM jeito diferente, nunca o mesmo suporte de texto repetido:
-       foto cheia com a câmera andando -> duas fotos em par -> foto em moldura -> detalhe ampliado na lente -> mosaico.
-    2. O texto mora na ÁREA LIVRE da foto (céu, parede, gramado, chão) ou no fundo da marca, nunca sobre rosto ou
-       sobre o que a foto vende. Foto sem área livre vai para a moldura (menor, com o texto no fundo da marca).
-    3. A oferta fica legível: o gancho no quadro 0, a data, o que é, para quantos e a chamada; o fecho é a logo
-       sobre o mosaico de todas as fotos.
-    4. Um acontecimento grande a cada 0,5 a 0,8 s até o último quadro: nada fica parado no fecho.
-  O CONTEÚDO (o que se troca): as fotos em FOTOS, os textos, as cores em :root, a logo e o canal da chamada.
+    1. A FOTO É O PALCO: o quadro fica cheio de foto do começo ao fim. Fundo liso da marca só como respiro curto.
+    2. Cada cena trata a foto de UM jeito diferente, nunca o mesmo suporte de texto repetido:
+       foto cheia com a câmera andando -> duas fotos de ponta a ponta -> moldura sobre a foto tingida na cor da marca
+       -> detalhe ampliado na lente -> mosaico de tela cheia com a logo.
+    3. O texto é GRANDE e mora na ÁREA LIVRE da foto (céu, parede, gramado, chão), nunca sobre rosto ou sobre o que a
+       foto vende. O título ocupa a largura útil (x 170 a 850); o número da oferta (data, quantos) é o maior da tela.
+    4. A fonte é a da marca (a do site ou da logo da pessoa). Aqui, uma dupla com personalidade: serifada de título
+       bem pesada, com a palavra de destaque em itálico na cor de apoio, e um grotesco firme para etiqueta e botão.
+    5. A oferta fica legível: o gancho no quadro 0, a data, o que é, para quantos e a chamada; o fecho é a logo, a
+       oferta resumida e o botão sobre o mosaico de todas as fotos.
+    6. Um acontecimento grande a cada 0,5 a 0,8 s até o último quadro: nada fica parado no fecho.
+  O CONTEÚDO (o que se troca): as fotos em FOTOS, os textos, as cores e as fontes em :root, a logo e o canal da chamada.
   Cada bloco diz se é [LÓGICA] ou [CONTEÚDO].
 
   Negócio inventado só para mostrar a forma: "Sete Ventos, casa de campo", Réveillon de 30/12 a 2/1, até 18 pessoas.
@@ -26,23 +30,23 @@
 <script src="assets/estudio/efeitos.js"></script>
 <script src="assets/estudio/estudio.js"></script>
 <style>
-  @font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/anton-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-  @font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/anton-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 600; font-display: block; src: url("assets/fonts/montserrat-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 600; font-display: block; src: url("assets/fonts/montserrat-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/montserrat-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/montserrat-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  /* fontes:fim */
+  /* [CONTEÚDO] as fontes da marca (troque pelas do site da pessoa: node scripts/fonte.mjs <projeto> "Nome") */
+  @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 900; font-display: block; src: url("assets/fonts/fraunces-latin-ext-italic-900.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 900; font-display: block; src: url("assets/fonts/fraunces-latin-italic-900.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 900; font-display: block; src: url("assets/fonts/fraunces-latin-ext-normal-900.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 900; font-display: block; src: url("assets/fonts/fraunces-latin-normal-900.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 700; font-display: block; src: url("assets/fonts/bricolage-latin-ext-normal-800.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 700; font-display: block; src: url("assets/fonts/bricolage-latin-normal-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/bricolage-latin-ext-normal-800.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/bricolage-latin-normal-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-  /* marca:inicio */
-  /* [CONTEÚDO] as cores da marca dela (o scripts/marca.mjs escreve aqui). */
   :root {
-    --fundo: #1F3A2E; --tinta: #FFF6E6; --destaque: #E2683C; --apoio: #F3C9A8; --suave: #2C5240;
+    /* [CONTEÚDO] as cores da marca */
+    --fundo: #1F3A2E; --tinta: #FFF6E6; --destaque: #E2683C; --apoio: #F6C99A; --suave: #3E6B55;
     --escuro: #12241C;
-    --fonte-titulo: "Anton", sans-serif; --fonte-texto: "Montserrat", sans-serif;
+    --fonte-titulo: "Fraunces", Georgia, serif; --fonte-texto: "Bricolage Grotesque", sans-serif;
   }
 
-  /* [LÓGICA] a estrutura de camadas (não mexer). */
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: var(--fundo); }
   #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--tinta); background: var(--fundo);
@@ -50,40 +54,41 @@
   .camada, .cena { position: absolute; inset: 0; }
   .cena-in { position: absolute; inset: 0; transform-origin: 50% 50%; background: var(--fundo); }
   .peca { position: absolute; display: block; }
-  .titulo { font-family: var(--fonte-titulo); font-weight: 400; line-height: 1.0; letter-spacing: 0; }
+  /* [LÓGICA] título: serifada pesada, entrelinha curta, palavra de destaque em itálico na cor de apoio */
+  .titulo { font-family: var(--fonte-titulo); font-weight: 900; line-height: 0.9; letter-spacing: -0.015em; white-space: nowrap; }
+  .titulo em { font-style: italic; color: var(--apoio); }
+  .titulo .dest { color: var(--destaque); }
 
-  /* [LÓGICA] a foto: sempre numa caixa com overflow escondido; a câmera anda na caixa de dentro (.mov), nunca no texto. */
   .foto { position: absolute; overflow: hidden; }
-  .foto .mov { position: absolute; inset: 0; }
+  .foto .mov, .foto .par { position: absolute; inset: 0; }
+  .foto .par { inset: -40px; }
   .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  /* luz própria da foto: um ponto quente onde o olho deve ir e o pé escurecido (dá contraste sem faixa) */
   .luzfoto { position: absolute; inset: 0; pointer-events: none;
-             background: radial-gradient(60% 40% at 60% 38%, rgba(255,214,160,0.22), rgba(255,214,160,0) 70%),
-                         linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(10,22,16,0.55) 100%); }
-  /* fundo da marca com textura leve, para as cenas em que a foto não ocupa a tela */
+             background: radial-gradient(60% 40% at 60% 38%, rgba(255,214,160,0.20), rgba(255,214,160,0) 70%); }
   .fundo-marca { position: absolute; inset: -60px;
                  background: radial-gradient(80% 50% at 50% 30%, #2C5240 0%, var(--fundo) 60%, var(--escuro) 100%); }
-  .fundo-marca::after { content: ""; position: absolute; inset: 0; opacity: 0.5;
-                        background: repeating-linear-gradient(115deg, rgba(255,246,230,0.035) 0 2px, transparent 2px 22px); }
-
-  /* [LÓGICA] os suportes, um por cena (nunca o mesmo em duas cenas seguidas) */
-  .sombra-txt { text-shadow: 0 4px 0 rgba(10,22,16,0.35), 0 10px 30px rgba(10,22,16,0.55); }
-  .ceu { position: absolute; left: 0; top: 0; width: 1080px; height: 820px; pointer-events: none;
-         background: linear-gradient(180deg, rgba(10,22,16,0.62) 0%, rgba(10,22,16,0.38) 55%, rgba(10,22,16,0) 100%); }
-  .etiqueta { font-weight: 800; font-size: 44px; line-height: 1; padding: 16px 28px; border-radius: 999px; white-space: nowrap;
+  /* [LÓGICA] véu só na área livre onde o texto mora (céu ou chão), em degradê, nunca uma faixa chapada */
+  .ceu { position: absolute; left: 0; top: 0; width: 100%; height: 62%; pointer-events: none;
+         background: linear-gradient(180deg, rgba(10,22,16,0.66) 0%, rgba(10,22,16,0.36) 55%, rgba(10,22,16,0) 100%); }
+  .chao { position: absolute; left: 0; bottom: 0; width: 100%; height: 58%; pointer-events: none;
+          background: linear-gradient(0deg, rgba(10,22,16,0.72) 0%, rgba(10,22,16,0.40) 55%, rgba(10,22,16,0) 100%); }
+  .sombra-txt { text-shadow: 0 4px 0 rgba(10,22,16,0.35), 0 12px 34px rgba(10,22,16,0.6); }
+  .etiqueta { font-weight: 800; font-size: 46px; line-height: 1; padding: 16px 28px; border-radius: 999px; white-space: nowrap;
               background: var(--tinta); color: var(--escuro); box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
   .etiqueta b { color: var(--destaque); }
-  .moldura { background: #FBF5EA; padding: 22px 22px 22px; border-radius: 10px;
+  /* [LÓGICA] foto tingida: a foto vira textura na cor da marca (preto e branco multiplicado pelo verde) */
+  .tingida img { filter: grayscale(1) contrast(1.15) brightness(1.05); }
+  .tingida .tinta { position: absolute; inset: 0; background: var(--suave); mix-blend-mode: multiply; }
+  .moldura { background: #FBF5EA; padding: 22px; border-radius: 10px;
              box-shadow: 0 30px 70px rgba(0,0,0,0.55), 0 6px 0 rgba(0,0,0,0.25); }
   .moldura .foto { position: relative; width: 100%; height: 100%; border-radius: 4px; }
-  .lente { border-radius: 50%; overflow: hidden; border: 12px solid var(--tinta);
-           box-shadow: 0 0 0 10px rgba(226,104,60,0.55), 0 40px 90px rgba(0,0,0,0.6); }
-  .lente img { position: absolute; left: 0; top: 0; width: 1820px; height: auto; max-width: none; }
-  .ladrilho { position: absolute; width: 320px; height: 540px; border-radius: 22px; overflow: hidden;
-              box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+  .lente { border-radius: 50%; overflow: hidden; border: 14px solid var(--tinta);
+           box-shadow: 0 0 0 12px rgba(226,104,60,0.6), 0 40px 90px rgba(0,0,0,0.6); }
+  .lente img { position: absolute; left: 0; top: 0; width: 2240px; height: auto; max-width: none; }
+  .ladrilho { position: absolute; width: 356px; height: 636px; border-radius: 14px; overflow: hidden; }
   .ladrilho img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .botao { display: flex; align-items: center; gap: 22px; font-weight: 800; font-size: 44px; line-height: 1; white-space: nowrap;
-           padding: 24px 40px; border-radius: 999px; background: var(--destaque); color: #FFFFFF;
+  .botao { display: flex; align-items: center; justify-content: center; gap: 20px; font-weight: 800; font-size: 46px; line-height: 1;
+           white-space: nowrap; padding: 28px 30px; border-radius: 999px; background: var(--destaque); color: #FFFFFF;
            box-shadow: 0 12px 0 #9E3F1E, 0 30px 60px rgba(0,0,0,0.4); }
   .botao svg { width: 58px; height: 58px; }
 </style>
@@ -94,107 +99,121 @@
     <div id="camT" class="camada">
       <div id="cam" class="camada">
 
-        <!-- Cena 1 [LÓGICA] FOTO CHEIA COM A CÂMERA ANDANDO. A foto de abertura tem céu em cima e gramado embaixo:
-             o gancho fica no céu (tinta escura sobre céu claro), a data fica no gramado (tinta clara com sombra). -->
+        <!-- Cena 1 [LÓGICA] FOTO CHEIA COM A CÂMERA ANDANDO. O gancho no céu, a data enorme no gramado. A foto e o texto
+             andam em velocidades diferentes (S.paralaxe): a foto ganha fundo sem ninguém mexer na câmera. -->
         <div id="c1" class="cena">
           <div id="c1-in" class="cena-in">
-            <div class="foto" style="inset: 0;" data-layout-allow-overflow>
-              <div id="c1-mov" class="mov"><img data-foto="abertura" alt="" /></div>
+            <div id="c1-foto" class="foto" style="inset: 0;" data-layout-allow-overflow>
+              <div id="c1-par" class="par"><div id="c1-mov" class="mov"><img data-foto="abertura" alt="" /></div></div>
             </div>
             <div class="luzfoto"></div>
-            <!-- [LÓGICA] escurecimento suave só na área livre (o céu), nunca uma faixa chapada -->
-            <div class="ceu"></div>
-            <!-- [CONTEÚDO] o gancho em pergunta, no céu -->
-            <div id="gancho" class="titulo peca sombra-txt" style="left: 170px; top: 340px; width: 760px; font-size: 98px; white-space: nowrap;">Já sabe onde vai<br>virar o ano?</div>
-            <!-- [CONTEÚDO] a data, no gramado -->
-            <div id="dias" class="etiqueta peca" style="left: 170px; top: 860px;">4 dias de <b>Réveillon</b></div>
-            <div id="data1" class="titulo peca sombra-txt" style="left: 170px; top: 960px; width: 680px; font-size: 146px;">30/12 a 2/1</div>
+            <div class="ceu" style="height: 40%;"></div>
+            <div class="chao"></div>
+            <div id="c1-txt" class="camada">
+              <!-- [CONTEÚDO] o gancho em pergunta, no céu: poucas palavras, letra grande -->
+              <div id="gancho" class="titulo peca sombra-txt" style="left: 170px; top: 230px; font-size: 128px;">Réveillon<br><em>no campo?</em></div>
+              <!-- [CONTEÚDO] a data, no gramado: o maior texto da cena -->
+              <div id="dias" class="etiqueta peca" style="left: 170px; top: 880px;">4 dias de <b>festa</b></div>
+              <div id="data1" class="titulo peca sombra-txt" style="left: 165px; top: 990px; font-size: 196px;">30/12<br><em>a 2/1</em></div>
+            </div>
           </div>
         </div>
 
-        <!-- Cena 2 [LÓGICA] DUAS FOTOS EM PAR. Cada foto na sua caixa, andando em sentidos opostos; o texto fica no
-             vão de fundo da marca entre as duas. As etiquetas vão na área livre de cada foto (gramado, copa). -->
+        <!-- Cena 2 [LÓGICA] DUAS FOTOS DE PONTA A PONTA. Uma em cima, outra embaixo, sem vão de fundo liso; cada uma
+             anda para um lado. O texto mora na área livre de cada foto (o gramado de uma, a copa da outra). -->
         <div id="c2" class="cena">
           <div id="c2-in" class="cena-in">
             <div class="fundo-marca"></div>
-            <div id="par-a" class="foto peca" style="left: 40px; top: 120px; width: 1000px; height: 640px; border-radius: 28px;">
-              <div id="par-a-mov" class="mov"><img data-foto="par1" alt="" /></div><div class="luzfoto"></div>
+            <div id="par-a" class="foto peca" style="left: 0; top: 0; width: 1080px; height: 944px;" data-layout-allow-overflow>
+              <div id="par-a-mov" class="mov"><img data-foto="par1" alt="" /></div><div class="luzfoto"></div><div class="chao"></div>
             </div>
-            <div id="par-b" class="foto peca" style="left: 40px; top: 1060px; width: 1000px; height: 820px; border-radius: 28px;">
-              <div id="par-b-mov" class="mov"><img data-foto="par2" alt="" /></div><div class="luzfoto"></div>
+            <div id="par-b" class="foto peca" style="left: 0; top: 956px; width: 1080px; height: 964px;" data-layout-allow-overflow>
+              <div id="par-b-mov" class="mov"><img data-foto="par2" alt="" /></div><div class="ceu" style="height: 45%;"></div>
             </div>
-            <!-- [CONTEÚDO] o que é a oferta, no vão -->
-            <div id="vao1" class="titulo peca" style="left: 170px; top: 810px; width: 680px; font-size: 88px;">A casa inteira</div>
-            <div id="vao2" class="titulo peca" style="left: 170px; top: 910px; width: 680px; font-size: 88px; color: var(--apoio);">só pra sua turma</div>
+            <!-- [CONTEÚDO] o que é a oferta, um pedaço em cada foto -->
+            <div id="vao1" class="titulo peca sombra-txt" style="left: 170px; top: 590px; font-size: 156px;" data-layout-allow-overlap>A casa<br>inteira</div>
+            <div id="vao2" class="titulo peca sombra-txt" style="left: 170px; top: 1000px; font-size: 124px;" data-layout-allow-overlap><em>só pra<br>sua turma</em></div>
             <!-- [CONTEÚDO] uma etiqueta por foto, na área livre dela -->
-            <div id="tag-a" class="etiqueta peca" style="left: 150px; top: 640px;">jardim e lago</div>
-            <div id="tag-b" class="etiqueta peca" style="left: 150px; top: 1100px;">piscina</div>
+            <div id="tag-a" class="etiqueta peca" style="left: 170px; top: 240px;">jardim e lago</div>
+            <div id="tag-b" class="etiqueta peca" style="left: 170px; top: 1290px;">piscina</div>
           </div>
         </div>
 
-        <!-- Cena 3 [LÓGICA] FOTO EM MOLDURA. A foto cheia de coisa (sem área livre) fica menor, numa moldura, e o texto
-             vai no fundo da marca, em cima. Uma segunda moldura chega por trás. -->
+        <!-- Cena 3 [LÓGICA] MOLDURA SOBRE A FOTO TINGIDA. A foto cheia de coisa vai para a moldura; o fundo é outra foto
+             em preto e branco tingida na cor da marca (textura, nunca liso). O número é o maior texto do vídeo. -->
         <div id="c3" class="cena">
           <div id="c3-in" class="cena-in">
-            <div class="fundo-marca"></div>
-            <div id="cabe" class="peca" style="left: 170px; top: 320px; width: 740px; font-weight: 800; font-size: 56px;">cabe até</div>
-            <div id="quantos" class="titulo peca" style="left: 170px; top: 384px; width: 760px; white-space: nowrap;"><span id="n18" style="font-size: 230px; color: var(--destaque); display: inline-block;">18</span> <span style="font-size: 120px;">pessoas</span></div>
-            <div id="mold2" class="moldura peca" style="left: 80px; top: 720px; width: 560px; height: 680px; transform: rotate(-7deg);" data-layout-allow-overlap>
-              <div class="foto"><div class="mov"><img data-foto="moldura2" alt="" /></div></div>
+            <div id="c3-fundo" class="foto tingida" style="inset: -60px;" data-layout-allow-overflow>
+              <img data-foto="moldura2" alt="" /><div class="tinta"></div>
             </div>
-            <div id="mold1" class="moldura peca" style="left: 330px; top: 660px; width: 640px; height: 790px; transform: rotate(3deg);" data-layout-allow-overlap>
-              <div class="foto"><div id="mold1-mov" class="mov"><img data-foto="moldura" alt="" /></div></div>
+            <div id="c3-frente" class="camada">
+              <div id="mold2" class="moldura peca" style="left: 60px; top: 900px; width: 500px; height: 640px; transform: rotate(-7deg);" data-layout-allow-overlap>
+                <div class="foto"><div class="mov"><img data-foto="moldura2" alt="" /></div></div>
+              </div>
+              <div id="mold1" class="moldura peca" style="left: 260px; top: 800px; width: 700px; height: 880px; transform: rotate(3deg);" data-layout-allow-overlap>
+                <div class="foto"><div id="mold1-mov" class="mov"><img data-foto="moldura" alt="" /></div></div>
+              </div>
             </div>
-            <div id="quartos" class="etiqueta peca" style="left: 140px; top: 1150px;" data-layout-allow-overlap>4 quartos, 3 banheiros</div>
+            <div id="c3-txt" class="camada">
+              <div id="cabe" class="peca sombra-txt" style="left: 172px; top: 220px; font-weight: 800; font-size: 64px;">cabe até</div>
+              <div id="quantos" class="titulo peca sombra-txt" style="left: 160px; top: 290px;"><span id="n18" class="dest" style="font-size: 400px; display: inline-block; line-height: 0.82;">18</span><br><span style="font-size: 150px;">pessoas</span></div>
+              <div id="quartos" class="etiqueta peca" style="left: 170px; top: 1340px;" data-layout-allow-overlap>4 quartos, 3 banheiros</div>
+            </div>
           </div>
         </div>
 
-        <!-- Cena 4 [LÓGICA] DETALHE AMPLIADO. A mesma foto da moldura vira fundo escuro e desfocado; a lente mostra o
-             detalhe (a mesa, depois a luz) 2,6 vezes maior. O texto fica no fundo escuro, acima da lente. -->
+        <!-- Cena 4 [LÓGICA] DETALHE AMPLIADO. A mesma foto da moldura vira fundo desfocado (ainda foto, não liso); a lente
+             mostra o detalhe bem maior e depois anda para outro detalhe. O título grande fica em cima da lente. -->
         <div id="c4" class="cena">
           <div id="c4-in" class="cena-in">
             <div class="foto" style="inset: -40px;" data-layout-allow-overflow>
-              <div class="mov"><img data-foto="moldura" alt="" style="filter: blur(14px) brightness(0.38) saturate(1.2);" /></div>
+              <div class="mov"><img data-foto="moldura" alt="" style="filter: blur(7px) brightness(0.5) saturate(1.25);" /></div>
             </div>
-            <div id="t4" class="titulo peca" style="left: 170px; top: 370px; width: 680px; font-size: 96px;">Ceia da virada<br>na varanda</div>
-            <div id="lente" class="lente peca" style="left: 190px; top: 600px; width: 700px; height: 700px;" data-layout-allow-overlap>
+            <div id="t4" class="titulo peca sombra-txt" style="left: 170px; top: 200px; font-size: 168px;">Ceia da<br><em>virada</em></div>
+            <div id="lente" class="lente peca" style="left: 130px; top: 560px; width: 820px; height: 820px;" data-layout-allow-overlap>
               <img id="lente-img" data-foto="moldura" alt="" />
             </div>
-            <div id="t4b" class="etiqueta peca" style="left: 150px; top: 1170px;" data-layout-allow-overlap>até o sol <b>nascer</b></div>
+            <div id="t4b" class="etiqueta peca" style="left: 170px; top: 1340px;" data-layout-allow-overlap>na varanda, até o sol <b>nascer</b></div>
           </div>
         </div>
 
-        <!-- Cena 5 [LÓGICA] MOSAICO E FECHO. Todas as fotos entram em grade, a data ganha um ladrilho, o mosaico
-             escurece e a logo chega por cima, com a chamada e o botão. -->
+        <!-- Cena 5 [LÓGICA] MOSAICO DE TELA CHEIA E FECHO. Todas as fotos em grade 3 x 3 de ponta a ponta, a data ganha
+             um ladrilho; o mosaico escurece pelo meio (as fotos continuam aparecendo nas bordas) e chegam a logo, a
+             oferta resumida, a chamada e o botão, numa coluna centrada na área segura (x 170 a 780). -->
         <div id="c5" class="cena">
           <div id="c5-in" class="cena-in">
             <div class="fundo-marca"></div>
             <div id="mosaico" class="camada">
-              <div id="l0" class="ladrilho" style="left: 40px; top: 360px;"><img data-foto="abertura" alt="" /></div>
-              <div id="l1" class="ladrilho" data-layout-allow-overlap style="left: 380px; top: 360px; background: var(--destaque); display: flex; flex-direction: column; justify-content: center; padding: 0 30px;">
-                <div class="titulo" style="font-size: 116px;">30/12</div><div class="titulo" style="font-size: 116px;">a 2/1</div></div>
-              <div id="l2" class="ladrilho" style="left: 720px; top: 360px;"><img data-foto="par1" alt="" /></div>
-              <div id="l3" class="ladrilho" style="left: 40px; top: 920px;"><img data-foto="par2" alt="" /></div>
-              <div id="l4" class="ladrilho" style="left: 380px; top: 920px;"><img data-foto="moldura" alt="" /></div>
-              <div id="l5" class="ladrilho" style="left: 720px; top: 920px;"><img data-foto="moldura2" alt="" /></div>
+              <div id="l0" class="ladrilho" style="left: 0; top: 0;"><img data-foto="abertura" alt="" /></div>
+              <div id="l1" class="ladrilho" data-layout-allow-overlap style="left: 362px; top: 0; background: var(--destaque); display: flex; flex-direction: column; justify-content: center; padding: 0 26px;">
+                <div class="titulo" style="font-size: 112px;">30/12</div><div class="titulo" style="font-size: 112px;"><em style="color: var(--escuro);">a 2/1</em></div></div>
+              <div id="l2" class="ladrilho" style="left: 724px; top: 0;"><img data-foto="par1" alt="" /></div>
+              <div id="l3" class="ladrilho" style="left: 0; top: 642px;"><img data-foto="par2" alt="" /></div>
+              <div id="l4" class="ladrilho" style="left: 362px; top: 642px;"><img data-foto="moldura" alt="" /></div>
+              <div id="l5" class="ladrilho" style="left: 724px; top: 642px;"><img data-foto="moldura2" alt="" /></div>
+              <div id="l6" class="ladrilho" style="left: 0; top: 1284px;"><img data-foto="moldura2" data-foco="85% 50%" alt="" /></div>
+              <div id="l7" class="ladrilho" style="left: 362px; top: 1284px;"><img data-foto="abertura" data-foco="20% 85%" alt="" /></div>
+              <div id="l8" class="ladrilho" style="left: 724px; top: 1284px;"><img data-foto="par2" data-foco="85% 60%" alt="" /></div>
             </div>
-            <div id="veu" class="camada" style="background: radial-gradient(70% 45% at 50% 42%, rgba(12,26,19,0.94), rgba(12,26,19,0.72) 70%, rgba(12,26,19,0.45) 100%); opacity: 0;"></div>
+            <div id="veu" class="camada" style="background: radial-gradient(62% 46% at 44% 40%, rgba(12,26,19,0.93), rgba(12,26,19,0.80) 62%, rgba(12,26,19,0.55) 100%); opacity: 0;"></div>
             <!-- [CONTEÚDO] a logo dela (aqui desenhada por código; troque por <img src="assets/logo.png">) -->
-            <svg id="logo" class="peca" style="left: 265px; top: 290px; width: 550px; height: 550px;" viewBox="0 0 400 400" aria-label="Sete Ventos, casa de campo">
+            <svg id="logo" class="peca" style="left: 170px; top: 150px; width: 610px; height: 610px;" viewBox="0 0 400 400" aria-label="Sete Ventos, casa de campo">
               <circle cx="200" cy="150" r="128" fill="none" stroke="#FFF6E6" stroke-width="9"/>
               <g fill="none" stroke="#E2683C" stroke-width="12" stroke-linecap="round">
                 <path class="vento" d="M110 112 C 150 86 200 132 248 104 C 270 92 290 96 300 110"/>
                 <path class="vento" d="M96 156 C 150 128 214 182 268 150"/>
                 <path class="vento" d="M118 200 C 160 176 206 216 250 196 C 270 188 286 190 296 200"/>
               </g>
-              <text x="200" y="338" text-anchor="middle" font-family="Anton" font-size="66" fill="#FFF6E6" letter-spacing="3">SETE VENTOS</text>
-              <text x="200" y="384" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#F3C9A8">casa de campo</text>
+              <text x="200" y="338" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="58" fill="#FFF6E6">Sete Ventos</text>
+              <text x="200" y="384" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="28" fill="#F6C99A" letter-spacing="4">CASA DE CAMPO</text>
             </svg>
-            <div id="cta" class="peca" style="left: 220px; top: 930px; width: 640px; font-weight: 800; font-size: 52px; line-height: 1.12; text-align: center;">Chama no WhatsApp<br>e garante a sua data</div>
-            <div id="botao" class="botao peca" style="left: 180px; top: 1100px;">
+            <!-- [CONTEÚDO] a oferta resumida (data e quantos), a chamada e o botão com o canal -->
+            <div id="recap" class="titulo peca" style="left: 170px; top: 790px; width: 610px; font-size: 112px; text-align: center;">30/12 <em>a 2/1</em></div>
+            <div id="recap2" class="peca" style="left: 170px; top: 910px; width: 610px; font-weight: 800; font-size: 46px; text-align: center; color: var(--apoio);">até 18 pessoas, casa inteira</div>
+            <div id="cta" class="peca" style="left: 170px; top: 1010px; width: 610px; font-weight: 700; font-size: 52px; line-height: 1.12; text-align: center;">Chama no WhatsApp<br>e garante a sua data</div>
+            <div id="botao" class="botao peca" style="left: 170px; top: 1170px; width: 610px;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.2 2.6 2.6 5.2 5.4 5.6l1.2-1.3 2 .9c-.2 1.2-1.2 2-2.4 2-4.4-.3-8-3.9-8.2-8.3 0-1.2.8-2.2 2-2.4l.9 2z"/></svg>
               <span>Reservar a virada</span></div>
-            <div id="recap" class="peca" style="left: 170px; top: 860px; width: 680px; font-weight: 800; font-size: 40px; text-align: center; color: var(--apoio);">30/12 a 2/1, até 18 pessoas</div>
           </div>
         </div>
 
@@ -243,32 +262,28 @@
   <!-- sons:fim -->
 </div>
 <script>
-// ===================================================================== FOTOS [CONTEÚDO] troque pelas dela.
-// livre: onde a foto tem área calma para o texto (topo = céu ou parede, chao = gramado, piso, mesa vazia, nenhuma).
-// foco: o ponto que importa (object-position). lente: o ponto do detalhe em fração da foto (x, y), para a cena 4.
-// Regra da FICHA: foto com rosto ou sem área livre nunca vai para a cena 1 nem para o par; vai para a moldura.
+// [CONTEÚDO] as fotos: livre = onde o texto pode morar; foco = o ponto que não pode ser cortado; lente = os detalhes
 const FOTOS = {
   abertura: { src: "assets/fotos/exemplo-jardim-piscina.jpg", livre: "topo e chao", foco: "52% 40%" },
-  par1:     { src: "assets/fotos/exemplo-casa.jpg",           livre: "chao",        foco: "50% 45%" },
-  par2:     { src: "assets/fotos/exemplo-piscina.jpg",        livre: "topo",        foco: "40% 50%" },
+  par1:     { src: "assets/fotos/exemplo-casa.jpg",           livre: "topo e chao", foco: "50% 40%" },
+  par2:     { src: "assets/fotos/exemplo-piscina.jpg",        livre: "topo",        foco: "40% 55%" },
   moldura:  { src: "assets/fotos/exemplo-varanda-noite.jpg",  livre: "nenhuma",     foco: "60% 55%",
               lente: [[0.60, 0.63], [0.56, 0.22]] },
   moldura2: { src: "assets/fotos/exemplo-caminho.jpg",        livre: "chao",        foco: "40% 60%" }
 };
-// ===================================================================== TEMPOS [LÓGICA] a grade (um acontecimento
-// grande a cada 0,5 a 0,8 s; troque os números só para caber o SEU texto)
+// [LÓGICA] a grade de tempos (um acontecimento a cada 0,5 a 0,8 s); os sons abaixo caem nesses nomes
 const T = { data: 0.5, avanca: 1.25, dias: 1.9, sai1: 2.55, c2: 3.1, a: 3.15, b: 3.45, l1: 3.95, l2: 4.35, tagA: 4.85, tagB: 5.35,
   inverte: 5.9, c3: 6.5, moldura: 6.6, conta: 6.85, moldura2: 7.7, quartos: 8.25, aproxima: 8.85, c4: 9.4, lente: 9.55,
   t4: 9.8, t4b: 10.55, alvo2: 11.2, c5: 11.95, ladrilhos: 12.0, data5: 12.85, veu: 13.25, logo: 13.35, recap: 13.8, cta: 14.25,
   botao: 14.5, acende: 15.0, anel: 15.55, fim: 16.6 };
 const CENAS = [
-  { nome: "Foto cheia com a câmera andando: gancho no céu, data no gramado", ini: 0, fim: 3.1 },
-  { nome: "Duas fotos em par: o que é a oferta no vão", ini: 3.1, fim: 6.5 },
-  { nome: "Foto em moldura: para quantos", ini: 6.5, fim: 9.4 },
+  { nome: "Foto cheia com a câmera andando: gancho no céu, data enorme no gramado", ini: 0, fim: 3.1 },
+  { nome: "Duas fotos de ponta a ponta: o que é a oferta, um pedaço em cada foto", ini: 3.1, fim: 6.5 },
+  { nome: "Moldura sobre a foto tingida: para quantos", ini: 6.5, fim: 9.4 },
   { nome: "Detalhe ampliado na lente", ini: 9.4, fim: 11.95 },
-  { nome: "Mosaico, logo e chamada", ini: 11.95, fim: 16.6 }
+  { nome: "Mosaico de tela cheia, logo, oferta e botão", ini: 11.95, fim: 16.6 }
 ];
-// [LÓGICA] um som por acontecimento (o scripts/sons.mjs sintetiza e escreve entre sons:inicio e sons:fim).
+// [LÓGICA] os sons presos aos tempos (o scripts/sons.mjs coloca os <audio> a partir daqui)
 const SONS = [
   { som: "trilha", bpm: 118, clima: "quente", quebras: ["c3", "c5"] },
   { som: "carimbo", em: "data + 0.18" }, { som: "grave", em: "data + 0.18" },
@@ -285,30 +300,29 @@ const SONS = [
   { som: "estalo", em: "cta + 0.1" }, { som: "check", em: "recap + 0.1" }, { som: "clique", em: "acende" }, { som: "conquista", em: "anel" }
 ];
 document.querySelectorAll("img[data-foto]").forEach(function (im) {   // [LÓGICA] cada <img> pega a foto e o foco do FOTOS
-  var f = FOTOS[im.getAttribute("data-foto")]; im.src = f.src; im.style.objectPosition = f.foco;
+  var f = FOTOS[im.getAttribute("data-foto")]; im.src = f.src; im.style.objectPosition = im.getAttribute("data-foco") || f.foco;
 });
 Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.images, function (im) {
   return im.decode ? im.decode().catch(function () {}) : Promise.resolve();
 }))).then(function () {
-  // ===================================================================== A ANIMAÇÃO [LÓGICA]
   var S = Estudio.iniciar({ fps: 30 });
   S.cenas(["#c1", "#c2", "#c3", "#c4", "#c5"]);
   S.esconder(["#dias", "#data1", "#par-a", "#par-b", "#vao1", "#vao2", "#tag-a", "#tag-b", "#cabe", "#quantos", "#mold1",
-              "#mold2", "#quartos", "#t4", "#lente", "#t4b", "#l0", "#l1", "#l2", "#l3", "#l5", "#logo", "#cta",
-              "#botao", "#recap"]);   // o #gancho fica: é o quadro 0
-  // a lente começa no primeiro detalhe (mesa) e depois anda para o segundo (a luz)
-  var L = FOTOS.moldura.lente, LW = 1820, LH = LW * 1500 / 1200, R = 350;
-  function alvo(p) { return { x: R - p[0] * LW, y: Math.min(0, R - p[1] * LH) }; }
+              "#mold2", "#quartos", "#t4", "#lente", "#t4b", "#l0", "#l1", "#l2", "#l3", "#l5", "#l6", "#l7", "#l8",
+              "#logo", "#cta", "#botao", "#recap", "#recap2"]);   // o #gancho fica: é o quadro 0
+  var L = FOTOS.moldura.lente, LW = 2240, LH = LW * 1400 / 1120, R = 410;
+  function alvo(p) { return { x: Math.max(2 * R - LW, Math.min(0, R - p[0] * LW)), y: Math.max(2 * R - LH, Math.min(0, R - p[1] * LH)) }; }
   gsap.set("#lente-img", alvo(L[0]));
 
-  // 1. foto cheia: a câmera anda o tempo todo e dá um passo à frente; o gancho fica, a data bate no gramado
+  // Cena 1 [LÓGICA]
+  S.paralaxe([["#c1-par", -0.8], ["#c1-txt", 0.3]], 0, T.c2 + 0.3, { x: -30, y: -16, escala: 0.02 });
   S.deriva("#c1-mov", 0, T.c2 + 0.3, { escala: 1.06, y: -10 });
   S.entra("#data1", T.data, "bate");
   S.impacto(T.data + 0.18, 0.7);
-  S.salta("#c1-in .foto", T.avanca, { scale: 1.16 });
+  S.salta("#c1-foto", T.avanca, { scale: 1.16 });
   S.chega("#dias", T.dias, { de: { x: -140 } });
   S.sai("#gancho", T.sai1, "acelera");
-  // 2. o par: cada foto entra de um lado e anda para o lado contrário; o texto no vão
+  // Cena 2 [LÓGICA]
   S.troca("#c1", "#c2", T.c2, "empurra");
   S.chega("#par-a", T.a, { de: { x: -420 } });
   S.chega("#par-b", T.b, { de: { x: 420 } });
@@ -318,51 +332,54 @@ Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.imag
   S.entra("#vao2", T.l2, "sobe");
   S.chega("#tag-a", T.tagA, { de: { y: 40, scale: 0.8 } });
   S.chega("#tag-b", T.tagB, { de: { y: 40, scale: 0.8 } });
-  S.salta("#par-b", T.inverte, { scale: 1.05, y: -30 });
-  S.salta("#par-a", T.inverte + 0.12, { scale: 0.95, y: 20 });
-  // 3. a moldura: a foto sem área livre fica menor; o número conta no fundo da marca
+  S.salta("#par-b", T.inverte, { scale: 1.04, y: -24 });
+  S.salta("#par-a", T.inverte + 0.12, { scale: 1.04, y: 16 });
+  // Cena 3 [LÓGICA] fundo, molduras e texto em três profundidades
   S.troca("#c2", "#c3", T.c3, "chicote");
   S.deriva("#c3-in", T.c3, T.c4 + 0.3, { escala: 1.03, y: -10 });
-  S.chega("#mold1", T.moldura, { de: { y: 380, rotation: 14 }, dur: 0.5 });
+  S.paralaxe([["#c3-fundo", -0.7], ["#c3-frente", 0.6], ["#c3-txt", 0.2]], T.c3, T.c4 + 0.3, { x: -34, y: -20 });
+  S.chega("#mold1", T.moldura, { de: { y: 420, rotation: 14 }, dur: 0.5 });
   S.chega("#cabe", T.moldura + 0.1, { de: { y: 30 } });
   S.chega("#quantos", T.conta - 0.05, { de: { scale: 0.7 } });
   S.conta("#n18", T.conta, { de: 0, ate: 18, dur: 0.6 });
   S.pulso("#n18", T.conta + 0.62);
   S.chega("#mold2", T.moldura2, { de: { x: -420, rotation: -20 }, dur: 0.5 });
   S.chega("#quartos", T.quartos, { de: { x: -120 } });
-  S.salta("#mold1", T.aproxima, { scale: 1.12, rotation: 0 });
-  // 4. o detalhe: entra pela moldura (zoom) e a lente mostra a mesa, depois a luz
+  S.salta("#mold1", T.aproxima, { scale: 1.08, rotation: 0 });
+  // Cena 4 [LÓGICA]
   S.troca("#c3", "#c4", T.c4, "zoom");
   S.chega("#lente", T.lente, { de: { scale: 0.2 }, dur: 0.45 });
-  S.anel(T.lente + 0.3, [540, 950], { tam: 760, dy: 0 });
+  S.anel(T.lente + 0.3, [540, 970], { tam: 900, dy: 0 });
   S.deriva("#c4-in", T.c4, T.c5 + 0.3, { escala: 1.04, y: -12 });
   S.tl.fromTo("#lente-img", { scale: 1 }, { scale: 1.08, duration: T.c5 - T.lente, ease: "none", immediateRender: false, transformOrigin: "50% 50%" }, T.lente);
   S.entra("#t4", T.t4, "bate");
   S.tl.to("#lente-img", Object.assign({ duration: 0.45, ease: "power3.inOut" }, alvo(L[1])), T.alvo2);
   S.salta("#lente", T.alvo2, { scale: 1.04 });
   S.chega("#t4b", T.t4b, { de: { y: 50, scale: 0.85 } });
-  // 5. mosaico, data em ladrilho, véu, logo e chamada
+  // Cena 5 [LÓGICA] a foto da cena anterior já está no centro do mosaico: a cena não começa vazia
   S.troca("#c4", "#c5", T.c5, "chicote");
-  ["#l0", "#l2", "#l3", "#l5"].forEach(function (s, i) {
-    S.chega(s, T.ladrilhos + i * 0.13, { de: { y: 260, rotation: (i % 2 ? 8 : -8), scale: 0.8 }, dur: 0.42 });
+  S.salta("#l4", T.c5 + 0.2, { scale: 1.06, rotation: 2 });
+  ["#l0", "#l2", "#l3", "#l5", "#l6", "#l8", "#l7"].forEach(function (s, i) {
+    S.chega(s, T.ladrilhos + i * 0.11, { de: { y: 260, rotation: (i % 2 ? 7 : -7), scale: 0.8 }, dur: 0.42 });
   });
   S.chega("#l1", T.data5, { de: { scale: 1.8, rotation: -10 }, dur: 0.3 });
   S.impacto(T.data5 + 0.2, 0.8);
-  S.tl.to("#l1 .titulo", { opacity: 0, duration: 0.15 }, T.veu - 0.15);   // a data sai do ladrilho antes do véu: a logo e a chamada repetem
+  S.tl.to("#l1 .titulo", { opacity: 0, duration: 0.15 }, T.veu - 0.15);   // a data sai do ladrilho antes do véu: o resumo repete
   S.tl.to("#veu", { opacity: 1, duration: 0.35, ease: "power2.out" }, T.veu);
-  S.tl.to("#mosaico", { scale: 0.9, duration: 0.6, ease: "power2.out", transformOrigin: "50% 45%" }, T.veu);
+  S.tl.fromTo("#mosaico", { scale: 1 }, { scale: 1.07, duration: T.fim - T.veu, ease: "none", transformOrigin: "50% 45%", immediateRender: false }, T.veu);
   S.chega("#logo", T.logo, { de: { y: 80, scale: 0.6 }, dur: 0.5 });
   S.desenha("#logo .vento", T.logo + 0.15, { dur: 0.6 });
-  S.anel(T.logo + 0.35, [540, 500], { tam: 520, dy: 0 });
-  S.salta("#l4", T.c5 + 0.2, { scale: 1.06, rotation: 3 });   // a foto da cena anterior já está no mosaico: a cena não começa vazia
-  S.deriva("#c5-in", T.veu, T.fim, { escala: 1.035, y: -10 });
+  S.anel(T.logo + 0.35, [475, 383], { tam: 520, dy: 0 });
+  S.chega("#recap", T.recap, { de: { scale: 1.5 }, dur: 0.3 });
+  S.chega("#recap2", T.recap + 0.22, { de: { y: 30 } });
   S.entra("#cta", T.cta, "sobe");
   S.chega("#botao", T.botao, { de: { y: 70, scale: 0.85 } });
+  var sb = S.sombra("#botao", { em: T.botao, base: 1.05, forca: 0.5 });   // o botão pousa: a sombra de contato encolhe quando ele pula
   S.acende("#botao", T.acende);
-  S.anel(T.anel, [480, 1150], { tam: 560, dy: 0 });
-  S.salta("#logo", T.anel + 0.5, { scale: 1.07 });
+  S.anel(T.anel, [475, 1227], { tam: 640, dy: 0 });
+  sb.sobe(T.anel + 0.45, 0.12, 0.25); sb.desce(T.anel + 0.6, 0.2);
   S.pulso("#botao", T.anel + 0.5);
-  S.chega("#recap", T.recap, { de: { y: 40 } });
+  S.salta("#logo", T.anel + 0.5, { scale: 1.05 });
   S.grao(0, T.fim, 0.05);
   S.fim();
 });

@@ -7,7 +7,7 @@
 set -euo pipefail
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 SAIDA="$RAIZ/_saida"
-VERSAO="${1:-0.3.0}"
+VERSAO="${1:-0.3.1}"
 mkdir -p "$SAIDA"
 
 # papel interno de quem mantém: nunca vai para a pessoa nem para o repositório público

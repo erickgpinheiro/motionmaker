@@ -1,6 +1,6 @@
 ---
 name: motionmaker
-description: "Faz vídeo em motion com cara de estúdio, no computador da pessoa e sem gastar crédito: da ideia em uma frase ao MP4 pronto. Dirige antes de escrever (o objeto do negócio, o palco, uma ideia visual e a técnica principal), escreve o roteiro, pega a marca (site, logo ou cores), mostra as cenas para aprovar, monta com trilha e efeitos sintetizados, renderiza e se autoconfere quadro a quadro. Também faz o Reel narrado com a gravação da pessoa (recortada, legenda presa à palavra, motion em volta) e o Reel de lançamento em laço que pede o comentário. Nada de gerar imagem nem voz. Use quando pedirem um vídeo, uma animação, um motion, uma vinheta, um Reel, um vídeo de produto, de anúncio, de vendas, de onboarding ou de follow-up, um vídeo com a gravação dela, ou falarem em MotionMaker. Also use for: make a video, motion graphics, animated promo, explainer, brand video, narrated reel."
+description: "Faz vídeo em motion com cara de estúdio, no computador da pessoa e sem gastar crédito: da ideia em uma frase ao MP4 pronto. Dirige antes de escrever (o objeto do negócio, o palco, uma ideia visual e a técnica principal), escreve o roteiro, pega a marca (site, logo ou cores), mostra as cenas para aprovar, monta com trilha e efeitos sintetizados, renderiza e se autoconfere quadro a quadro. Também faz o Reel narrado com a gravação da pessoa (recortada, legenda presa à palavra, motion em volta) e o Reel de lançamento em laço que pede o comentário. Nada de gerar imagem nem pagar voz (sem a gravação dela, uma voz gratuita do computador serve de provisória). Use quando pedirem um vídeo, uma animação, um motion, uma vinheta, um Reel, um vídeo de produto, de anúncio, de vendas, de onboarding ou de follow-up, um vídeo com a gravação dela, ou falarem em MotionMaker. Also use for: make a video, motion graphics, animated promo, explainer, brand video, narrated reel."
 ---
 
 # MotionMaker
@@ -91,7 +91,8 @@ também: ela dá a ordem das batidas e os blocos. Com a frase da pessoa:
    e escreva o que assumiu junto da direção; ela corrige se quiser. **O nome do negócio vem dela, nunca da pasta:** o nome da pasta onde ela abriu o assistente, do
    projeto ou do computador não vai para o vídeo. Se ela não disser e preferir que você decida, invente um nome do
    ramo e diga qual foi.
-   Com a gravação dela (ou se ela quiser gravar): narrado, receita 2 de `receitas.md`; a duração sai da fala.
+   Com a gravação dela (ou se ela quiser gravar): narrado, receita 2 de `receitas.md`; a duração sai da fala. Quer
+   narração e não quer gravar: voz gratuita do computador (`referencias/narracao.md`), com o aviso de que é voz de máquina.
 3. Crie o projeto: `node <skill>/scripts/novo.mjs "<título curto>" --formato vertical --duracao <s>`. Ele imprime a pasta.
 4. Escreva `ROTEIRO.md` na pasta, com a seção Direção e a tabela das cenas, e mostre no chat a direção em três linhas e
    a tabela.
@@ -163,8 +164,10 @@ Mudança pedida depois volta à etapa certa: direção e texto na 1 e na 3, som 
   entra na palavra que a nomeia. Três caminhos pelo material: 2a, o vídeo dela inteiro com motion e legenda por cima
   (o padrão, minutos); 2b, ela recortada (`scripts/pessoa.mjs recortar`, uns 20 s de máquina por segundo de vídeo, só
   se ela pedir o cenário; falhou, volte ao 2a); 2c, só a voz, motion em tela cheia com as regras de quadro cheio.
-  Fala que não cabe na peça sai com `scripts/cortar.mjs` (a transcrição acompanha), nunca reescrita. Sem gravação, ofereça o vídeo
-  sem narração ou passe a ela a lista de como gravar que está na receita.
+  Fala que não cabe na peça sai com `scripts/cortar.mjs` (a transcrição acompanha), nunca reescrita. Sem gravação: o vídeo
+  sem narração, a lista "Como gravar a sua narração" de `referencias/narracao.md` ou, se ela não quiser gravar, o
+  caminho 2c com a voz gratuita do computador (`scripts/narrar.mjs`, roteiro por batida; voz de máquina, avisada
+  antes; sem voz nenhuma na máquina, o script diz o caminho manual).
 - **Reel de lançamento** (ela entrega algo e quer comentário): receita 1 de `referencias/receitas.md`, com o objeto que
   guarda, a lista, a prova, "comenta PALAVRA" e o laço (o último quadro emenda no primeiro).
 - **O render não roda** (navegador que não abre, máquina sem memória): `node <skill>/scripts/hf.mjs doctor`, leia,
@@ -182,5 +185,6 @@ Mudança pedida depois volta à etapa certa: direção e texto na 1 e na 3, som 
 | `referencias/cenas.md` | como escrever o `index.html`, a composição, a área segura, as armadilhas do motor |
 | `referencias/montagem.md` | ritmo na grade, variedade, trocas, câmera, trilha e efeitos, acabamento de entrega |
 | `referencias/regua.md` | a lista de reprovação, as medidas e a autoconferência |
+| `referencias/narracao.md` | voz gratuita do computador (quando oferecer, o aviso, `narrar.mjs`) e como gravar a narração |
 | `referencias/receitas.md` | o vídeo inteiro em dois formatos: Reel de lançamento em laço e narrado com a pessoa |
 | `referencias/biblioteca.md` | todos os blocos de animação (`Estudio`, `Acab`, `Efeitos`) com valores típicos |

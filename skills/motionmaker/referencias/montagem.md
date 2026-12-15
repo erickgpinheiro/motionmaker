@@ -128,7 +128,8 @@ batidas do arquivo).
 
 ## Narração (quando ela tem a gravação)
 
-O MotionMaker não gera voz. Com a gravação dela (celular serve, lugar quieto), o vídeo inteiro fica preso à fala: cada
+O MotionMaker não paga voz (sem gravação, a voz gratuita do computador de `narracao.md` serve de provisória e cai
+neste mesmo caminho pelo `transcript.json`). Com a gravação dela (celular serve, lugar quieto), o vídeo inteiro fica preso à fala: cada
 coisa na tela entra na palavra que a nomeia, e nenhum segundo é escrito à mão.
 
 1. **Áudio.** Copie a voz para `assets/voz.mp3` e ponha `<audio id="voz" class="clip" src="assets/voz.mp3"
