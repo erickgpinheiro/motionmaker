@@ -1,0 +1,20 @@
+{
+  "name": "motionmaker",
+  "owner": { "name": "Erick Pinheiro" },
+  "metadata": {
+    "description": "MotionMaker: vídeo com cara de estúdio, feito pelo Claude no seu computador.",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "motionmaker",
+      "source": "./",
+      "description": "Da ideia ao vídeo pronto: roteiro, marca, cenas para aprovar, montagem com som e conferência, no seu computador.",
+      "version": "0.2.0",
+      "author": { "name": "Erick Pinheiro" },
+      "category": "video",
+      "keywords": ["video", "motion", "animation", "reels"],
+      "strict": false
+    }
+  ]
+}

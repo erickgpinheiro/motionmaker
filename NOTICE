@@ -1,0 +1,29 @@
+MotionMaker
+Copyright 2026 Erick Pinheiro
+
+Licenciado sob a Licença Apache, versão 2.0 (arquivo LICENSE).
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+------------------------------------------------------------------------------
+Motor de render / Render engine
+
+O MotionMaker usa o HyperFrames (https://github.com/heygen-com/hyperframes), da HeyGen,
+como motor de render, sob a Licença Apache, versão 2.0. O motor não está neste pacote:
+é baixado do npm (pacote "hyperframes") na instalação. A descrição do contrato de
+composição em skills/motionmaker/referencias/cenas.md foi escrita a partir da documentação
+do HyperFrames.
+
+MotionMaker uses HyperFrames (https://github.com/heygen-com/hyperframes), by HeyGen, as its
+render engine, under the Apache License, Version 2.0. The engine is not included in this
+package: it is downloaded from npm (package "hyperframes") at install time. The description
+of the composition contract in skills/motionmaker/referencias/cenas.md was written from the
+HyperFrames documentation.
+
+------------------------------------------------------------------------------
+Outros componentes baixados na instalação ou no render (não incluídos aqui)
+Other components downloaded at install or render time (not included here)
+
+- GSAP (https://gsap.com), carregado pela composição; licença padrão sem custo da GreenSock.
+- ffmpeg-static (GPL-3.0-or-later), só quando o computador não tem ffmpeg.
+- @ffprobe-installer/ffprobe (LGPL-2.1), só quando o computador não tem ffprobe.
+- Chrome Headless Shell, baixado pelo motor de render (licenças do Chromium).

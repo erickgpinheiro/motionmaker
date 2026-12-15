@@ -1,0 +1,10 @@
+{
+  "name": "motionmaker",
+  "version": "0.2.0",
+  "description": "Vídeo com cara de estúdio, feito pelo Claude no seu computador. Da ideia ao MP4: roteiro, marca, cenas para aprovar, montagem com som e conferência. Sem gerar imagem e sem crédito.",
+  "author": { "name": "Erick Pinheiro" },
+  "homepage": "https://github.com/erickgpinheiro/motionmaker",
+  "repository": "https://github.com/erickgpinheiro/motionmaker",
+  "license": "Apache-2.0",
+  "keywords": ["video", "motion", "motion-graphics", "animation", "reels", "claude-code", "skill"]
+}
