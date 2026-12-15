@@ -9,10 +9,10 @@ texto contam a história sozinhos.
 | Item | Padrão | Muda quando |
 |---|---|---|
 | Formato | vertical 1080x1920 | ela fala em YouTube, apresentação, site (horizontal) ou feed (quadrado) |
-| Duração | 15 a 20 s | anúncio curto (8 a 12 s), explicação com passos (até 30 s) |
+| Duração | 15 a 20 s | anúncio curto (8 a 12 s), explicação com passos (até 30 s), Reel de lançamento (25 a 45 s), narrado (a fala manda) |
 | Cenas | 4 a 6, cada uma com um enquadramento diferente | |
 | Ritmo | um acontecimento a cada 0,5 a 1 s, na grade da trilha | |
-| Narração | nenhuma | ela tem a própria gravação |
+| Narração | nenhuma | ela tem a própria gravação: receita 2 de `receitas.md` |
 | Trilha | a pulsação sintetizada (`montagem.md`) | ela manda uma música com direito de uso |
 | Chamada final | o que fazer e onde, numa frase concreta | |
 

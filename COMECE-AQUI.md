@@ -105,8 +105,19 @@ Leia o `SKILL.md` da skill inteiro (`~/.claude/skills/motionmaker/SKILL.md`; é 
 > Me conta a ideia do seu vídeo em uma frase. Pode ser simples, tipo "um vídeo de 15 segundos mostrando que a minha
 > clínica atende no sábado".
 
+Uma frase basta: a skill não faz interrogatório, completa o que falta e diz o que assumiu. Uma vez, no começo, ela
+pergunta se a pessoa tem um vídeo de referência (arquivo ou link) e o que mais gostou nele; é opcional, e sem
+referência o vídeo segue pelas receitas. O que mais melhora o pedido (para quem é, o que fazer no fim, a marca, o
+material real, a referência, onde vai postar), com exemplos, está em `referencias/pedido.md` da skill.
+
 A partir daí, a skill conduz: roteiro para ela aprovar, a marca (site, logo ou cores), as cenas uma por uma, a
 montagem com som e o vídeo pronto, aberto no computador dela. Os vídeos ficam em `~/MotionMaker/`.
+
+Se ela tem uma gravação dela falando (do celular serve), o vídeo pode ser narrado: a fala dela manda no tempo, ela
+aparece sem o fundo e o motion entra em volta. Na primeira vez, o computador baixa os modelos de transcrição e de
+recorte (alguns minutos, sem chave e sem custo); no Codex, isso também pede o acesso total. Cada vídeo sai em três
+arquivos: o inteiro, o leve (para mandar no WhatsApp e postar pelo celular) e a capa. Na entrega, a skill sugere no
+máximo três melhorias ligadas àquele vídeo (a logo que faltou, a chamada do fim, uma referência).
 
 ## Problemas comuns
 
@@ -118,6 +129,7 @@ montagem com som e o vídeo pronto, aberto no computador dela. Os vídeos ficam 
 | O navegador fecha logo ao abrir no check, na prancha ou no render | No Codex, peça o acesso total (versões antigas do Codex no Mac fechavam o navegador no modo padrão). Fora isso, rode `hf.mjs doctor`. |
 | O ffmpeg não instala | Mac: `brew install ffmpeg`. Windows: `winget install Gyan.FFmpeg`. Depois rode `node instalar.mjs` de novo. |
 | Pouca memória, render lento | Feche outros programas pesados; use o rascunho (`render.mjs --rascunho`) para conferir. |
+| A transcrição ou o recorte param no primeiro uso | É o download do modelo: confira a internet (no Codex, o acesso total) e rode de novo. O recorte de um vídeo longo leva vários minutos; espere sem interromper. |
 | Qualquer outra coisa | `node ~/.claude/skills/motionmaker/scripts/hf.mjs doctor` mostra o que falta; leia e corrija. |
 
 Desinstalar: apague as pastas `~/.claude/skills/motionmaker`, `~/.agents/skills/motionmaker` e `~/.motionmaker`. Os

@@ -261,7 +261,8 @@
     o = Object.assign({ formaSai: null, formaEntra: null, igualar: false }, o || {});
     var a = el(saindo), b = el(entrando), r = null;
     if (o.formaSai && o.formaEntra) r = E.alinharOlhar(b, o.formaSai, o.formaEntra, { escala: o.igualar });
-    gsap.set(b, { opacity: 0 });
+    // O que entra já está escondido (S.cenas). Sem gsap.set aqui: voltar a uma cena que já apareceu a apagaria do
+    // quadro 0 em diante.
     tl.set(a, { opacity: 0 }, t);
     tl.set(b, { opacity: 1 }, t);
     return r;
@@ -327,7 +328,9 @@
         fb.set(Math.min(40, px), 0);
       }
     }
-    ap();
+    // Nada de ap() na montagem: empurraria para fora, do quadro 0 em diante, a cena que entra, e ela pode ser a 1 (volta
+    // ao palco no fim). A própria animação põe cada uma no lugar a partir de t0.
+    if (fb) fb.set(0, 0);
     tl.to(p, { u: 1, duration: o.dur, ease: "none", onUpdate: ap }, t0);
     return { fim: t0 + o.dur };
   };

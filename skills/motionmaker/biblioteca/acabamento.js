@@ -153,7 +153,10 @@
     // em 10 e expo.out em 5; saídas: circ.in e circ.inOut; câmera que desliza: circ.inOut e power3.inOut.
     "acab-circ-chegada":  { f: function (p) { return Math.sqrt(1 - (p - 1) * (p - 1)); }, de: "medido: circ.out (10 de 31 entradas; 9 a 26 quadros, mediana 15)", uso: "palavra, pílula, painel que entra freando" },
     "acab-circ-saida":    { f: function (p) { return 1 - Math.sqrt(1 - p * p); }, de: "medido: circ.in (zoom para trás e rolagem acelerando; 12 a 15 quadros)", uso: "saída que acelera para fora" },
-    "acab-circ-camera":   { f: function (p) { return p < 0.5 ? (1 - Math.sqrt(1 - 4 * p * p)) / 2 : (Math.sqrt(1 - Math.pow(-2 * p + 2, 2)) + 1) / 2; }, de: "medido: circ.inOut (câmera desliza e zoom de saída; 13 a 46 quadros)", uso: "câmera que vai de um lugar a outro dentro da cena" }
+    "acab-circ-camera":   { f: function (p) { return p < 0.5 ? (1 - Math.sqrt(1 - 4 * p * p)) / 2 : (Math.sqrt(1 - Math.pow(-2 * p + 2, 2)) + 1) / 2; }, de: "medido: circ.inOut (câmera desliza e zoom de saída; 13 a 46 quadros)", uso: "câmera que vai de um lugar a outro dentro da cena" },
+    // Peso (0.3.0): o movimento de quem tem massa. Três trechos com tangente contínua nas emendas.
+    "acab-peso":          { f: A.caminho("M0,0 C0.06,0 0.1,-0.045 0.16,-0.03 C0.24,-0.01 0.32,1.09 0.52,1.07 C0.68,1.055 0.8,1 1,1"), de: "antecipa 4% para trás nos primeiros 16%, dispara, passa 7% do ponto e volta devagar", uso: "o que já está na tela e muda de lugar ou de tamanho (S.salta); tampa que abre" },
+    "acab-passa":         { f: A.caminho("M0,0 C0.1,0.45 0.3,1.1 0.5,1.08 C0.66,1.065 0.8,1 1,1"), de: "arranca forte, passa 8% do ponto e volta (sem antecipar: quem entra ainda não estava lá)", uso: "o que entra (S.chega), cartão que pousa no fim de um arco" }
   };
   A.curvas["acab-chicote"].f = function (p) {
     var T = 0.57, t = p * T;
@@ -573,7 +576,9 @@
     tl.fromTo(saindo, { scale: 1 }, { scale: o.escalaSai, duration: o.dur * 0.5, ease: "acab-acelera", immediateRender: false }, t0);
     if (o.sumir) tl.to(saindo, { opacity: 0, duration: 0.05, ease: "none" }, meio - 0.05);
     if (entrando) {
-      gsap.set(entrando, { opacity: 0 });
+      // Na linha do tempo, nunca gsap.set: a cena que entra pode ser uma que já apareceu (a 1, no laço), e um
+      // gsap.set aqui a apagaria desde o quadro 0.
+      tl.set(entrando, { opacity: 0 }, t0);
       tl.set(entrando, { opacity: 1 }, meio - 0.034);
       tl.fromTo(entrando, { scale: o.escalaEntra }, { scale: 1, duration: o.dur * 0.75, ease: "acab-expo-saida", immediateRender: false }, meio - 0.034);
     }
@@ -592,7 +597,9 @@
     tl.fromTo(saindo, { rotation: 0, scale: 1 }, { rotation: o.graus / 2, scale: o.escala, duration: o.dur / 2, ease: "power3.in", immediateRender: false }, t0);
     tl.to(saindo, { opacity: 0, duration: 0.034, ease: "none" }, meio - 0.034);
     if (entrando) {
-      gsap.set(entrando, { opacity: 0 });
+      // Na linha do tempo, nunca gsap.set: a cena que entra pode ser uma que já apareceu (a 1, no laço), e um
+      // gsap.set aqui a apagaria desde o quadro 0.
+      tl.set(entrando, { opacity: 0 }, t0);
       tl.set(entrando, { opacity: 1 }, meio - 0.034);
       tl.fromTo(entrando, { rotation: -o.graus / 2, scale: o.escala }, { rotation: 0, scale: 1, duration: o.dur / 2 + 0.25, ease: "acab-expo-saida", immediateRender: false }, meio - 0.034);
     }

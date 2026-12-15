@@ -17,32 +17,46 @@ const a = args();
 const acao = a._[0] || "conferir";
 
 function chromeDoMotor() {
-  if (!entradaMotor()) return null;
   const r = motor(["browser", "path"], { eco: false });
   const p = (r.saida || "").trim().split(/\r?\n/).pop();
   return r.codigo === 0 && p && existsSync(p) ? p : null;
 }
 
+// Sem o motor em ~/.motionmaker, os scripts rodam o motor pelo npx (baixado uma vez e guardado no cache do npm).
+// Aqui só se confere se ele já está no cache, sem baixar nada.
+function motorPeloNpx() {
+  if (process.env.MOTIONMAKER_MOTOR) return "comando próprio (MOTIONMAKER_MOTOR)";
+  const r = rodar(WIN ? "npx.cmd" : "npx", ["--no-install", `hyperframes@${VERSAO_MOTOR}`, "--version"]);
+  return r.codigo === 0 && r.saida.trim().split(/\r?\n/).pop() === VERSAO_MOTOR ? VERSAO_MOTOR : null;
+}
+
 function conferir() {
   const nodeOk = versaoNodeOk();
   const e = entradaMotor();
+  const npx = e ? null : motorPeloNpx();
   const ff = noPath("ffmpeg") || config().ffmpeg || null;
   const fp = noPath("ffprobe") || config().ffprobe || null;
-  const chrome = e ? chromeDoMotor() : null;
+  const chrome = e || npx ? chromeDoMotor() : null;
   const falta = [];
   if (!nodeOk) falta.push(`Node ${NODE_MINIMO.join(".")} ou mais novo (este é o ${process.versions.node})`);
-  if (!e) falta.push("motor de render");
-  else if (e.versao !== VERSAO_MOTOR) falta.push(`motor na versão ${VERSAO_MOTOR} (instalado: ${e.versao})`);
+  if (!e && !npx) falta.push("motor de render");
+  else if (e && e.versao !== VERSAO_MOTOR) falta.push(`motor na versão ${VERSAO_MOTOR} (instalado: ${e.versao})`);
   if (!ff || !existsSync(ff)) falta.push("ffmpeg");
   if (!fp || !existsSync(fp)) falta.push("ffprobe");
-  if (e && !chrome) falta.push("navegador do motor");
+  if ((e || npx) && !chrome) falta.push("navegador do motor");
+  let transcritor = null;   // só a narração precisa; não entra no "falta"
+  if (e || npx) {
+    const m = motor(["models", "list", "--json"], { eco: false });
+    try { transcritor = JSON.parse(m.saida.slice(m.saida.indexOf("{"))).models.find((x) => x.engine === "parakeet")?.installed ? "parakeet" : null; } catch {}
+  }
   return {
     pronto: falta.length === 0,
     falta,
     node: process.versions.node,
     sistema: `${process.platform}-${process.arch}`,
-    motor: e ? e.versao : null,
-    ffmpeg: ff, ffprobe: fp, navegador: chrome,
+    motor: e ? e.versao : npx,
+    modo: e ? "instalado" : (npx ? (process.env.MOTIONMAKER_MOTOR ? "comando próprio" : "npx") : null),
+    ffmpeg: ff, ffprobe: fp, navegador: chrome, transcritor,
     casa: CASA
   };
 }
@@ -82,6 +96,10 @@ function instalar() {
   const b = motor(["browser", "ensure"]);
   if (b.codigo !== 0) sair("Não consegui baixar o navegador do motor. Confira a internet e rode de novo.", 5);
 
+  console.log("Baixando o transcritor (Parakeet, local, sem chave) que dá o tempo de cada palavra da narração ...");
+  const t = motor(["models", "install", "parakeet"]);
+  if (t.codigo !== 0) console.log("Aviso: o transcritor não instalou agora (o vídeo sem narração não precisa dele). Quando precisar: node <skill>/scripts/hf.mjs models install parakeet");
+
   const d = motor(["doctor", "--json"], { eco: false });
   let doc = null; try { doc = JSON.parse(d.saida.slice(d.saida.indexOf("{"))); } catch {}
   const est = conferir();
@@ -97,8 +115,9 @@ else if (acao === "conferir") {
   const r = conferir();
   if (a.json) console.log(JSON.stringify(r, null, 2));
   else {
-    console.log(r.pronto ? "Motor pronto." : "Falta: " + r.falta.join("; "));
-    console.log(`Node ${r.node} | motor ${r.motor || "-"} | ffmpeg ${r.ffmpeg || "-"} | navegador ${r.navegador ? "ok" : "-"}`);
+    if (r.pronto && r.modo === "npx") console.log("Motor pronto, pelo npx (versão " + r.motor + "). Para não depender da internet nem do cache do npm: node motor.mjs instalar");
+    else console.log(r.pronto ? "Motor pronto." : "Falta: " + r.falta.join("; "));
+    console.log(`Node ${r.node} | motor ${r.motor || "-"} | ffmpeg ${r.ffmpeg || "-"} | navegador ${r.navegador ? "ok" : "-"} | transcritor ${r.transcritor || "- (só para narração: node hf.mjs models install parakeet)"}`);
   }
   process.exit(r.pronto ? 0 : 1);
 } else sair("Uso: node motor.mjs conferir [--json] | instalar");

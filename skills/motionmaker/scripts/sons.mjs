@@ -252,8 +252,188 @@ const RECEITAS = {
       }
       return { L, R };
     }
+  },
+  // ---------------------------------------------------------------- 0.3.0: sons com nome do gesto
+  "pasta-abre": {
+    uso: "pasta, caixa ou tampa que abre (P.abre): estalo de papelão e o ar saindo", vol: 0.4,
+    f(v, dur) {
+      const r = prng(131 + v * 17), D = dur || 0.34, n = N(D), L = new Float32Array(n), R = new Float32Array(n);
+      const bp = biquad("bp"), bp2 = biquad("bp"), lp = biquad("lp"), fb = lerp(520, 680, r()); let fase = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, u = i / n, x = r() * 2 - 1, env = Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.15)), 1.5);
+        fase += 2 * Math.PI * (fb * 0.32 * (1 + 0.5 * Math.exp(-t / 0.02))) / SR;
+        const estalo = lp(x, 2600) * Math.exp(-t / 0.008) * 1.1 + Math.sin(fase) * Math.exp(-t / 0.05) * 0.7;
+        L[i] = estalo + bp(x, logLerp(fb, fb * 2.6, Math.min(1, u * 1.6)), 1.3) * env * 1.45;
+        R[i] = estalo + bp2(x, fb * 2.1, 1.3) * env * 1.4;
+      }
+      return { L, R };
+    }
+  },
+  "pasta-fecha": {
+    uso: "pasta ou caixa que fecha (P.fecha): tapa seco de papelão com o grave por baixo", vol: 0.45,
+    f(v, dur) {
+      const r = prng(137 + v * 23), D = dur || 0.28, n = N(D), L = new Float32Array(n);
+      const lp = biquad("lp"), bp = biquad("bp"), f = lerp(95, 125, r()); let fase = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, x = r() * 2 - 1; fase += 2 * Math.PI * f * (1 + 0.8 * Math.exp(-t / 0.012)) / SR;
+        L[i] = Math.tanh((Math.sin(fase) * Math.exp(-t / 0.07) + lp(x, 2200) * Math.exp(-t / 0.014) * 1.2 + bp(x, 420, 2) * Math.exp(-t / 0.03) * 1.6) * 1.2);
+      }
+      return { L, R: L.slice() };
+    }
+  },
+  papel: {
+    uso: "folha ou cartão de papel que entra, desliza ou sai da pasta (o leque)", vol: 0.3,
+    f(v, dur) {
+      const r = prng(149 + v * 31), D = dur || lerp(0.22, 0.32, r()), n = N(D), L = new Float32Array(n), R = new Float32Array(n);
+      const hp = biquad("hp"), bp = biquad("bp"), dir = r() < 0.5 ? 1 : -1; let am = 1;
+      for (let i = 0; i < n; i++) {
+        const u = i / n, x = r() * 2 - 1;
+        if (i % 90 === 0) am = lerp(0.35, 1, r());          // a textura do papel: pequenos raspões
+        const env = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.7)), 1.3);
+        const s = (hp(x, 2600) * 0.8 + bp(x, logLerp(3200, 1700, u), 1.6) * 1.2) * env * am;
+        const pan = 0.5 + 0.35 * dir * (u * 2 - 1);
+        L[i] = s * Math.cos(pan * Math.PI / 2) * 1.41; R[i] = s * Math.sin(pan * Math.PI / 2) * 1.41;
+      }
+      return { L, R };
+    }
+  },
+  pulo: {
+    uso: "o objeto que pula quando algo cai dentro (P.pula, S.recolhe): boing curto e redondo", vol: 0.28,
+    f(v, dur) {
+      const r = prng(151 + v * 7), D = dur || 0.26, n = N(D), L = new Float32Array(n), f0 = lerp(170, 230, r()); let fase = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, f = f0 * (1 + 1.1 * (1 - Math.exp(-t / 0.03)) * Math.exp(-t / 0.12)) * (1 + 0.04 * Math.sin(2 * Math.PI * 22 * t));
+        fase += 2 * Math.PI * f / SR;
+        L[i] = (Math.sin(fase) + 0.25 * Math.sin(2 * fase)) * Math.min(1, t / 0.004) * Math.exp(-t / 0.08);
+      }
+      return { L, R: L.slice() };
+    }
+  },
+  conquista: {
+    uso: "desbloqueio, meta batida, o selo que confirma: arpejo que sobe (uma vez por vídeo)", vol: 0.28,
+    f(v, dur) {
+      const r = prng(157 + v * 13), D = dur || 1.0, n = N(D), L = new Float32Array(n), R = new Float32Array(n);
+      const raiz = [523.25, 587.33, 659.25][v % 3], notas = [1, 1.26, 1.498, 2].map((k, j) => ({ f: raiz * k, t0: j * lerp(0.06, 0.08, r()), p: 0.3 + 0.13 * j }));
+      for (let i = 0; i < n; i++) {
+        const t = i / SR; let l = 0, rr = 0;
+        for (const nt of notas) { if (t < nt.t0) continue; const tt = t - nt.t0, s = (Math.sin(2 * Math.PI * nt.f * tt) + 0.35 * Math.sin(2 * Math.PI * nt.f * 2.01 * tt) * Math.exp(-tt / 0.08)) * Math.exp(-tt / 0.32) * Math.min(1, tt / 0.003); l += s * (1 - nt.p); rr += s * nt.p; }
+        L[i] = l * 0.4; R[i] = rr * 0.4;
+      }
+      return { L: reverb(L, 0.24), R: reverb(R, 0.24, 1.05) };
+    }
+  },
+  carimbo: {
+    uso: "carimbo, selo que bate na folha: tranco seco de borracha (junto com S.impacto)", vol: 0.5,
+    f(v, dur) {
+      const r = prng(163 + v * 19), D = dur || 0.42, n = N(D), L = new Float32Array(n);
+      const lp = biquad("lp"), bp = biquad("bp"), f = lerp(80, 96, r()), fm = lerp(380, 460, r()); let fase = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, x = r() * 2 - 1; fase += 2 * Math.PI * f * (1 + 1.4 * Math.exp(-t / 0.01)) / SR;
+        L[i] = Math.tanh((Math.sin(fase) * Math.exp(-t / 0.09) * 1.3 + lp(x, 3000) * Math.exp(-t / 0.006) * 1.3 + bp(x, fm, 3) * Math.exp(-t / 0.025) * 2.2) * 1.5);
+      }
+      return { L: reverb(L, 0.1, 0.7), R: reverb(L, 0.1, 0.74) };
+    }
+  },
+  check: {
+    uso: "item marcado como feito, visto da mensagem: dois toques agudos e curtos", vol: 0.3,
+    f(v, dur) {
+      const r = prng(167 + v * 41), D = dur || 0.32, n = N(D), L = new Float32Array(n), f1 = lerp(1650, 1900, r()), f2 = f1 * 1.335;
+      for (let i = 0; i < n; i++) {
+        const t = i / SR; let s = 0;
+        for (const [f, t0] of [[f1, 0], [f2, 0.07]]) { if (t < t0) continue; const tt = t - t0; s += (Math.sin(2 * Math.PI * f * tt) + 0.4 * Math.sin(6 * Math.PI * f * tt) * Math.exp(-tt / 0.01)) * Math.exp(-tt / 0.06) * Math.min(1, tt / 0.002); }
+        L[i] = s * 0.5;
+      }
+      return { L: reverb(L, 0.12), R: reverb(L, 0.12, 1.04) };
+    }
+  },
+  mensagem: {
+    uso: "balão que chega no chat ou no direct: o estouro de bolha (o sino de alerta é a notificacao)", vol: 0.34,
+    f(v, dur) {
+      const r = prng(173 + v * 11), D = dur || 0.18, n = N(D), L = new Float32Array(n), a = lerp(380, 460, r()), b = a * lerp(2.1, 2.5, r()); let fase = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / SR; fase += 2 * Math.PI * logLerp(a, b, Math.min(1, t / 0.035)) / SR;
+        L[i] = Math.sin(fase) * Math.min(1, t / 0.002) * Math.exp(-t / 0.045);
+      }
+      return { L, R: L.slice() };
+    }
+  },
+  tecla: {
+    uso: "uma tecla só: letra grande que aparece, Enter, enviar (para a frase inteira, digitacao)", vol: 0.36,
+    f(v, dur) {
+      const r = prng(179 + v * 29), D = dur || 0.09, n = N(D), L = new Float32Array(n), hp = biquad("hp"), bp = biquad("bp"), lp = biquad("lp"), f = lerp(2000, 2900, r()), fc = lerp(260, 340, r());
+      for (let i = 0; i < n; i++) {
+        const t = i / SR - 0.004, x = r() * 2 - 1; if (t < 0) continue;          // 4 ms de folga: a borda do arquivo não come o ataque
+        const volta = t > 0.035 ? Math.exp(-(t - 0.035) / 0.004) * 0.45 : 0;
+        L[i] = hp(x, 2000) * (Math.exp(-t / 0.0015) + volta) * 0.8 + bp(x, f, 7) * Math.exp(-t / 0.01) * 2.4 + lp(x, fc) * Math.exp(-t / 0.02) * 1.6;
+      }
+      return { L, R: L.slice() };
+    }
+  },
+  janela: {
+    uso: "janela, tela ou telefone que atravessa o quadro: passagem com o tom que cai (Doppler)", vol: 0.34,
+    f(v, dur) {
+      const r = prng(181 + v * 37), D = dur || lerp(0.45, 0.6, r()), n = N(D), L = new Float32Array(n), R = new Float32Array(n);
+      const bp = biquad("bp"), bp2 = biquad("bp"), dir = r() < 0.5 ? 1 : -1, f0 = lerp(620, 760, r()); let fase = 0;
+      for (let i = 0; i < n; i++) {
+        const u = i / n, x = r() * 2 - 1, perto = Math.exp(-Math.pow((u - 0.5) / 0.2, 2));
+        fase += 2 * Math.PI * f0 * (1.18 - 0.36 / (1 + Math.exp(-(u - 0.5) * 14))) / SR;
+        const s = (bp(x, logLerp(900, 4200, perto), 1.2) * 1.8 + Math.sin(fase) * 0.22) * perto, corpo = bp2(x, 300, 0.8) * perto * 0.5;
+        const pan = 0.5 + 0.48 * dir * Math.tanh((u - 0.5) * 5);
+        L[i] = (s + corpo) * Math.cos(pan * Math.PI / 2) * 1.41; R[i] = (s + corpo) * Math.sin(pan * Math.PI / 2) * 1.41;
+      }
+      return { L, R };
+    }
+  },
+  virada: {
+    uso: "carta, placa ou cartão que vira (S.contagem com material carta): dois raspões rápidos", vol: 0.3,
+    f(v, dur) {
+      const r = prng(191 + v * 3), D = dur || 0.16, n = N(D), L = new Float32Array(n), hp = biquad("hp"), bp = biquad("bp"), d2 = lerp(0.04, 0.06, r());
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, x = r() * 2 - 1, e = Math.exp(-t / 0.012) + (t > d2 ? Math.exp(-(t - d2) / 0.018) * 0.8 : 0);
+        L[i] = (hp(x, 1800) * 0.9 + bp(x, 2600, 1.5) * 1.2) * e;
+      }
+      return { L, R: L.slice() };
+    }
+  },
+  sino: {
+    uso: "o fim da chamada, o presente que chegou: sino limpo e longo (uma vez por vídeo)", vol: 0.24,
+    f(v, dur) {
+      const r = prng(197 + v * 5), D = dur || 1.4, n = N(D), L = new Float32Array(n), f = [1046.5, 1174.66, 987.77][v % 3] * lerp(0.995, 1.005, r());
+      const parc = [[1, 1, 0.9], [2.76, 0.45, 0.45], [5.4, 0.25, 0.2], [8.93, 0.12, 0.1]];
+      for (let i = 0; i < n; i++) { const t = i / SR; let s = 0; for (const [k, a, d] of parc) s += Math.sin(2 * Math.PI * f * k * t) * a * Math.exp(-t / d); L[i] = s * Math.min(1, t / 0.002) * 0.4; }
+      return { L: reverb(L, 0.25, 1.1), R: reverb(L, 0.25, 1.16) };
+    }
   }
 };
+
+// Variação automática: do 2º uso em diante o mesmo som sai com tom e brilho um pouco diferentes (até uns 5% no tom,
+// para cima ou para baixo conforme o uso), além da semente nova. Dois sons iguais seguidos nunca soam idênticos.
+function variar({ L, R }, v) {
+  if (v <= 1) return { L, R };
+  const k = 1 + 0.05 * Math.sin(v * 2.399), b = 0.35 * Math.cos(v * 1.7);
+  const n = Math.max(2, Math.floor(L.length / k)), oL = new Float32Array(n), oR = new Float32Array(n);
+  let sL = 0, sR = 0; const a = 1 - Math.exp(-2 * Math.PI * 2500 / SR);
+  for (let i = 0; i < n; i++) {
+    const x = i * k, j = Math.min(L.length - 1, Math.floor(x)), fr = x - Math.floor(x), j2 = Math.min(L.length - 1, j + 1);
+    const l = L[j] + (L[j2] - L[j]) * fr, rr = R[j] + (R[j2] - R[j]) * fr;
+    sL += a * (l - sL); sR += a * (rr - sR);
+    oL[i] = l + b * (l - sL); oR[i] = rr + b * (rr - sR);     // b > 0 mais brilho, b < 0 mais escuro
+  }
+  return { L: oL, R: oR };
+}
+
+// Com narração: efeito no meio de uma palavra briga com a voz. Devolve a palavra em que o instante cai (longe das
+// bordas, 0,06 s), ou null.
+function lerFala(pasta) {
+  const arq = join(pasta, "assets", "fala.js");
+  if (!existsSync(arq)) return null;
+  try { const m = readFileSync(arq, "utf8").match(/window\.FALA\s*=\s*([\s\S]*?);\s*$/m); return m ? JSON.parse(m[1]).palavras || null : null; } catch { return null; }
+}
+function noMeioDaPalavra(palavras, t) {
+  if (!palavras) return null;
+  for (const [w, a, b] of palavras) if (t > a + 0.06 && t < b - 0.06) return w;
+  return null;
+}
 
 
 // ------------------------------------------------------------------ trilha (a pulsação do vídeo)
@@ -360,7 +540,7 @@ function wav({ L, R }) {
 export function gerar(tipo, v = 1, dur) {
   const rc = RECEITAS[tipo];
   if (!rc) throw new Error(`Som desconhecido: ${tipo}. Rode "node sons.mjs lista".`);
-  const s = normalizar(rc.f(v, dur), tipo === "picote" ? -5 : -2);
+  const s = normalizar(variar(rc.f(v, dur), v), tipo === "picote" ? -5 : -2);
   const d = s.L.length / SR;
   const pico = rc.alinha === "inicio" ? 0 : rc.alinha === "fim" ? d - 0.02 : picoSentido(s);
   return { buf: wav(s), pico, dur: d };
@@ -384,7 +564,7 @@ function colocar(pasta) {
   if (!/<!-- sons:inicio -->[\s\S]*<!-- sons:fim -->/.test(p.html)) sair("Faltam as marcas <!-- sons:inicio --> e <!-- sons:fim --> dentro da raiz da composição.");
 
   const dirSons = join(p.pasta, "assets", "sons"); mkdirSync(dirSons, { recursive: true });
-  const usados = {}, tags = [], relatorio = [];
+  const usados = {}, tags = [], relatorio = [], palavras = lerFala(p.pasta);
   lista.forEach((it, k) => {
     const id = "som-" + String(k + 1).padStart(2, "0");
     if (it.som === "musica") {
@@ -420,9 +600,13 @@ function colocar(pasta) {
     let dur = g.dur - corte;
     if (ini >= p.duracao) { relatorio.push(`${id}: ${it.som} em ${t.toFixed(2)} s passa do fim do vídeo; ficou de fora`); return; }
     if (ini + dur > p.duracao) dur = p.duracao - ini;
-    const vol = it.vol ?? RECEITAS[it.som].vol;
+    let vol = it.vol ?? RECEITAS[it.som].vol;
+    const w = noMeioDaPalavra(palavras, t);
+    let aviso = "";
+    if (w && it.vol == null && vol > 0.28) { vol = 0.28; aviso = ` (baixado para 0.28: cai no meio de "${w}"; leve para a borda da palavra ou deixe assim)`; }
+    else if (w && vol > 0.3) aviso = ` (cai no meio de "${w}" com vol ${vol}: a voz perde; use 0.26 a 0.3 ou mude o instante)`;
     tags.push(`<audio id="${id}" src="assets/sons/${nome}" data-start="${ini.toFixed(3)}" data-duration="${dur.toFixed(3)}"${corte ? ` data-media-start="${corte.toFixed(3)}"` : ""} data-track-index="${40 + k}" data-volume="${vol}"></audio>`);
-    relatorio.push(`${id}: ${it.som} (variação ${v}) com o pico em ${t.toFixed(2)} s, volume ${vol}`);
+    relatorio.push(`${id}: ${it.som} (variação ${v}) com o pico em ${t.toFixed(2)} s, volume ${vol}${aviso}`);
   });
   const bloco = "<!-- sons:inicio -->\n  " + tags.join("\n  ") + "\n  <!-- sons:fim -->";
   const novo = p.html.replace(/<!-- sons:inicio -->[\s\S]*?<!-- sons:fim -->/, bloco);

@@ -1,0 +1,427 @@
+<!doctype html>
+<!--
+  BASE 2 do MotionMaker: caso com números (um caso de antes e depois contado pela conta, em 16 s, sem narração).
+  Leia a FICHA.md desta pasta antes de mexer. Ela separa as duas coisas que estão misturadas aqui:
+
+  [LÓGICA]   a edição: as 5 batidas (o prejuízo já no quadro 0, a conta linha a linha, o que mudou com o antigo
+             riscado, a comparação em barras com o número velho riscado, o fecho com o ganho contando no lugar do
+             negócio), a grade de 0,5 s, um acontecimento grande por batida, cada cena com outro palco, a câmera que
+             nunca para, o som em cada acontecimento. Isso serve a qualquer caso: NÃO MEXER no ritmo.
+  [CONTEÚDO] o tema do exemplo (uma padaria inventada, "Forno da Esquina", que jogava pão fora no fim do dia): os
+             números, os textos, os pães, o recibo, as assadeiras, o quadro de giz, o toldo. É só ilustração: TROQUE
+             INTEIRO pelo caso da pessoa. Não copie o tema, copie a lógica.
+
+  Cada bloco abaixo leva [LÓGICA] ou [CONTEÚDO] no comentário.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Base 2: caso com números</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/estudio/acabamento.js"></script>
+<script src="assets/estudio/efeitos.js"></script>
+<script src="assets/estudio/estudio.js"></script>
+<style>
+/* fontes:inicio */
+  @font-face { font-family: "Archivo Black"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/archivo-black-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Archivo Black"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/archivo-black-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/montserrat-latin-ext-800.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/montserrat-latin-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  /* fontes:fim */
+
+  /* marca:inicio */
+  /* [CONTEÚDO] as cores e as fontes do negócio. Troque pela marca da pessoa (node scripts/marca.mjs). */
+  :root {
+    --fundo: #7E2A1A; --tinta: #FFF4E2; --destaque: #FFC94A; --apoio: #2E1A12; --suave: #F2D8B8;
+    --fonte-titulo: "Archivo Black", sans-serif; --fonte-texto: "Montserrat", sans-serif;
+  }
+  /* marca:fim */
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--fundo); }
+  #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--tinta); background: var(--fundo);
+          font-family: var(--fonte-texto); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+  .camada { position: absolute; inset: 0; }
+  .cena { position: absolute; inset: 0; }
+  .cena-in { position: absolute; inset: 0; transform-origin: 50% 55%; }
+  .peca { position: absolute; display: block; }
+  .d { color: var(--destaque); }
+
+  /* [LÓGICA] o texto: coluna dentro da área segura (x 170 a 850, a partir de y 390; abaixo de y 840, só até x 780,
+     por causa dos botões do TikTok). Título de 100 px com até 10 letras por linha; o número do caso é a maior coisa
+     da tela (300 a 400 px). */
+  .coluna { position: absolute; left: 170px; top: 390px; width: 680px; }
+  .t100 { font-family: var(--fonte-titulo); font-size: 100px; line-height: 1.0; letter-spacing: -0.02em; }
+  .num { font-family: var(--fonte-titulo); line-height: 0.86; letter-spacing: -0.04em; }
+  .tx { font-family: var(--fonte-texto); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+  .pilula { display: inline-block; border: 7px solid var(--tinta); border-radius: 99px; padding: 6px 40px 12px; }
+  .selo { position: absolute; font-family: var(--fonte-titulo); border: 10px solid var(--tinta); border-radius: 18px;
+          padding: 0 28px 8px; background: var(--fundo); color: var(--tinta); }
+
+  /* [CONTEÚDO] os palcos do exemplo (um por cena; nenhuma cena repete o palco e nenhum topo fica liso). */
+  .azulejo { position: absolute; inset: -300px; background-color: var(--fundo);
+             background-image: linear-gradient(rgba(255,244,226,0.10) 5px, transparent 5px), linear-gradient(90deg, rgba(255,244,226,0.10) 5px, transparent 5px),
+                               radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0 40px, transparent 41px);
+             background-size: 150px 150px; }
+  .balcao { position: absolute; left: -300px; right: -300px; top: 1250px; bottom: -300px;
+            background: repeating-linear-gradient(180deg, #5A321F 0 26px, #4C2A1A 26px 30px, #633922 30px 70px); }
+  .balcao::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30px; background: #3A2118; }
+  .luz { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(255,236,205,0.22) 0%, rgba(255,236,205,0.04) 45%, rgba(0,0,0,0.26) 100%); }
+  .kraft { position: absolute; inset: -300px; background-color: #A87B4C;
+           background-image: linear-gradient(rgba(60,30,10,0.28) 4px, transparent 4px), linear-gradient(90deg, rgba(60,30,10,0.28) 4px, transparent 4px),
+                             repeating-linear-gradient(12deg, rgba(90,50,20,0.14) 0 3px, transparent 3px 19px);
+           background-size: 72px 72px, 72px 72px, auto; }
+  .tampo { position: absolute; left: -300px; right: -300px; top: -300px; height: 560px;
+           background: repeating-linear-gradient(180deg, #5A321F 0 26px, #4C2A1A 26px 30px, #633922 30px 70px); }
+  .tampo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: #3A2118; }
+  .forno { position: absolute; inset: -300px; background-color: #6A3A22;
+           background-image: linear-gradient(rgba(0,0,0,0.35) 8px, transparent 8px), linear-gradient(90deg, rgba(0,0,0,0.35) 8px, transparent 8px);
+           background-size: 180px 90px; }
+  .brasa { position: absolute; left: -200px; right: -200px; top: 1150px; height: 1000px;
+           background: radial-gradient(ellipse at 50% 30%, rgba(255,140,40,0.55), rgba(255,90,20,0.15) 45%, transparent 70%); }
+  .boca { position: absolute; left: 110px; top: 640px; width: 860px; height: 700px; border-radius: 430px 430px 0 0;
+          background: radial-gradient(ellipse at 50% 85%, #B8501F 0%, #7A2E14 35%, #3A160A 75%, #24100A 100%);
+          box-shadow: 0 0 0 34px #8E4A2C, 0 0 0 42px rgba(0,0,0,0.35); }
+  .giz { position: absolute; inset: -300px; background-color: #26332D;
+         background-image: radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.10), transparent 40%),
+                           radial-gradient(ellipse at 75% 70%, rgba(255,255,255,0.07), transparent 45%),
+                           linear-gradient(rgba(255,255,255,0.10) 3px, transparent 3px), linear-gradient(90deg, rgba(255,255,255,0.10) 3px, transparent 3px);
+         background-size: auto, auto, 90px 90px, 90px 90px; }
+  .moldura-topo { position: absolute; left: -300px; right: -300px; top: -300px; height: 500px;
+                  background: repeating-linear-gradient(180deg, #6B4226 0 30px, #5C381F 30px 34px, #7A4C2C 34px 70px); box-shadow: inset 0 -22px 0 #855531; }
+  .moldura { position: absolute; left: -300px; right: -300px; top: 1280px; bottom: -300px; background: #6B4226;
+             box-shadow: inset 0 18px 0 #855531; }
+
+  /* [CONTEÚDO] o pão, a assadeira e a lixeira, desenhados por código (sem foto) */
+  .pao { position: absolute; width: 150px; height: 84px; border-radius: 50% / 60%;
+         background: radial-gradient(ellipse at 40% 28%, #F6C27A 0%, #D88A3A 45%, #9A561F 100%);
+         box-shadow: 0 10px 0 rgba(0,0,0,0.22); }
+  .pao::after { content: ""; position: absolute; left: 22%; right: 18%; top: 26%; bottom: 30%; border-radius: 40%;
+                background: repeating-linear-gradient(115deg, transparent 0 18px, rgba(255,236,190,0.85) 18px 25px); }
+  .pao.p { width: 120px; height: 68px; }
+  .assadeira { position: absolute; height: 44px; border-radius: 10px 10px 22px 22px;
+               background: linear-gradient(180deg, #9AA0A6 0%, #5D636A 60%, #3E4349 100%); box-shadow: 0 12px 0 rgba(0,0,0,0.25); }
+  .lixo-corpo { position: absolute; width: 230px; height: 290px; clip-path: polygon(3% 0, 97% 0, 88% 100%, 12% 100%);
+                background: repeating-linear-gradient(90deg, rgba(0,0,0,0.20) 0 10px, transparent 10px 44px),
+                            linear-gradient(90deg, #4E5D56 0%, #8C9D93 40%, #4E5D56 100%); }
+  .lixo-tampa { position: absolute; width: 256px; height: 36px; border-radius: 12px; background: #3B4842; transform-origin: 0% 100%; }
+
+  /* [CONTEÚDO] o recibo (cena 2): papel branco com a borda de baixo picotada */
+  .recibo { position: absolute; left: 180px; top: 525px; width: 600px; height: 690px; background: #FFFDF7; color: var(--apoio);
+            padding: 44px 36px 0; box-shadow: 0 26px 0 rgba(0,0,0,0.18);
+            clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
+  .recibo .lin { font-size: 54px; margin-bottom: 26px; }
+  .recibo .traco { height: 0; border-top: 8px dashed var(--apoio); margin: 10px 0 30px; opacity: 0.6; }
+
+  /* [CONTEÚDO] o toldo da fachada (cena 5): listras e a borda em ondas */
+  .toldo { position: absolute; left: -120px; right: -120px; top: -60px; height: 330px;
+           background: repeating-linear-gradient(90deg, var(--destaque) 0 90px, var(--tinta) 90px 180px); }
+  .toldo::after { content: ""; position: absolute; left: 0; right: 0; bottom: -44px; height: 46px;
+                  background: radial-gradient(circle at 45px 0, var(--destaque) 44px, transparent 45px) 0 0 / 180px 46px,
+                              radial-gradient(circle at 135px 0, var(--tinta) 44px, transparent 45px) 0 0 / 180px 46px; }
+  .placa { position: absolute; left: 170px; top: 360px; width: 680px; height: 150px; border-radius: 18px; background: #3A2118;
+           border: 8px solid #6B4226; display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="16.7" data-fps="30">
+  <div id="tremor" class="camada">
+    <div id="camT" class="camada">
+      <div id="cam" class="camada">
+
+        <!-- CENA 1 · O PREJUÍZO. [LÓGICA] o número do caso já no quadro 0 (é a capa), maior que tudo; o prejuízo
+             acontecendo em ação na metade de baixo, de novo e de novo, até o selo que dá nome a ele.
+             [CONTEÚDO] os pães indo para a lixeira e os textos. -->
+        <div id="c1" class="cena">
+          <div id="c1-in" class="cena-in">
+            <div class="azulejo" data-layout-allow-overflow></div>
+            <div class="balcao" data-layout-allow-overflow></div>
+            <div class="luz"></div>
+            <div class="coluna">
+              <div id="c1-t1" class="t100">Jogávamos</div>
+              <div id="c1-t2" class="t100">fora</div>
+              <div id="c1-42" class="num d" style="font-size: 400px; margin-top: 6px; display: inline-block;">42</div>
+            </div>
+            <div id="c1-dia" class="tx peca" style="left: 170px; top: 948px; font-size: 76px;">pães por dia</div>
+            <div class="assadeira" style="left: 150px; top: 1190px; width: 510px;"></div>
+            <div id="c1-a1" class="pao" style="left: 160px; top: 1112px;"></div>
+            <div id="c1-a2" class="pao" style="left: 310px; top: 1112px;"></div>
+            <div id="c1-a3" class="pao" style="left: 460px; top: 1112px;"></div>
+            <div id="c1-b1" class="pao" style="left: 230px; top: 1060px;"></div>
+            <div id="c1-b2" class="pao" style="left: 380px; top: 1060px;"></div>
+            <div id="c1-c1" class="pao" style="left: 305px; top: 1010px;"></div>
+            <div id="c1-nova" class="peca" style="left: 150px; top: 1000px; width: 510px; height: 200px;">
+              <div class="pao" style="left: 10px; top: 112px;"></div><div class="pao" style="left: 160px; top: 112px;"></div>
+              <div class="pao" style="left: 310px; top: 112px;"></div><div class="pao" style="left: 80px; top: 60px;"></div>
+              <div class="pao" style="left: 230px; top: 60px;"></div><div class="pao" style="left: 155px; top: 10px;"></div>
+            </div>
+            <div id="c1-tampa" class="lixo-tampa" style="left: 687px; top: 1090px;" data-layout-allow-overflow></div>
+            <div class="lixo-corpo" style="left: 700px; top: 1124px;" data-layout-allow-overflow></div>
+            <div id="c1-selo" class="selo" style="left: 200px; top: 1070px; font-size: 100px; transform: rotate(-8deg);">no lixo</div>
+          </div>
+        </div>
+
+        <!-- CENA 2 · A CONTA. [LÓGICA] outro palco (de perto, sobre o balcão); uma linha da conta por batida e o papel
+             sobe a cada linha, como recibo saindo; o total conta e bate. [CONTEÚDO] o recibo e os valores. -->
+        <div id="c2" class="cena">
+          <div id="c2-in" class="cena-in">
+            <div class="kraft" data-layout-allow-overflow></div>
+            <div class="tampo" data-layout-allow-overflow></div>
+            <div class="luz"></div>
+            <div class="coluna" style="top: 340px;"><div id="c2-t" class="t100" style="font-size: 108px; white-space: nowrap; color: var(--tinta);">Fiz a conta</div></div>
+            <div id="c2-recibo" class="recibo">
+              <div id="c2-l1" class="tx lin">42 pães por dia</div>
+              <div id="c2-l2" class="tx lin">× R$ 1,00 cada</div>
+              <div id="c2-l3" class="tx lin">× 30 dias</div>
+              <div id="c2-traco" class="traco"></div>
+              <div id="c2-total" class="num" style="font-size: 104px; color: var(--fundo); display: inline-block;">R$ 1.260</div>
+              <div id="c2-mes" class="tx" style="font-size: 54px; margin-top: 18px;">por mês, no lixo</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENA 3 · O QUE MUDOU. [LÓGICA] o jeito antigo escrito e riscado; o novo chega item por item, um por batida,
+             cada um grande. [CONTEÚDO] as três fornadas. -->
+        <div id="c3" class="cena">
+          <div id="c3-in" class="cena-in">
+            <div class="forno" data-layout-allow-overflow></div>
+            <div class="brasa" data-layout-allow-overflow></div>
+            <div class="boca" data-layout-allow-overflow></div>
+            <div class="coluna">
+              <div id="c3-velho" data-layout-allow-occlusion class="tx pilula" style="font-size: 72px;"><span>Tudo às 5h</span></div>
+              <div id="c3-t" class="t100" style="margin-top: 36px;">Agora,<br><span class="d">em 3 vezes</span></div>
+            </div>
+            <div id="c3-novo" class="tx peca d" style="left: 170px; top: 405px; font-size: 64px;">Quente o dia todo</div>
+            <div id="c3-r1" class="peca" style="left: 170px; top: 760px; width: 610px; height: 150px;">
+              <div class="num" style="position: absolute; left: 0; top: 30px; font-size: 96px;">6h</div>
+              <div class="assadeira" style="left: 190px; top: 96px; width: 420px;"></div>
+              <div class="pao p" style="left: 205px; top: 36px;"></div><div class="pao p" style="left: 340px; top: 36px;"></div><div class="pao p" style="left: 475px; top: 36px;"></div>
+            </div>
+            <div id="c3-r2" class="peca" style="left: 170px; top: 920px; width: 610px; height: 150px;">
+              <div class="num" style="position: absolute; left: 0; top: 30px; font-size: 96px;">11h</div>
+              <div class="assadeira" style="left: 190px; top: 96px; width: 420px;"></div>
+              <div class="pao p" style="left: 205px; top: 36px;"></div><div class="pao p" style="left: 340px; top: 36px;"></div><div class="pao p" style="left: 475px; top: 36px;"></div>
+            </div>
+            <div id="c3-r3" class="peca" style="left: 170px; top: 1080px; width: 610px; height: 150px;">
+              <div class="num" style="position: absolute; left: 0; top: 30px; font-size: 96px;">16h</div>
+              <div class="assadeira" style="left: 190px; top: 96px; width: 420px;"></div>
+              <div class="pao p" style="left: 205px; top: 36px;"></div><div class="pao p" style="left: 340px; top: 36px;"></div><div class="pao p" style="left: 475px; top: 36px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENA 4 · A COMPARAÇÃO. [LÓGICA] antes e depois lado a lado, do mesmo tamanho no começo; o depois encolhe,
+             o número velho é riscado e o novo bate; o dinheiro vem por último, o velho riscado e o novo grande.
+             [CONTEÚDO] o quadro de giz, as barras e os valores. -->
+        <div id="c4" class="cena">
+          <div id="c4-in" class="cena-in">
+            <div class="giz" data-layout-allow-overflow></div>
+            <div class="moldura" data-layout-allow-overflow></div>
+            <div class="moldura-topo" data-layout-allow-overflow></div>
+            <div id="c4-t" class="coluna"><div class="t100">Um mês</div><div class="t100 d">depois</div></div>
+            <div id="c4-v1" data-layout-allow-occlusion class="num peca" style="left: 190px; top: 390px; font-size: 110px;"><span>R$ 1.260</span></div>
+            <div id="c4-v2" class="num peca d" style="left: 190px; top: 520px; font-size: 130px;">R$ 180</div>
+            <div id="c4-ba" class="peca" style="left: 200px; top: 745px; width: 200px; height: 415px; border-radius: 16px 16px 0 0; background: var(--tinta);"></div>
+            <div id="c4-bd" class="peca" style="left: 480px; top: 745px; width: 200px; height: 415px; border-radius: 16px 16px 0 0; background: var(--destaque);"></div>
+            <div id="c4-na" class="num peca" style="left: 200px; top: 640px; width: 200px; text-align: center; font-size: 110px;">42</div>
+            <div id="c4-nd" data-layout-allow-occlusion class="num peca" style="left: 480px; top: 640px; width: 200px; text-align: center; font-size: 110px;"><span>42</span></div>
+            <div id="c4-n6" class="num peca d" style="left: 480px; top: 960px; width: 200px; text-align: center; font-size: 140px;">6</div>
+            <div id="c4-la" class="tx peca" style="left: 200px; top: 1105px; width: 200px; text-align: center; font-size: 44px; color: var(--apoio);">antes</div>
+            <div id="c4-ld" class="tx peca" style="left: 480px; top: 1105px; width: 200px; text-align: center; font-size: 44px; color: var(--apoio);">depois</div>
+          </div>
+        </div>
+
+        <!-- CENA 5 · O FECHO. [LÓGICA] o lugar do negócio cai na tela (nunca nome numa pílula), o ganho conta, e a
+             chamada diz o que o cliente encontra lá. [CONTEÚDO] o toldo, a placa e a chamada. -->
+        <div id="c5" class="cena">
+          <div id="c5-in" class="cena-in">
+            <div class="azulejo" data-layout-allow-overflow></div>
+            <div class="balcao" style="top: 1320px;" data-layout-allow-overflow></div>
+            <div class="luz"></div>
+            <div id="c5-toldo" class="toldo" data-layout-allow-overflow></div>
+            <div id="c5-placa" class="placa"><div class="num" style="font-size: 56px; color: var(--tinta);">Forno da Esquina</div></div>
+            <div id="c5-ganho" class="num peca d" style="left: 170px; top: 540px; font-size: 140px;">R$ 0</div>
+            <div id="c5-mais" class="tx peca" style="left: 170px; top: 690px; font-size: 68px; width: 680px;">a mais no caixa, todo mês</div>
+            <div id="c5-cham" class="peca" style="left: 170px; top: 880px; padding: 18px 40px 26px; border-radius: 28px; background: var(--destaque); color: var(--apoio); transform: rotate(-3deg);">
+              <div class="num" style="font-size: 72px; line-height: 1.12;">Pão quente</div>
+              <div class="num" style="font-size: 72px; line-height: 1.12;">até as 19h</div>
+            </div>
+            <div id="c5-cesta" class="peca" style="left: 300px; top: 1250px; width: 500px; height: 120px;" data-layout-allow-overflow>
+              <div class="pao" style="left: 0; top: 20px;"></div><div class="pao" style="left: 170px; top: 0;"></div><div class="pao" style="left: 340px; top: 20px;"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- sons:inicio -->
+  <!-- sons:fim -->
+</div>
+
+<script>
+// [LÓGICA] A grade: trilha a 120 bpm, batida de 0,5 s. Cada nome abaixo é um acontecimento grande, uma batida depois
+// do outro (nunca mais de 1 s sem nada novo). Trocou o caso? Mantenha os tempos; troque só o que acontece em cada um.
+const T = {
+  p1: 0.25, dia: 0.75, p2: 1.25, nova: 1.75, p3: 2.25, selo: 2.75, troca1: 3.25,
+  l1: 3.75, l2: 4.25, l3: 4.75, total: 5.25, mes: 5.75, amassa: 6.25, troca2: 6.75,
+  risca3: 7.2, titulo3: 7.6, r1: 7.9, r2: 8.25, r3: 8.6, novo3: 8.95, pulsa: 9.85, troca3: 10.5,
+  bd: 11.0, encolhe: 11.5, seis: 12.0, velho: 12.5, novo4: 13.0, troca4: 13.5,
+  ganho: 13.85, mais: 14.2, cham: 14.6, cesta: 15.1, balanca: 15.6, final: 16.1, fim: 16.7
+};
+
+// [LÓGICA] As cinco batidas do caso com números. Os nomes servem a qualquer caso.
+const CENAS = [
+  { nome: "O prejuízo: o número no quadro 0", ini: 0, fim: 3.25 },
+  { nome: "A conta: uma linha por batida", ini: 3.25, fim: 6.75 },
+  { nome: "O que mudou: o antigo riscado", ini: 6.75, fim: 10.5 },
+  { nome: "A comparação: antes e depois", ini: 10.5, fim: 13.5 },
+  { nome: "O fecho: o ganho no lugar do negócio", ini: 13.5, fim: 16.7 }
+];
+
+// [LÓGICA] Um som por acontecimento, na grade. Os nomes são os do scripts/sons.mjs (node sons.mjs lista).
+const SONS = [
+  { som: "trilha", bpm: 120, clima: "pulso", quebras: ["troca4"] },
+  { som: "sopro-curto", em: "p1 + 0.05" },
+  { som: "pulo", em: "p1 + 0.5" },
+  { som: "toque", em: "dia + 0.1" },
+  { som: "sopro-curto", em: "p2 + 0.05" },
+  { som: "pulo", em: "p2 + 0.5" },
+  { som: "estalo", em: "nova + 0.1" },
+  { som: "sopro", em: "p3 + 0.05" },
+  { som: "carimbo", em: "selo + 0.12" },
+  { som: "chicote", em: "troca1 + 0.12" },
+  { som: "papel", em: "l1 + 0.05" },
+  { som: "papel", em: "l2 + 0.05" },
+  { som: "papel", em: "l3 + 0.05" },
+  { som: "tique", em: "total" },
+  { som: "batida", em: "total + 0.5" },
+  { som: "toque", em: "mes + 0.1" },
+  { som: "grave", em: "amassa + 0.05" },
+  { som: "sopro", em: "troca2 + 0.15" },
+  { som: "estalo", em: "risca3 + 0.05" },
+  { som: "batida", em: "titulo3 + 0.12" },
+  { som: "toque", em: "r1 + 0.15" },
+  { som: "toque", em: "r2 + 0.15" },
+  { som: "toque", em: "r3 + 0.15" },
+  { som: "brilho", em: "novo3 + 0.1" },
+  { som: "toque", em: "pulsa + 0.15" },
+  { som: "chicote", em: "troca3 + 0.12" },
+  { som: "subida", em: "bd + 0.3" },
+  { som: "grave", em: "encolhe + 0.1" },
+  { som: "batida", em: "seis + 0.12" },
+  { som: "sopro-curto", em: "velho + 0.05" },
+  { som: "estalo", em: "novo4" },
+  { som: "batida", em: "novo4 + 0.15" },
+  { som: "sopro", em: "troca4 + 0.1" },
+  { som: "toque", em: "troca4 + 0.4" },
+  { som: "tique", em: "ganho" },
+  { som: "sopro-curto", em: "mais + 0.1" },
+  { som: "carimbo", em: "cham + 0.12" },
+  { som: "toque", em: "cesta + 0.2" },
+  { som: "sopro-curto", em: "balanca + 0.1" },
+  { som: "pulo", em: "final + 0.15" }
+];
+
+document.fonts.ready.then(function () {
+  var S = Estudio.iniciar({ fps: 30 });
+  S.cenas(["#c1", "#c2", "#c3", "#c4", "#c5"]);
+  // [LÓGICA] o título e o número de cada cena NÃO ficam escondidos: chegam com a troca (cena nenhuma começa vazia).
+  S.esconder(["#c2-traco", "#c2-total", "#c2-mes", "#c3-t", "#c3-novo", "#c4-v1", "#c4-v2", "#c4-n6", "#c4-bd",
+              "#c4-nd", "#c4-ld", "#c5-ganho", "#c5-mais"]);
+  S.tremor(0, T.fim, 0.45);
+  // [LÓGICA] câmera: a cena anda até 1,04 e o empurrão soma 1,03. Mais que isso leva o texto para fora da área segura.
+
+  // ---- Cena 1 · o prejuízo [LÓGICA: o prejuízo em ação a cada batida; o número cresce; o selo dá o nome]
+  // [CONTEÚDO] cada pão: o quanto anda até a boca da lixeira (x 740, y 1160).
+  function joga(sel, t, left, top) { S.arco(sel, t, 0.48, { x: 0, y: 0 }, { x: 740 - left, y: 1160 - top, s: 0.8, r: 150 }, { altura: 20 }); S.tl.set(sel, { opacity: 0 }, t + 0.5); }
+  S.deriva("#c1-in", 0, T.troca1 + 0.4, { de: 1.0, escala: 1.04, y: -16 });
+  S.salta("#c1-tampa", T.p1 - 0.1, { rotation: -38 }, { dur: 0.3 });
+  joga("#c1-a3", T.p1, 460, 1112); joga("#c1-b2", T.p1 + 0.07, 380, 1060); joga("#c1-c1", T.p1 + 0.14, 305, 1010);
+  S.chega("#c1-dia", T.dia, { de: { x: -160, scale: 0.9 } });
+  S.salta("#c1-42", T.dia, { scale: 1.08, transformOrigin: "0% 50%" });
+  joga("#c1-a1", T.p2, 160, 1112); joga("#c1-a2", T.p2 + 0.07, 310, 1112); joga("#c1-b1", T.p2 + 0.14, 230, 1060);
+  S.chega("#c1-nova", T.nova, { de: { y: -520, scale: 1.1 }, dur: 0.4 });
+  S.arco("#c1-nova", T.p3, 0.5, { x: 0, y: 0 }, { x: 410, y: 160, s: 0.45, r: 30 }, { altura: 20 });
+  S.tl.set("#c1-nova", { opacity: 0 }, T.p3 + 0.52);
+  S.salta("#c1-tampa", T.selo - 0.05, { rotation: 0 }, { dur: 0.25 });
+  S.chega("#c1-selo", T.selo, { de: { scale: 1.7 }, dur: 0.24 });
+  S.impacto(T.selo + 0.12, 0.9);
+  S.empurrao(T.selo + 0.15, { escala: 1.03, origem: "50% 40%" });
+
+  S.troca("#c1", "#c2", T.troca1, "chicote");
+
+  // ---- Cena 2 · a conta [LÓGICA: o papel chega com o título; uma linha por batida e o papel sobe junto]
+  S.deriva("#c2-in", T.troca1, T.troca2 + 0.4, { de: 1.04, escala: 1.0, y: 10, giro: -1 });
+  S.chega("#c2-recibo", T.troca1 + 0.05, { de: { y: 500, scale: 1 }, dur: 0.45 });
+  S.chega("#c2-l1", T.l1, { de: { x: -140, scale: 1 } });
+  S.salta("#c2-recibo", T.l1, { y: -6 }, { dur: 0.35 });
+  S.chega("#c2-l2", T.l2, { de: { x: -140, scale: 1 } });
+  S.salta("#c2-recibo", T.l2, { y: -12 }, { dur: 0.35 });
+  S.chega("#c2-l3", T.l3, { de: { x: -140, scale: 1 } });
+  S.salta("#c2-recibo", T.l3, { y: -18 }, { dur: 0.35 });
+  S.tl.to("#c2-traco", { opacity: 0.6, duration: 0.15 }, T.total);
+  S.conta("#c2-total", T.total, { de: 0, ate: 1260, dur: 0.5, prefixo: "R$ " });
+  S.salta("#c2-total", T.total + 0.5, { scale: 1.12, transformOrigin: "0% 50%" }, { dur: 0.3 });
+  S.entra("#c2-mes", T.mes, "sobe");
+  S.salta("#c2-recibo", T.amassa, { y: -18, scale: 1.02, transformOrigin: "50% 100%" }, { dur: 0.4 });
+  S.circular("#c2-total", T.amassa + 0.1);
+  S.empurrao(T.amassa + 0.05, { escala: 1.03, origem: "50% 60%" });
+
+  S.troca("#c2", "#c3", T.troca2, "empurra");
+
+  // ---- Cena 3 · o que mudou [LÓGICA: o antigo chega com a troca e é riscado; o novo chega item por item]
+  S.deriva("#c3-in", T.troca2, T.troca3 + 0.4, { de: 1.0, escala: 1.04, y: -14 });
+  S.risca("#c3-velho", T.risca3, { grossura: 12 });
+  S.entra("#c3-t", T.titulo3, "bate", { dy: -120 });
+  S.impacto(T.titulo3 + 0.14, 0.7);
+  S.chega("#c3-r1", T.r1, { de: { x: 420, scale: 0.9 } });
+  S.chega("#c3-r2", T.r2, { de: { x: 420, scale: 0.9 } });
+  S.chega("#c3-r3", T.r3, { de: { x: 420, scale: 0.9 } });
+  S.sai("#c3-velho", T.novo3, "acelera");
+  S.entra("#c3-novo", T.novo3 + 0.1, "sobe");
+  S.salta(["#c3-r1", "#c3-r2", "#c3-r3"], T.pulsa, { scale: 1.06, transformOrigin: "0% 50%" }, { dur: 0.4 });
+  S.anel(T.pulsa + 0.15, "#c3-r2", { tam: 320 });
+
+  S.troca("#c3", "#c4", T.troca3, "chicote");
+
+  // ---- Cena 4 · a comparação [LÓGICA: começam iguais; o depois encolhe; o número velho riscado, o novo bate;
+  //      o dinheiro por último]
+  S.deriva("#c4-in", T.troca3, T.troca4 + 0.4, { de: 1.04, escala: 1.0, y: 12 });
+  S.barra("#c4-ba", T.troca3 + 0.1, { eixo: "y", dur: 0.45 });
+  S.barra("#c4-bd", T.bd, { eixo: "y", dur: 0.4 });
+  S.chega("#c4-nd", T.bd + 0.15, { de: { y: 80 } });
+  S.tl.set("#c4-ld", { opacity: 1 }, T.bd + 0.2);
+  S.salta("#c4-bd", T.encolhe, { scaleY: 6 / 42 }, { dur: 0.45 });
+  S.risca("#c4-nd", T.encolhe + 0.05, { grossura: 12 });
+  S.chega("#c4-n6", T.seis, { de: { y: -160, scale: 1.4 }, dur: 0.3 });
+  S.impacto(T.seis + 0.12, 0.7);
+  S.sai("#c4-t", T.velho, "acelera");
+  S.chega("#c4-v1", T.velho + 0.05, { de: { x: -160, scale: 1 } });
+  S.risca("#c4-v1", T.novo4, { grossura: 14 });
+  S.entra("#c4-v2", T.novo4 + 0.08, "bate", { dy: -120 });
+  S.empurrao(T.novo4 + 0.2, { escala: 1.03, origem: "50% 30%" });
+
+  S.troca("#c4", "#c5", T.troca4, "zoom");
+
+  // ---- Cena 5 · o fecho [LÓGICA: o lugar cai na tela; o ganho conta; a chamada bate como carimbo; o objeto pula]
+  S.deriva("#c5-in", T.troca4, T.fim, { de: 1.0, escala: 1.04, y: -12 });
+  S.chega("#c5-toldo", T.troca4 + 0.05, { de: { y: -360, scale: 1 }, dur: 0.4 });
+  S.chega("#c5-placa", T.troca4 + 0.3, { de: { y: -220, scale: 1.1 } });
+  S.conta("#c5-ganho", T.ganho, { de: 0, ate: 1080, dur: 0.5, prefixo: "R$ " });
+  S.salta("#c5-ganho", T.ganho + 0.5, { scale: 1.08, transformOrigin: "0% 50%" }, { dur: 0.3 });
+  S.entra("#c5-mais", T.mais, "palavra");
+  S.chega("#c5-cham", T.cham, { de: { scale: 1.6 }, dur: 0.24 });
+  S.impacto(T.cham + 0.12, 0.8);
+  S.chega("#c5-cesta", T.cesta, { de: { y: 220, scale: 1 }, dur: 0.4 });
+  S.salta("#c5-placa", T.balanca, { rotation: -2.5 }, { dur: 0.5 });
+  S.salta("#c5-cesta", T.final, { y: -40 }, { dur: 0.4 });
+  S.salta("#c5-ganho", T.final, { scale: 1.0 }, { dur: 0.4 });
+
+  S.grao(0, T.fim, 0.06);
+  S.fim();
+});
+</script>
+</body>
+</html>

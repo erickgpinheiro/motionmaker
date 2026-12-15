@@ -1,0 +1,511 @@
+<!doctype html>
+<!--
+  BASE 4 do MotionMaker: explicativo de conceito (um termo do ofício explicado em 19 s, sem narração).
+  Leia a FICHA.md desta pasta antes de mexer. Ela separa as duas coisas que estão misturadas aqui:
+
+  [LÓGICA]   a edição: as 5 batidas (nome, o que é, por que estraga, como se acerta, a chamada), a grade de 0,536 s,
+             um acontecimento grande por batida, o título já no quadro 0, cada cena com outro enquadramento, a câmera
+             que nunca para, o som em cada acontecimento. Isso se reaproveita em qualquer negócio: NÃO MEXER no ritmo.
+  [CONTEÚDO] o tema do exemplo (uma oficina inventada, "Oficina Rumo Certo", explicando convergência): textos, cores,
+             o pneu, o carro visto de cima, o medidor, a placa. É só ilustração: TROQUE INTEIRO pelo ofício da pessoa
+             (a régua da arquiteta, a escala de cor do dentista, a xícara do café). Não copie o tema, copie a lógica.
+
+  Cada bloco abaixo leva [LÓGICA] ou [CONTEÚDO] no comentário.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Base 4: explicativo de conceito</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/estudio/acabamento.js"></script>
+<script src="assets/estudio/efeitos.js"></script>
+<script src="assets/estudio/estudio.js"></script>
+<style>
+  /* fontes:inicio */
+  @font-face { font-family: "Archivo Black"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/archivo-black-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Archivo Black"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/archivo-black-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/montserrat-latin-ext-800.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/montserrat-latin-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  /* fontes:fim */
+
+  /* marca:inicio */
+  /* [CONTEÚDO] as cores e as fontes do negócio. Troque pela marca da pessoa (node scripts/marca.mjs). */
+  :root {
+    --fundo: #34505F; --tinta: #FFF8EE; --destaque: #FFA347; --apoio: #1D2830; --suave: #C9D6DE;
+    --fonte-titulo: "Archivo Black", sans-serif; --fonte-texto: "Montserrat", sans-serif;
+  }
+  /* marca:fim */
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--fundo); }
+  #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--tinta); background: var(--fundo);
+          font-family: var(--fonte-texto); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+  .camada { position: absolute; inset: 0; }
+  .cena { position: absolute; inset: 0; }
+  /* [LÓGICA] duas camadas por cena: o palco (#cN-in, a câmera grande: aproxima, gira, atravessa) e o texto (#cN-tx,
+     quase parado). Assim a câmera pode chegar a 1,4 no objeto sem jogar o título para fora da área segura. */
+  .cena-in { position: absolute; inset: 0; transform-origin: 50% 55%; }
+  .cena-tx { position: absolute; inset: 0; transform-origin: 50% 30%; }
+  .peca { position: absolute; display: block; }
+  .titulo { font-family: var(--fonte-titulo); font-weight: 400; line-height: 0.98; letter-spacing: -0.02em; }
+  .texto { font-family: var(--fonte-texto); font-weight: 800; line-height: 1.12; }
+  .d { color: var(--destaque); }
+  .ok { color: #5BD08A; }
+  /* [LÓGICA] o título ocupa a largura útil: cada .linha com data-cabe cresce até encostar nos 670 px da coluna
+     (x 180 a 850), com o teto em px do atributo. Uma ou duas palavras por linha, quebra escrita à mão. Área segura do
+     texto: x 120 a 880, y 290 a 1240; abaixo de y 840, só até x 780 (botões do TikTok); começar em y 410 (topo do
+     Shorts). */
+  .coluna { position: absolute; left: 180px; top: 410px; width: 670px; }
+  .linha { display: block; width: max-content; white-space: nowrap; font-family: var(--fonte-texto); font-weight: 800;
+           font-size: 120px; line-height: 0.95; letter-spacing: -0.035em; }
+
+  /* [CONTEÚDO] o palco do exemplo: parede de chapa ondulada e piso de oficina com a faixa de segurança. */
+  .chapa { position: absolute; left: -300px; right: -300px; top: -300px; height: 1700px; background-color: var(--fundo);
+           background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.10) 0 18px, rgba(0,0,0,0.10) 18px 46px, rgba(255,255,255,0) 46px 64px); }
+  .piso { position: absolute; left: -300px; right: -300px; top: 1360px; bottom: -400px;
+          background: linear-gradient(180deg, #59646C 0%, #46515A 100%); }
+  .piso::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 36px;
+                  background: repeating-linear-gradient(135deg, #F2C230 0 38px, #1D2830 38px 76px); }
+  .luz { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(255,236,205,0.26) 0%, rgba(255,236,205,0.05) 40%, rgba(0,0,0,0.24) 100%); }
+  /* chão visto de cima (cena 2): concreto com juntas e as faixas amarelas do box do alinhador */
+  .chao { position: absolute; inset: -500px; background-color: #333E47;
+          background-image: linear-gradient(rgba(0,0,0,0.22) 6px, transparent 6px), linear-gradient(90deg, rgba(0,0,0,0.22) 6px, transparent 6px);
+          background-size: 240px 240px; }
+  .faixa-box { position: absolute; top: -500px; bottom: -500px; width: 34px;
+               background: repeating-linear-gradient(180deg, #F2C230 0 120px, transparent 120px 170px); }
+
+  /* [CONTEÚDO] o pneu de frente (a banda de rodagem), usado nas cenas 1 e 3 */
+  .pneu { position: absolute; width: 460px; height: 1120px; border-radius: 120px; background: #1D2830; overflow: hidden;
+          box-shadow: inset -40px 0 60px rgba(0,0,0,0.45), inset 30px 0 40px rgba(255,255,255,0.06); }
+  .pneu .sulco { position: absolute; top: 0; bottom: 0; width: 24px; background: #0C1217; }
+  .pneu .gomos { position: absolute; inset: 0;
+                 background-image: repeating-linear-gradient(160deg, transparent 0 70px, rgba(0,0,0,0.55) 70px 80px); }
+  .pneu .liso { position: absolute; left: 0; top: 0; bottom: 0; width: 130px; background: linear-gradient(90deg, #6B767E, #59636B); }
+  .pneu .gasto { position: absolute; left: 0; top: 0; bottom: 0; width: 130px; background: var(--destaque); opacity: 0.75; transform-origin: 50% 100%; }
+
+  /* [CONTEÚDO] o carro visto de cima (cena 2), desenhado em 500 x 1000 e ampliado 1,28 */
+  .carro-esc { position: absolute; left: 0; top: 0; width: 500px; height: 1000px; transform: scale(1.28); transform-origin: 0 0; }
+  .roda { position: absolute; width: 86px; height: 200px; border-radius: 26px; background: #1D2830;
+          background-image: repeating-linear-gradient(0deg, transparent 0 22px, rgba(255,255,255,0.10) 22px 28px); transform-origin: 50% 50%; }
+  .roda svg { position: absolute; left: -17px; top: -230px; width: 120px; height: 210px; overflow: visible; }
+  .seta-roda { fill: #FFA347; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="19" data-fps="30">
+  <div id="tremor" class="camada">
+    <div id="camT" class="camada">
+      <div id="cam" class="camada">
+
+        <!-- CENA 1 · O NOME. [LÓGICA] a dor no quadro 0 (é a capa) com o objeto já em movimento; a câmera vai até a
+             parte estragada; o nome do conceito bate numa faixa que atravessa a tela.
+             [CONTEÚDO] o pneu gasto de um lado e os textos. -->
+        <div id="c1" class="cena">
+          <div id="c1-in" class="cena-in" style="transform-origin: 170px 1000px;">
+          <div id="c1-dv" class="camada">
+            <div class="chapa" data-layout-allow-overflow></div>
+            <div class="piso" data-layout-allow-overflow></div>
+            <div class="luz"></div>
+            <div id="c1-pneu" class="pneu" style="left: 420px; top: 960px;" data-layout-allow-overflow>
+              <div id="c1-gomos" class="gomos"></div>
+              <div class="sulco" style="left: 180px;"></div><div class="sulco" style="left: 270px;"></div><div class="sulco" style="left: 360px;"></div>
+              <div class="liso"></div>
+              <div id="c1-gasto" class="gasto"></div>
+            </div>
+            <div id="c1-aqui" class="texto peca d" style="left: 170px; top: 880px; font-size: 80px;">só aqui</div>
+            <svg id="c1-seta" class="peca" style="left: 170px; top: 990px; width: 300px; height: 220px;" viewBox="0 0 300 220" fill="none" aria-hidden="true">
+              <path d="M30 10 C 40 120, 140 180, 270 170" stroke="var(--destaque)" stroke-width="18" stroke-linecap="round"/>
+              <path d="M230 135 L 275 170 L 228 205" stroke="var(--destaque)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          </div>
+          <div id="c1-tx" class="cena-tx">
+            <div id="c1-q" class="coluna">
+              <div id="c1-l1" class="linha" data-cabe="150">Pneu gasto</div>
+              <div id="c1-l2" class="linha d" data-cabe="150">num lado só?</div>
+            </div>
+            <div id="c1-tem" class="linha peca" data-cabe="110" style="left: 180px; top: 410px;">Isso tem nome:</div>
+            <div id="c1-faixa" class="peca" style="left: -120px; top: 540px; width: 1320px; height: 230px; background: var(--destaque); transform: rotate(-4deg);" data-layout-allow-overflow>
+              <div id="c1-nome" class="linha peca" data-cabe="140" data-largura="650" style="left: 300px; top: 40px; color: #1D2830;">convergência</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENA 2 · O QUE É. [LÓGICA] troca de planta (de frente para visto de cima); o objeto muda de estado a cada
+             batida (dentro, fora, reto) e a palavra do estado troca grande, logo abaixo do título; a câmera gira e
+             aproxima entre os estados. [CONTEÚDO] o carro, as rodas, as setas e as palavras. -->
+        <div id="c2" class="cena">
+          <div id="c2-in" class="cena-in" style="transform-origin: 50% 70%;">
+          <div id="c2-dv" class="camada">
+            <div id="c2-chao" class="chao" data-layout-allow-overflow></div>
+            <div class="faixa-box" style="left: 110px;" data-layout-allow-overflow></div>
+            <div class="faixa-box" style="left: 936px;" data-layout-allow-overflow></div>
+            <div class="luz"></div>
+            <div id="c2-carro" class="peca" style="left: 220px; top: 1000px; width: 640px; height: 1280px; transform-origin: 50% 20%;" data-layout-allow-overflow>
+              <div class="carro-esc">
+                <div id="c2-re" class="roda" style="left: -40px; top: 130px;">
+                  <svg viewBox="0 0 120 210" aria-hidden="true"><path class="seta-roda" d="M42 210 L 42 90 L 8 90 L 60 0 L 112 90 L 78 90 L 78 210 Z"/></svg>
+                </div>
+                <div id="c2-rd" class="roda" style="left: 454px; top: 130px;">
+                  <svg viewBox="0 0 120 210" aria-hidden="true"><path class="seta-roda" d="M42 210 L 42 90 L 8 90 L 60 0 L 112 90 L 78 90 L 78 210 Z"/></svg>
+                </div>
+                <div class="roda" style="left: -40px; top: 700px;"></div>
+                <div class="roda" style="left: 454px; top: 700px;"></div>
+                <svg class="peca" style="left: 0; top: 0; width: 500px; height: 1000px;" viewBox="0 0 500 1000" aria-hidden="true">
+                  <path d="M60 120 C 60 40, 140 10, 250 10 C 360 10, 440 40, 440 120 L 450 880 C 450 960, 380 990, 250 990 C 120 990, 50 960, 50 880 Z" fill="#E4553A"/>
+                  <path d="M60 120 C 60 40, 140 10, 250 10 C 360 10, 440 40, 440 120 L 448 300 C 380 270, 120 270, 52 300 Z" fill="#F0735A"/>
+                  <path d="M95 330 C 160 290, 340 290, 405 330 L 385 420 C 300 400, 200 400, 115 420 Z" fill="#1D2830"/>
+                  <rect x="110" y="430" width="280" height="330" rx="40" fill="#1D2830"/>
+                  <path d="M120 790 C 200 810, 300 810, 380 790 L 395 850 C 300 870, 200 870, 105 850 Z" fill="#1D2830"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          </div>
+          <div id="c2-tx" class="cena-tx">
+            <div class="coluna">
+              <div class="linha" data-cabe="130">É o ângulo</div>
+              <div class="linha" data-cabe="130">das rodas</div>
+              <div style="position: relative; height: 160px; margin-top: 18px;" data-layout-allow-overlap>
+                <div id="c2-dentro" class="linha peca d" data-cabe="150" style="left: 0; top: 0;">pra dentro</div>
+                <div id="c2-fora" class="linha peca d" data-cabe="150" style="left: 0; top: 0;">pra fora</div>
+                <div id="c2-reto" class="linha peca ok" data-cabe="150" style="left: 0; top: 0;">reto</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENA 3 · POR QUE ESTRAGA. [LÓGICA] a consequência em ação (o objeto arrasta, um número conta, a parte
+             estragada cresce), o título troca no meio da cena e a câmera vai até o estrago e volta.
+             [CONTEÚDO] o pneu, o arrasto, o contador de km. -->
+        <div id="c3" class="cena">
+          <div id="c3-in" class="cena-in" style="transform-origin: 430px 1400px;">
+          <div id="c3-dv" class="camada">
+            <div class="chapa" data-layout-allow-overflow></div>
+            <div class="piso" style="top: 1500px;" data-layout-allow-overflow></div>
+            <div class="luz"></div>
+            <div id="c3-pneu" class="pneu" style="left: 400px; top: 960px; height: 960px;" data-layout-allow-overflow>
+              <div class="gomos"></div>
+              <div class="sulco" style="left: 180px;"></div><div class="sulco" style="left: 270px;"></div><div class="sulco" style="left: 360px;"></div>
+              <div class="liso" style="background: #1D2830;"></div>
+              <div id="c3-gasto" class="gasto"></div>
+            </div>
+            <svg id="c3-marcas" class="peca" style="left: 60px; top: 1560px; width: 340px; height: 220px;" viewBox="0 0 340 220" fill="none" aria-hidden="true" data-layout-ignore>
+              <path d="M330 30 L 30 30" stroke="#1D2830" stroke-width="28" stroke-linecap="round"/>
+              <path d="M330 105 L 70 105" stroke="#1D2830" stroke-width="28" stroke-linecap="round"/>
+              <path d="M330 180 L 10 180" stroke="#1D2830" stroke-width="28" stroke-linecap="round"/>
+            </svg>
+          </div>
+          </div>
+          <div id="c3-tx" class="cena-tx">
+            <div class="coluna">
+              <div style="position: relative; height: 250px;" data-layout-allow-overlap>
+                <div id="c3-t1" class="peca" style="left: 0; top: 0;">
+                  <div class="linha" data-cabe="130">A roda torta</div>
+                  <div class="linha" data-cabe="130">arrasta de lado</div>
+                </div>
+                <div id="c3-t2" class="peca" style="left: 0; top: 0;">
+                  <div class="linha" data-cabe="130">e gasta só</div>
+                  <div class="linha" data-cabe="130">a <span id="c3-borda" class="d" style="display: inline-block;">borda</span></div>
+                </div>
+              </div>
+              <div id="c3-cada" class="texto" style="font-size: 60px; margin-top: 16px;">a cada</div>
+              <div id="c3-km" class="linha d" data-cabe="130" data-largura="560">10.000 km</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENA 4 · COMO SE ACERTA. [LÓGICA] o instrumento do ofício, grande, mudando de valor a cada batida até o
+             certo; a câmera começa perto e abre a cada clique; no acerto, tudo fica verde e o anel marca.
+             [CONTEÚDO] o medidor, os graus e o texto. -->
+        <div id="c4" class="cena">
+          <div id="c4-in" class="cena-in" style="transform-origin: 540px 1080px;">
+          <div id="c4-dv" class="camada">
+            <div class="chapa" data-layout-allow-overflow></div>
+            <div class="piso" style="top: 1560px;" data-layout-allow-overflow></div>
+            <div class="luz"></div>
+            <div id="c4-medidor" class="peca" style="left: 90px; top: 600px; width: 900px; height: 560px; transform-origin: 450px 480px;" data-layout-allow-overflow>
+              <svg class="peca" style="left: 0; top: 0; width: 900px; height: 520px;" viewBox="0 0 900 520" fill="none" aria-hidden="true">
+                <path d="M40 480 A 410 410 0 0 1 860 480 Z" fill="#1D2830"/>
+                <path d="M90 480 A 360 360 0 0 1 810 480" stroke="#FFF8EE" stroke-opacity="0.25" stroke-width="40"/>
+                <path id="c4-arco-ok" d="M90 480 A 360 360 0 0 1 810 480" stroke="#5BD08A" stroke-width="40"/>
+                <path d="M406 124 A 360 360 0 0 1 494 124" stroke="#5BD08A" stroke-width="40"/>
+                <g stroke="#FFF8EE" stroke-width="8" stroke-linecap="round">
+                  <path d="M120 480 L 160 480"/><path d="M152 290 L 186 310"/><path d="M290 150 L 310 184"/>
+                  <path d="M450 96 L 450 136"/><path d="M610 150 L 590 184"/><path d="M748 290 L 714 310"/><path d="M780 480 L 740 480"/>
+                </g>
+              </svg>
+              <div id="c4-agulha" class="peca" style="left: 436px; top: 120px; width: 28px; height: 360px; border-radius: 14px; background: var(--destaque); transform-origin: 50% 100%;"></div>
+              <div class="peca" style="left: 420px; top: 450px; width: 60px; height: 60px; border-radius: 30px; background: var(--destaque);"></div>
+            </div>
+          </div>
+          </div>
+          <div id="c4-tx" class="cena-tx">
+            <div class="coluna">
+              <div class="linha" data-cabe="130">A gente mede</div>
+              <div class="linha" data-cabe="130">e acerta</div>
+            </div>
+            <div class="peca" style="left: 0; right: 0; top: 1100px; height: 140px;">
+              <div id="c4-n1" class="titulo peca" style="left: 0; right: 0; text-align: center; font-size: 130px;">2,0°</div>
+              <div id="c4-n2" class="titulo peca" style="left: 0; right: 0; text-align: center; font-size: 130px;">1,2°</div>
+              <div id="c4-n3" class="titulo peca" style="left: 0; right: 0; text-align: center; font-size: 130px;">0,5°</div>
+              <div id="c4-n4" class="titulo peca" style="left: 0; right: 0; text-align: center; font-size: 130px; color: #5BD08A;">0,1°</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENA 5 · A CHAMADA. [LÓGICA] o objeto volta bom, a marca é carimbada no lugar do negócio e a chamada é
+             concreta (o que a pessoa faz agora). [CONTEÚDO] a placa da oficina, o pneu novo e a chamada. -->
+        <div id="c5" class="cena">
+          <div id="c5-in" class="cena-in">
+          <div id="c5-dv" class="camada">
+            <div class="chapa" data-layout-allow-overflow></div>
+            <div class="piso" style="top: 1440px;" data-layout-allow-overflow></div>
+            <div class="luz"></div>
+            <div id="c5-placa" class="peca" style="left: 160px; top: 800px; width: 600px; height: 380px; background: #FFA347; border: 12px solid #1D2830; border-radius: 26px; transform-origin: 50% 0%;">
+              <div class="peca" style="left: 20px; top: 20px; width: 24px; height: 24px; border-radius: 12px; background: #1D2830;"></div>
+              <div class="peca" style="right: 20px; top: 20px; width: 24px; height: 24px; border-radius: 12px; background: #1D2830;"></div>
+              <div class="texto peca" style="left: 0; right: 0; top: 34px; text-align: center; font-size: 48px; color: #1D2830;">OFICINA</div>
+              <div id="c5-marca" class="titulo peca" style="left: 0; right: 0; top: 100px; text-align: center; font-size: 118px; line-height: 0.95; color: #1D2830;">Rumo<br/>Certo</div>
+            </div>
+            <svg id="c5-pneu" class="peca" style="left: 300px; top: 1200px; width: 520px; height: 520px;" viewBox="0 0 540 540" aria-hidden="true">
+              <circle cx="270" cy="270" r="262" fill="#1D2830"/>
+              <circle cx="270" cy="270" r="262" fill="none" stroke="#0C1217" stroke-width="26" stroke-dasharray="30 22"/>
+              <circle cx="270" cy="270" r="160" fill="#C9D6DE"/>
+              <circle cx="270" cy="270" r="54" fill="#59646C"/>
+              <g stroke="#59646C" stroke-width="26" stroke-linecap="round">
+                <path d="M270 216 L 270 130"/><path d="M321 253 L 403 226"/><path d="M302 314 L 352 384"/><path d="M238 314 L 188 384"/><path d="M219 253 L 137 226"/>
+              </g>
+            </svg>
+          </div>
+          </div>
+          <div id="c5-tx" class="cena-tx">
+            <div class="coluna">
+              <div id="c5-c1" class="linha" data-cabe="150">Alinhamento</div>
+              <div class="linha" data-cabe="150"><span id="c5-hora" class="d" style="display: inline-block;">na hora</span></div>
+              <div id="c5-c2" class="texto" style="font-size: 60px; margin-top: 14px;">sem marcar horário</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="luzes" class="camada"></div>
+
+  <!-- sons:inicio -->
+  <!-- sons:fim -->
+</div>
+
+<script>
+// [LÓGICA] A grade: trilha a 112 bpm, batida de 0,536 s. Cada nome abaixo é um acontecimento grande, uma batida depois
+// do outro (nunca mais de 1 s sem nada novo). Trocou o tema? Mantenha os tempos; troque só o que acontece em cada um.
+const T = {
+  gasto: 0.54, aqui: 1.07, perto1: 1.61, tem: 2.14, nome: 2.68, longe1: 3.21, troca1: 3.75,
+  dentro: 4.29, perto2: 4.82, vira2: 5.36, fora: 5.9, vira2b: 6.43, reto: 6.97, ok2: 7.5, troca2: 8.04,
+  arrasta: 8.3, inclina: 8.84, km: 9.11, cresce: 9.64, borda: 10.18, impacto3: 10.72, perto3: 11.25, longe3: 11.79, troca3: 12.33,
+  n1: 12.6, n2: 13.13, n3: 13.67, n4: 14.2, ok: 14.47, empurra4: 14.74, troca4: 15.0,
+  rola: 15.27, cham2: 15.8, marca: 16.34, circ5: 16.88, balanca: 17.41, pula: 17.95, fim: 19
+};
+
+// [LÓGICA] As cinco batidas do explicativo. Os nomes servem a qualquer ofício.
+const CENAS = [
+  { nome: "O nome: a dor e o termo", ini: 0, fim: 3.75 },
+  { nome: "O que é: o objeto muda de estado", ini: 3.75, fim: 8.04 },
+  { nome: "Por que estraga: a consequência", ini: 8.04, fim: 12.33 },
+  { nome: "Como se acerta: o instrumento", ini: 12.33, fim: 15 },
+  { nome: "A chamada: a marca no lugar", ini: 15, fim: 19 }
+];
+
+// [LÓGICA] Um som por acontecimento, na grade. Os nomes são os do scripts/sons.mjs (node sons.mjs lista).
+const SONS = [
+  { som: "trilha", bpm: 112, clima: "pulso", quebras: ["troca3"] },
+  { som: "sopro-curto", em: "0.05" },
+  { som: "estalo", em: "gasto + 0.05" },
+  { som: "toque", em: "aqui + 0.1" },
+  { som: "sopro", em: "perto1 + 0.05" },
+  { som: "sopro-curto", em: "tem + 0.1" },
+  { som: "batida", em: "nome + 0.12" },
+  { som: "sopro-curto", em: "longe1 + 0.05" },
+  { som: "sopro", em: "troca1 + 0.15" },
+  { som: "clique", em: "dentro + 0.1" },
+  { som: "sopro-curto", em: "perto2 + 0.05" },
+  { som: "tique", em: "vira2 + 0.1" },
+  { som: "clique", em: "fora + 0.1" },
+  { som: "tique", em: "vira2b + 0.1" },
+  { som: "clique", em: "reto + 0.1" },
+  { som: "check", em: "ok2 + 0.1" },
+  { som: "chicote", em: "troca2 + 0.12" },
+  { som: "sopro-curto", em: "arrasta + 0.1" },
+  { som: "tique", em: "inclina + 0.1" },
+  { som: "toque", em: "km + 0.1" },
+  { som: "subida", em: "cresce" },
+  { som: "batida", em: "borda + 0.12" },
+  { som: "grave", em: "impacto3 + 0.05" },
+  { som: "sopro", em: "perto3 + 0.05" },
+  { som: "estalo", em: "longe3 + 0.05" },
+  { som: "sopro", em: "troca3 + 0.15" },
+  { som: "clique", em: "n1 + 0.08" },
+  { som: "clique", em: "n2 + 0.08" },
+  { som: "clique", em: "n3 + 0.08" },
+  { som: "brilho", em: "n4 + 0.08" },
+  { som: "chicote", em: "troca4 + 0.12" },
+  { som: "sopro", em: "rola + 0.2" },
+  { som: "sopro-curto", em: "cham2 + 0.15" },
+  { som: "carimbo", em: "marca + 0.12" },
+  { som: "tique", em: "circ5 + 0.1" },
+  { som: "estalo", em: "balanca + 0.1" },
+  { som: "pulo", em: "pula + 0.1" }
+];
+
+// [LÓGICA] Cada .linha com data-cabe ganha o maior tamanho que cabe na coluna (data-largura, padrão 670 px), até o
+// teto. Roda antes da linha do tempo, com as fontes carregadas. Linha curta fica no teto; nunca quebra sozinha.
+function caber() {
+  document.querySelectorAll("[data-cabe]").forEach(function (el) {
+    var teto = +el.getAttribute("data-cabe"), larg = +(el.getAttribute("data-largura") || 670);
+    el.style.fontSize = "100px";
+    var w = el.scrollWidth || 1;
+    el.style.fontSize = Math.min(teto, Math.floor(100 * larg / w)) + "px";
+  });
+}
+
+document.fonts.ready.then(function () {
+  caber();
+  var S = Estudio.iniciar({ fps: 30 });
+  S.cenas(["#c1", "#c2", "#c3", "#c4", "#c5"]);
+  // [LÓGICA] o título de cada cena NÃO fica escondido: ele chega com a troca (cena nenhuma começa vazia).
+  S.esconder(["#c1-tem", "#c1-faixa", "#c1-nome", "#c1-aqui", "#c1-seta", "#c1-gasto",
+              "#c2-dentro", "#c2-fora", "#c2-reto",
+              "#c3-t2", "#c3-cada", "#c3-km", "#c3-marcas",
+              "#c4-n1", "#c4-n2", "#c4-n3", "#c4-n4", "#c4-arco-ok",
+              "#c5-marca", "#c5-c2"]);
+  S.tl.set("#c3-gasto", { scaleY: 0 }, 0);
+  S.tl.set("#c4-agulha", { rotation: -70 }, 0);
+  S.tremor(0, T.fim, 0.45);
+  // [LÓGICA] câmera: o palco anda forte (aproxima até 1,4, gira, abre); o texto só desliza (escala 1,0). O empurrão
+  // soma 1,03 no todo: a coluna de 670 px (x 180 a 850) continua dentro da área segura do TikTok.
+
+  // [LÓGICA] a câmera nunca para: cada palco (#cN-dv) desliza o tempo todo, por baixo dos movimentos de batida do
+  // #cN-in. Direção diferente em cada cena. Onde o palco tem texto (cenas 1 e 5), só desliza, sem escala.
+  S.deriva("#c1-dv", 0, T.troca1 + 0.4, { de: 1.0, escala: 1.0, x: 24, y: -40 });
+  S.deriva("#c2-dv", T.troca1, T.troca2 + 0.4, { de: 1.0, escala: 1.06, y: -30, giro: 2 });
+  S.deriva("#c3-dv", T.troca2, T.troca3 + 0.4, { de: 1.06, escala: 1.0, x: -24, y: 20 });
+  S.deriva("#c4-dv", T.troca3, T.troca4 + 0.4, { de: 1.0, escala: 1.04, y: -20 });
+  S.deriva("#c5-dv", T.troca4, T.fim, { de: 1.0, escala: 1.0, x: -16, y: -24 });
+
+  // ---- Cena 1 · o nome [LÓGICA: objeto já em movimento no quadro 0, a parte marcada, a câmera vai até ela, o
+  //      título sai, o termo bate numa faixa que atravessa a tela, a câmera volta]
+  S.deriva("#c1-tx", 0, T.troca1 + 0.4, { de: 1.0, escala: 1.0, y: -12 });
+  S.tl.fromTo("#c1-pneu", { x: 340, rotation: 6 }, { x: 0, rotation: 0, duration: 0.5, ease: "back.out(1.6)", immediateRender: true }, 0);
+  S.tl.fromTo("#c1-gomos", { backgroundPosition: "0px -900px" }, { backgroundPosition: "0px 0px", duration: 0.5, ease: "acab-desacelera", immediateRender: true }, 0);
+  S.tl.fromTo("#c1-gasto", { opacity: 0, scaleY: 0.1 }, { opacity: 0.75, scaleY: 1, duration: 0.3, ease: "acab-desacelera", immediateRender: false }, T.gasto);
+  S.desenha("#c1-seta", T.gasto + 0.05, { dur: 0.35 });
+  S.chega("#c1-aqui", T.aqui, { de: { x: -160, scale: 0.85 } });
+  S.salta("#c1-pneu", T.aqui, { rotation: -5 });
+  S.tl.to("#c1-in", { scale: 1.4, duration: 0.4, ease: "acab-desacelera" }, T.perto1);
+  S.sai("#c1-q", T.tem);
+  S.entra("#c1-tem", T.tem + 0.04, "bate", { dy: -80 });
+  S.mostrar("#c1-faixa", T.nome);
+  S.tl.fromTo("#c1-faixa", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.2, ease: "acab-desacelera", immediateRender: false }, T.nome);
+  S.entra("#c1-nome", T.nome + 0.08, "bate", { dy: -120, s: 1.3 });
+  S.impacto(T.nome + 0.2, 0.8);
+  S.tl.to("#c1-in", { scale: 1.0, duration: 0.35, ease: "back.out(1.4)" }, T.longe1);
+  S.salta("#c1-faixa", T.longe1, { rotation: -2, y: 30 });
+  S.empurrao(T.longe1 + 0.1, { escala: 1.03, origem: "50% 30%" });
+
+  S.troca("#c1", "#c2", T.troca1, "zoom");
+
+  // ---- Cena 2 · o que é [LÓGICA: o objeto muda de estado a cada batida, a palavra troca grande, a câmera gira e
+  //      aproxima entre os estados, o chão corre (o carro anda)]
+  S.deriva("#c2-tx", T.troca1, T.troca2 + 0.4, { de: 1.0, escala: 1.0, y: 12 });
+  S.tl.fromTo("#c2-chao", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 1200px", duration: T.troca2 + 0.4 - T.troca1, ease: "none", immediateRender: false }, T.troca1);
+  S.tl.set("#c2-in", { rotation: -10, scale: 1.12 }, T.troca1);
+  S.tl.to("#c2-in", { rotation: 0, scale: 1.0, duration: 0.4, ease: "back.out(1.5)" }, T.dentro);
+  S.salta("#c2-re", T.dentro, { rotation: 18 });
+  S.salta("#c2-rd", T.dentro, { rotation: -18 });
+  S.entra("#c2-dentro", T.dentro + 0.05, "bate", { dy: -100, s: 1.2 });
+  S.tl.to("#c2-in", { scale: 1.16, duration: 0.4, ease: "acab-desacelera" }, T.perto2);
+  S.tl.to("#c2-in", { rotation: 6, duration: 0.45, ease: "back.out(1.4)" }, T.vira2);
+  S.salta("#c2-re", T.fora, { rotation: -18 });
+  S.salta("#c2-rd", T.fora, { rotation: 18 });
+  S.sai("#c2-dentro", T.fora);
+  S.entra("#c2-fora", T.fora + 0.06, "bate", { dy: -100, s: 1.2 });
+  S.tl.to("#c2-in", { rotation: -5, scale: 1.04, duration: 0.45, ease: "back.out(1.4)" }, T.vira2b);
+  S.salta("#c2-re", T.reto, { rotation: 0 });
+  S.salta("#c2-rd", T.reto, { rotation: 0 });
+  S.tl.to("#c2-carro .seta-roda", { fill: "#5BD08A", duration: 0.2 }, T.reto);
+  S.sai("#c2-fora", T.reto);
+  S.entra("#c2-reto", T.reto + 0.06, "bate", { dy: -100, s: 1.2 });
+  S.tl.to("#c2-in", { rotation: 0, scale: 1.0, duration: 0.4, ease: "acab-desacelera" }, T.ok2);
+  S.salta("#c2-carro", T.ok2, { scale: 1.08 });
+  S.anel(T.ok2 + 0.05, "#c2-reto", { tam: 300 });
+
+  S.troca("#c2", "#c3", T.troca2, "chicote");
+
+  // ---- Cena 3 · por que estraga [LÓGICA: a ação, o número que conta, a parte que cresce, o título que troca, a
+  //      câmera vai até o estrago e volta]
+  S.deriva("#c3-tx", T.troca2, T.troca3 + 0.4, { de: 1.0, escala: 1.0, y: -12 });
+  S.salta("#c3-pneu", T.arrasta, { x: -110, rotation: -5 });
+  S.desenha("#c3-marcas", T.arrasta + 0.1, { dur: 0.35, passo: 0.08 });
+  S.tl.to("#c3-in", { rotation: 3, scale: 1.08, duration: 0.45, ease: "back.out(1.4)" }, T.inclina);
+  S.entra("#c3-cada", T.km, "sobe");
+  S.mostrar("#c3-km", T.km);
+  S.conta("#c3-km", T.km, { de: 0, ate: 10000, dur: 0.9, sufixo: " km" });
+  S.tl.to("#c3-gasto", { scaleY: 1, duration: 0.9, ease: "acab-desacelera" }, T.cresce);
+  S.sai("#c3-t1", T.borda);
+  S.entra("#c3-t2", T.borda + 0.05, "bate", { dy: -120 });
+  S.salta("#c3-pneu", T.impacto3, { x: 0, rotation: 0, scale: 1.06 });
+  S.impacto(T.impacto3 + 0.1, 0.8);
+  S.tl.to("#c3-in", { rotation: 0, scale: 1.35, duration: 0.4, ease: "acab-desacelera" }, T.perto3);
+  S.tl.to("#c3-gasto", { opacity: 1, duration: 0.15 }, T.perto3 + 0.2);
+  S.tl.to("#c3-in", { scale: 1.0, duration: 0.35, ease: "back.out(1.4)" }, T.longe3);
+  S.circular("#c3-borda", T.longe3 + 0.1);
+  S.empurrao(T.longe3 + 0.1, { escala: 1.03, origem: "40% 40%" });
+
+  S.troca("#c3", "#c4", T.troca3, "empurra");
+
+  // ---- Cena 4 · como se acerta [LÓGICA: três cliques até o certo; a câmera começa perto e abre a cada clique; no
+  //      acerto tudo fica verde, o anel marca]
+  S.deriva("#c4-tx", T.troca3, T.troca4 + 0.4, { de: 1.0, escala: 1.0, y: 12 });
+  S.tl.set("#c4-in", { scale: 1.3 }, T.troca3);
+  var graus = [["#c4-n1", -45], ["#c4-n2", -24], ["#c4-n3", -9], ["#c4-n4", 0]], abre = [1.2, 1.1, 1.0, 1.0];
+  [T.n1, T.n2, T.n3, T.n4].forEach(function (t, i) {
+    S.tl.to("#c4-agulha", { rotation: graus[i][1], duration: 0.3, ease: "back.out(2.2)" }, t);
+    S.tl.to("#c4-in", { scale: abre[i], duration: 0.4, ease: "back.out(1.3)" }, t);
+    if (i > 0) S.tl.set(graus[i - 1][0], { opacity: 0 }, t);
+    S.entra(graus[i][0], t, "bate", { dy: -90, s: 1.25 });
+  });
+  S.mostrar("#c4-arco-ok", T.n4);
+  S.tl.fromTo("#c4-arco-ok", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, T.n4);
+  S.anel(T.ok, "#c4-n4", { tam: 360 });
+  S.salta("#c4-medidor", T.ok, { scale: 1.06 });
+  S.empurrao(T.empurra4, { escala: 1.03, origem: "50% 60%" });
+
+  S.troca("#c4", "#c5", T.troca4, "chicote");
+
+  // ---- Cena 5 · a chamada [LÓGICA: o objeto volta bom, a marca carimbada, a chamada em duas batidas, o círculo]
+  // a câmera do palco: abre no lugar, aproxima na placa depois do carimbo, volta quando o pneu pula
+  S.tl.fromTo("#c5-in", { scale: 1.0, y: 0 }, { scale: 1.04, y: -16, duration: T.circ5 - T.troca4, ease: "none", immediateRender: false }, T.troca4);
+  S.tl.to("#c5-in", { scale: 1.12, y: -30, duration: 0.45, ease: "back.out(1.4)" }, T.circ5);
+  S.tl.to("#c5-in", { scale: 1.0, y: 0, duration: 0.4, ease: "acab-desacelera" }, T.pula);
+  S.deriva("#c5-tx", T.troca4, T.fim, { de: 1.0, escala: 1.0, y: -12 });
+  S.tl.fromTo("#c5-pneu", { x: -820, rotation: -300 }, { x: 0, rotation: 0, duration: 0.7, ease: "acab-desacelera", immediateRender: false }, T.rola);
+  S.tl.fromTo("#c5-placa", { rotation: 4 }, { rotation: 0, duration: 0.9, ease: "elastic.out(1, 0.4)", immediateRender: false }, T.rola);
+  S.tl.fromTo("#c5-c1", { y: -30 }, { y: 0, duration: 0.3, ease: "acab-desacelera", immediateRender: false }, T.troca4);
+  S.entra("#c5-c2", T.cham2, "sobe");
+  S.mostrar("#c5-marca", T.marca);
+  S.tl.fromTo("#c5-marca", { scale: 1.6, rotation: -6 }, { scale: 1, rotation: -2, duration: 0.18, ease: "acab-desacelera", immediateRender: false }, T.marca);
+  S.impacto(T.marca + 0.16, 0.9);
+  S.circular("#c5-hora", T.circ5);
+  S.tl.fromTo("#c5-placa", { rotation: 0 }, { rotation: -3, duration: 0.5, ease: "acab-chegada-longa", immediateRender: false }, T.balanca);
+  S.salta("#c5-pneu", T.pula, { y: -40, rotation: 20 });
+
+  var luz = S.luz(0, T.fim);
+  luz.clarao(S.tl, T.marca + 0.05, { pico: 0.25 });
+  S.grao(0, T.fim, 0.06);
+
+  S.fim();
+});
+</script>
+</body>
+</html>

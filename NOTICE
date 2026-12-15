@@ -27,3 +27,10 @@ Other components downloaded at install or render time (not included here)
 - ffmpeg-static (GPL-3.0-or-later), só quando o computador não tem ffmpeg.
 - @ffprobe-installer/ffprobe (LGPL-2.1), só quando o computador não tem ffprobe.
 - Chrome Headless Shell, baixado pelo motor de render (licenças do Chromium).
+
+------------------------------------------------------------------------------
+Incluídos nas bases prontas (skills/motionmaker/bases/)
+Included in the ready-made bases (skills/motionmaker/bases/)
+
+- Fontes Anton, Archivo Black e Montserrat: SIL Open Font License 1.1.
+- Fotos de exemplo da base "oferta com fotos reais": domínio público (CC0); créditos na FICHA.md da base.

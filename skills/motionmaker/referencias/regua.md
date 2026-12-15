@@ -9,8 +9,9 @@ teste, dizendo o que falta.
 Olhe cada quadro da prancha ou da folha e procure estes nove sinais. Um quadro com qualquer um deles **reprova a cena**,
 e a cena é refeita (outro enquadramento, outra escala, o objeto no lugar do cartão), não remendada.
 
-1. **Cartão no vazio.** A peça principal tem menos de 650 px de largura, ou mais de 40% do quadro é área lisa sem objeto
-   nem texto (fora de um respiro de cor feito de propósito).
+1. **Cartão no vazio.** A peça principal tem menos de 650 px de largura (quatro cartões de 320 px lado a lado contam
+   como cartão pequeno: um por vez, grande, ou o leque por cima do objeto), mais de 40% do quadro é área lisa sem
+   objeto nem texto (fora de um respiro de cor feito de propósito), ou o terço de cima da tela fica vazio.
 2. **Legenda de canto.** O título tem menos de 96 px, texto de leitura menos de 40 px, ou o texto fica no mesmo lugar e
    na mesma escala em todas as cenas.
 3. **Negócio sem objeto.** Em menos da metade dos quadros da folha aparece o objeto, o lugar ou o resultado do negócio.
@@ -27,8 +28,9 @@ e a cena é refeita (outro enquadramento, outra escala, o objeto no lugar do car
    não fez.
 9. **Contraste.** O texto não se lê de longe, no celular, com o brilho baixo.
 
-Também na prancha: o primeiro quadro do vídeo já mostra o palco e o gancho (é a capa no celular), e nenhum quadro de
-troca é tela vazia.
+Também na prancha: o primeiro quadro do vídeo já mostra o palco, o objeto e **o gancho escrito**, grande (é a capa no
+celular e a miniatura no perfil), e nenhum quadro de troca é tela vazia. A carta ou o número da contagem tem matéria
+(papel, filete, sombra), nunca um retângulo liso. A chamada mostra o objeto que guarda, não só a caixa de comentário.
 
 ## As medidas (o `render.mjs` mede, você confere)
 
@@ -36,14 +38,28 @@ troca é tela vazia.
 |---|---|
 | Check do motor | zero erro; aviso de área segura e de sobreposição resolvido |
 | Tempo parado | até 2% do vídeo; nenhum trecho parado de 0,5 s ou mais fora do fecho |
-| Ritmo | maior intervalo sem acontecimento até 1,2 s, fora o último segundo |
+| Ritmo | alguma coisa grande nova a cada 0,6 a 1 s; maior intervalo sem acontecimento até 1 s, fora o último segundo (pulso, anel, respira e brilho não contam: o medidor só vê mudança que cobre boa parte de um sexto da tela) |
+| Topo | o terço de cima da tela com no máximo 70% só de fundo em todo quadro da folha |
 | Área lisa | nenhum quadro da folha com mais de 40% liso (fora do respiro de propósito) |
 | Letra | nenhum texto de leitura abaixo de 40 px (o relatório lista os tamanhos achados) |
-| Volume | -14 LUFS (entre -15 e -13), pico até -1 dB |
+| Volume | -14 LUFS (entre -15 e -13), pico verdadeiro até -1 dBTP |
 | Texto | sem travessão, sem emoji, sem fecho de modelo |
 | Duração | a do roteiro, mais ou menos 1 s |
+| Quadro 0 | o palco, o objeto e o gancho escrito (título grande) já estão lá: é a capa no celular e a miniatura. No laço também: o título fica até o fim e o último quadro volta a ele. Só legenda falada e linhas de apoio entram depois |
+| Laço | último quadro igual ao quadro 0 (até 3 na média e 8 na pior parte da tela); conferido quando o projeto usa `S.trava`, `S.volta` ou `S.ciclo`, ou com `--laco` |
+| Cena vazia | nenhuma cena que começa só com o fundo depois de um corte |
+| Clarão | nenhum corte seco entre claro e escuro, nenhum 1 ou 2 quadros piscando |
+| Tela final | com narração, pelo menos 1,5 s de tela depois da última palavra (lê o `assets/fala.js`; o relatório sugere a duração) |
+| Cópia leve | abaixo de 15 MB |
 
-O relatório diz o instante de cada alerta. Tempo parado ou intervalo longo: ponha ali um acontecimento da grade (um
+O `render.mjs` entrega três arquivos: `<nome>.mp4` (o inteiro), `<nome>-leve.mp4` (abaixo de 15 MB, para mandar no
+WhatsApp e postar pelo celular) e `<nome>-capa.jpg` (o quadro de 0,2 s). Vídeo com gente filmada: `--gente`. Mudou só o
+fim (volume, leve, conferência): `--reaproveitar` não renderiza de novo. Para conferir um vídeo pronto sem renderizar:
+`node <skill>/scripts/conferir.mjs <video.mp4> --projeto <pasta>` (`--laco` se for laço).
+
+Qualquer medida fora da régua: o relatório termina com **Abaixo da régua** e a lista do que corrigir. A medida avisa e
+aponta onde; quem decide é você, olhando o vídeo e o material dela (material bruto às vezes não chega lá: corrija o
+que der e diga numa linha o que ficou). Ela nunca trava a entrega. O relatório diz o instante de cada alerta. Tempo parado ou intervalo longo: ponha ali um acontecimento da grade (um
 objeto que pousa, uma palavra que bate, a câmera que muda de direção) ou encurte o trecho. Área lisa: aproxime a câmera,
 aumente o objeto ou ponha o palco no lugar do vazio.
 

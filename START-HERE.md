@@ -107,8 +107,21 @@ Read `SKILL.md` in full (`~/.claude/skills/motionmaker/SKILL.md`; it is the same
 > Tell me the idea for your video in one sentence. It can be simple, like "a 15-second video showing that my clinic
 > is open on Saturdays".
 
+One sentence is enough: the skill does not interrogate them, it fills in what is missing and says what it assumed.
+Once, at the start, it asks whether they have a reference video (file or link) and what they liked most about it; this
+is optional, and without a reference the video follows the recipes. What improves a request the most (who it is for,
+what the viewer should do at the end, the brand, real material, the reference, where it will be posted), with
+examples, is in the skill's `referencias/pedido.md`.
+
 From there, the skill leads: a script for them to approve, the brand (website, logo or colors), the scenes one by one,
 the assembly with sound and the finished video, opened on their computer. Videos are saved in `~/MotionMaker/`.
+
+If they have a recording of themselves talking (a phone recording works), the video can be narrated: their speech sets
+the timing, they appear without the background, and the motion moves around them. The first time, the computer
+downloads the transcription and cutout models (a few minutes, no key and no cost); in Codex this also needs full
+access. Every video comes out as three files: the full one, the light one (to send on WhatsApp and post from the
+phone) and the cover. On delivery, the skill suggests at most three improvements tied to that video (the missing logo,
+the closing call to action, a reference).
 
 ## Common problems
 
@@ -120,6 +133,7 @@ the assembly with sound and the finished video, opened on their computer. Videos
 | The browser closes right away when opening in the check, the board or the render | In Codex, ask for full access (older Codex versions on Mac closed the browser in default mode). Otherwise, run `hf.mjs doctor`. |
 | ffmpeg does not install | Mac: `brew install ffmpeg`. Windows: `winget install Gyan.FFmpeg`. Then run `node instalar.mjs` again. |
 | Low memory, slow render | Close other heavy programs; use the draft (`render.mjs --rascunho`) to check. |
+| Transcription or cutout stops on first use | It is the model download: check the internet (in Codex, full access) and run it again. Cutting out a long video takes several minutes; wait without interrupting. |
 | Anything else | `node ~/.claude/skills/motionmaker/scripts/hf.mjs doctor` shows what is missing; read it and fix it. |
 
 Uninstall: delete the folders `~/.claude/skills/motionmaker`, `~/.agents/skills/motionmaker` and `~/.motionmaker`. The

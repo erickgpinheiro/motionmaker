@@ -27,7 +27,30 @@ Use sempre as variáveis (`var(--destaque)`), nunca a cor escrita na cena: assim
   e diga a ela numa linha de onde vieram. Se ela quiser escolher, mostre duas ou três opções tiradas do ramo dela.
 
 Depois de qualquer um, leia o `marca.json` (os alertas principalmente), ajuste à mão se precisar e rode
-`marca.mjs aplicar <projeto>`.
+`marca.mjs aplicar <projeto>`. Os alertas são do script, que mede; quem decide é você, olhando a logo e o material.
+
+## Qual é a principal
+
+O script mede a área e o quanto cada cor é viva; não sabe qual a pessoa reconhece como a dela. Decida assim:
+
+1. A cor que ela disser (ou a primeira da lista que ela passou) é a principal.
+2. Sem isso, abra a logo e olhe: a principal é a cor do nome ou do símbolo, a que alguém usaria para descrever a marca
+   ("a do passarinho amarelo"). Preto, grafite e marrom quase preto de contorno ou de letra não são cor de marca: o
+   script já os põe em `contorno_ignorado` e não os usa de fundo.
+3. Com `principal_em_duvida: true` o script traz as `candidatas_principal` (cor, área, viva) e uma proposta de partida:
+   a mais clara das duas fica de destaque e a mais escura dá o tom do fundo (amarelo e azul viram amarelo sobre um
+   azul-noite). Se a sua leitura da logo for outra, rode `marca.mjs cores "<principal>,<a outra>" <projeto>`.
+4. Fundo: o escuro da marca, se ela tem um com área de verdade (selo, placa); senão um escuro no tom de uma das cores
+   dela. O alerta de "dourado sobre preto" só sai com fundo neutro; amarelo sobre azul-noite é marca, não clichê.
+
+Diga a ela numa linha qual tomou como principal e por quê ("usei o amarelo da logo como destaque e o azul do mar
+no fundo").
+
+## Logo em imagem (PNG, WebP, JPG)
+
+PNG e WebP com fundo transparente servem tanto quanto SVG. Meça a largura do arquivo: a logo não aparece maior que
+1,5 vez o tamanho dela (uma de 640 px vai até uns 960 px na tela, e logo de fecho raramente passa de 700). Menor que
+300 px: use pequena (selo, canto) e ofereça na entrega trocar pela versão grande ou em SVG. Nunca amplie por I.A.
 
 ## Fontes
 
@@ -38,6 +61,10 @@ Depois de qualquer um, leia o `marca.json` (os alertas principalmente), ajuste �
 - Título: uma fonte com presença (grotesca pesada, condensada, ou a serifa da marca quando ela tem). Texto: uma sem
   serifa legível. Sem marca, pares que funcionam: Archivo Black e Montserrat (já vêm com o motor), Bricolage Grotesque
   800 e Figtree, Unbounded 800 e Inter Tight, Big Shoulders Display 900 e Inter Tight, Familjen Grotesk 700 e Inter.
+- Quando ela não diz a fonte, nesta ordem: (1) a do site dela (`marca.mjs site` traz `fontes_do_site`; se ela mandou
+  só a logo mas tem site, rode o `site` também); (2) a letra da logo: abra a logo e escolha a família livre mais
+  parecida com o nome escrito nela (serifa pesada, grotesca, arredondada, condensada, manuscrita); (3) um par da lista
+  acima que combine com o ramo. Diga qual usou e de onde veio ("títulos em Fraunces, a fonte do seu site").
 - Atualize `fonte_titulo` e `fonte_texto` no `marca.json` e rode `marca.mjs aplicar`.
 
 ## Logo no vídeo

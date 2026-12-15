@@ -81,6 +81,16 @@ O MotionMaker sintetiza os próprios sons e a trilha, por código: sem banco de 
 | `notificacao` | mensagem que chega |
 | `digitacao` | texto digitado (passe `dur`) |
 | `picote` | glitch |
+| `pasta-abre`, `pasta-fecha` | pasta, caixa ou tampa que abre e fecha (`P.abre`, `P.fecha`) |
+| `papel` | folha ou cartão que entra, desliza, sai da pasta (o leque) |
+| `pulo` | o objeto que pula quando algo cai dentro (`P.pula`, `S.recolhe`) |
+| `carimbo` | selo que bate na folha (junto com `S.impacto`) |
+| `check` | item feito, o visto da mensagem |
+| `mensagem` | balão que chega no chat ou no direct (o sino de alerta é `notificacao`) |
+| `tecla` | uma tecla: letra grande que aparece, enviar (a frase inteira é `digitacao`) |
+| `janela` | janela, tela ou telefone que atravessa o quadro |
+| `virada` | carta ou placa que vira (`S.contagem` com `material: "carta"`) |
+| `conquista`, `sino` | desbloqueio, meta batida; o fim da chamada (cada um uma vez por vídeo) |
 
 Como pôr:
 1. Na tabela `SONS`, primeiro a trilha: `{ som: "trilha", bpm: 112, clima: "pulso", quebras: ["revela"] }`
@@ -92,6 +102,19 @@ Como pôr:
 3. `vol` opcional; `dur` muda a duração de `digitacao` e `subida`.
 4. `node <skill>/scripts/sons.mjs colocar <projeto>`: gera os arquivos em `assets/sons/` e escreve os `<audio>`. Rode
    de novo sempre que mudar `T` ou `SONS`.
+
+Variação automática: o mesmo som repetido sai, a cada uso, com outra semente e com o tom e o brilho um pouco mudados
+(até uns 5%). Sete `tecla` seguidas soam como sete teclas, não como uma copiada. `variacao: 3` escolhe uma de propósito.
+
+Com narração (`assets/fala.js` presente), o `colocar` confere cada efeito contra a fala: o que cai no meio de uma
+palavra (a mais de 0,06 s das bordas) sai com volume 0.28 e avisa no relatório; com `vol` seu acima de 0.3, só avisa.
+O melhor é levar o efeito para a borda da palavra ou para a pausa.
+
+Os blocos devolvem os instantes para esta tabela: `S.cascata`, `S.leque`, `S.recolhe`, `S.contador`, `S.risca`,
+`S.parede` (`entradas`, `acende`), `S.contagem` e `S.comenta` (`entra`, `letras`, `enviado`, `mensagem`, `visto`). A
+tabela `SONS` é lida antes da página rodar, então passe os instantes para `T` (um `console.log` do que o bloco devolveu,
+ou a conta escrita no `biblioteca.md`). No `console.log`, só os números: `cm.enviado`, `cm.visto`, nunca o `cm` inteiro.
+O `S.comenta` devolve também os elementos da página, e o `JSON.stringify` deles derruba a página no check.
 
 Regras: um som por movimento, nunca dois sons iguais em seguida no mesmo volume; nada de som em movimento que a pessoa
 não vê; o vídeo inteiro fica entre -15 e -13 LUFS (o `render.mjs` acerta em -14).
@@ -105,13 +128,44 @@ batidas do arquivo).
 
 ## Narração (quando ela tem a gravação)
 
-O MotionMaker não gera voz. Se ela gravar a própria voz (celular serve, lugar quieto):
-1. Copie para `assets/voz.mp3` e acrescente `<audio id="voz" src="assets/voz.mp3" data-start="0" data-volume="1">` no
-   bloco de sons, fora das marcas `sons:`.
-2. `node <skill>/scripts/hf.mjs transcribe assets/voz.mp3` dá o tempo de cada palavra; preencha `T` com o início de
-   cada frase.
-3. Cada cena começa na palavra que a nomeia; o texto de tela não repete a fala, resume.
-4. Com voz, a trilha fica uns 18 dB abaixo dela e os efeitos longe das palavras.
+O MotionMaker não gera voz. Com a gravação dela (celular serve, lugar quieto), o vídeo inteiro fica preso à fala: cada
+coisa na tela entra na palavra que a nomeia, e nenhum segundo é escrito à mão.
+
+1. **Áudio.** Copie a voz para `assets/voz.mp3` e ponha `<audio id="voz" class="clip" src="assets/voz.mp3"
+   data-start="0" data-duration="<duração>" data-track-index="5" data-volume="1">` no `#root`, fora das marcas `sons:`.
+   Se ela gravou em vídeo, o áudio sai dele: `ffmpeg -i gravacao.mp4 -vn -c:a libmp3lame -q:a 2 assets/voz.mp3`.
+2. **Tempo de cada palavra.** `node <skill>/scripts/hf.mjs transcribe assets/voz.mp3 --language pt` escreve o
+   `transcript.json` na pasta do projeto (não em `assets/`). O transcritor é o **Parakeet** (local, sem chave; o
+   `motor.mjs instalar` já baixa, e o `hf.mjs` baixa sozinho se faltar); sem ele, o motor tenta o whisper, que precisa
+   do cmake (`--model` só vale no whisper). O comando só diz "Transcrição pronta" se o arquivo saiu; se não saiu, ele
+   imprime o motivo e os três caminhos (Parakeet, whisper com cmake, importar um `.srt` de outro programa). Fala que
+   não cabe na peça: "Cortar um trecho da gravação", receita 2 de `receitas.md`.
+3. **Tabela e legendas.** `node <skill>/scripts/legenda.mjs transcript.json --escrever-t --destaque "palavra,palavra"
+   --verde "pronto" --ate <segundo da chamada>` escreve `assets/fala.js` e troca a linha `const T = {...}` do
+   `index.html`. Ponha `<script src="assets/fala.js"></script>` depois do `estudio.js`. Confira a tabela impressa: nome
+   próprio e palavra técnica que o transcritor errou se corrigem no `transcript.json` e o comando roda de novo.
+   - `--por 2` (padrão): legenda de 2 palavras, troca seca, 3 quando começa por ligação ("de um minuto"). Fala muito
+     rápida: `--por 1`.
+   - número falado vira algarismo ("quarenta e cinco" 45, "vinte por cento" 20%, "trezentos reais" R$ 300);
+     `--sem-numeros` desliga.
+   - `--destaque` (cor da marca), `--verde` (ganho), `--alerta` (perda): uma ou duas palavras por frase, as que a
+     pessoa diria com mais força. `--grande`: a legenda inteira cresce (uma por vídeo, no auge).
+   - `--ate`: a chamada final não tem legenda; ela escreve grande o que a voz diz.
+   - `--inicio 0.4`: a voz começa 0,4 s depois do quadro 0 (folga para o laço).
+4. **No script.** `S.fala()` logo depois do `Estudio.iniciar`; todo instante é `S.t("palavra")` (a segunda vez que a
+   palavra aparece: `S.t("voce", 2)`; sem acento; número: `S.t("45")`). As legendas: `S.legenda(null, { ate: ... })`,
+   uma chamada só, antes do `S.fim()`.
+5. **O que entra em cada palavra.** O objeto chega 0,06 a 0,1 s antes da palavra (`S.chega(sel, S.t("minuto") - 0.06)`),
+   para o olho ver na hora em que ouve. O texto de tela não repete a fala: a legenda já diz; a tela mostra a coisa
+   (o relógio, o número, o cartão). Cena nova começa na palavra que a nomeia.
+6. **Som com voz.** Trilha uns 18 dB abaixo da voz; efeito curto no gesto, nunca em cima de palavra com destaque.
+
+Cuidados:
+- `CENAS` continua com números (o `prancha.mjs` lê como texto): copie os valores da tabela `T`, não `T.x`.
+- A legenda mora em `#est-legendas`, marcada como legenda para o `check` (ele não cobra tempo de leitura dela). Não
+  ponha outra legenda escrita à mão por cima.
+- Legenda e pessoa: no meio a meio ela fica na costura (y 1226), entre o motion e a pessoa; na tela cheia, no peito,
+  abaixo do queixo (`P.faixa("cheio").queixo` diz onde). Se o queixo passar de 1200, troque o `y` da legenda.
 
 ## Acabamento de entrega (opcional, pesa mais)
 

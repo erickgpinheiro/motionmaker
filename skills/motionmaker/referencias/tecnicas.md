@@ -103,12 +103,38 @@ acende um rótulo. Som: `digitacao` curta ou sopro fino acompanhando o traço, e
 sombra e fita, girados de 2 a 6 graus, borda tremida de desenho à mão (`A.boil`), carimbo com tranco (`S.impacto`).
 Som: papel (`sopro-curto`), `toque` no carimbo.
 
+**21. Contador preso aos itens.** Quando: lista que soma (erros, passos, o que saiu da semana). Como: um número de
+dois dígitos grande ("01", "02") ao lado ou acima da lista, que vira no instante em que cada item aparece:
+`S.contador("#num", S.cascata(itens, t), { barra: "#barra" })`. O número nunca corre sozinho até o total, nunca volta, e
+o que já foi contado não conta de novo quando a lista reaparece. A barra enche um degrau por item. Som: o do item
+(`papel`, `estalo`); o contador não ganha som próprio.
+
+**22. Pílula riscada.** Quando: o que sai, o que não precisa mais, o jeito antigo. Como: cada coisa numa pílula
+(fundo claro, texto escuro, 60 a 80 px, uma linha); o risco cruza a pílula no instante da palavra que nega
+(`S.risca("#p1", S.t("nunca"))`), cresce da esquerda em 0,22 s, levemente torto, e a pílula apaga para 55%. Riscar
+uma de cada vez, nunca todas juntas. Som: `estalo` ou `virada` em cada risco.
+
+**23. Parede de exemplos.** Quando: "faz isso todo dia", volume, prova de que tem muito. Como: `S.parede` com as telas
+ou fotos dela (20 a 30, maior que a tela), entrando do meio para fora; 4 a 6 acendem e o resto apaga; a parede escurece
+com desfoque e a frase entra por cima. Com vídeo nas telas: escolha o trecho de mais movimento (folha de quadros de
+0,5 em 0,5 s). Som: `subida` acabando no `acende`, `conquista` nele, `carimbo` na frase.
+
+**24. Comenta a palavra.** Quando: a chamada de Reel que entrega algo pelo direct. Como: `S.comenta` (a caixa com a
+foto dela, a palavra digitada grande, de 120 a 210 px, a caixa sobe, chega o direct com o que a pessoa recebe). A
+palavra é curta e em maiúsculas; o que ela recebe é concreto ("Te mandei o roteiro aqui"). Som: `sopro-curto` na
+caixa, `tecla` por letra, `sopro-curto` no envio, `mensagem` por balão, `check` no visto, `sino` uma vez.
+
+**25. Contagem 3, 2, 1 do laço.** Quando: só no vídeo em laço, quando o último quadro emenda no primeiro. Como:
+`S.contagem` no lugar do corpo, depois da chamada; o 1 se desfaz no último quadro, e o quadro 0 vem limpo. O check
+avisa que o "1" fica pouco na tela (`line_unread` da última linha): é esperado, a contagem é ponte, não frase. Som:
+`virada` ou `tique` em cada número, `pulo` no 1.
+
 ## Trocas que carregam a ideia
 
-**21. Corte casado.** Quando: duas cenas têm formas parecidas (o círculo do relógio e o do prato, a porta e a tela).
+**26. Corte casado.** Quando: duas cenas têm formas parecidas (o círculo do relógio e o do prato, a porta e a tela).
 Como: `E.matchCut` com as formas no mesmo lugar e tamanho; `E.morfo` leva uma forma à outra (medido: tela cheia vira
 círculo de 240 px em 0,45 s, `power2.inOut`). Som: um sopro só, no corte.
 
-**22. Morfo até a marca.** Quando: vinheta, abertura ou fecho. Como: formas do objeto (a gota, a folha, a roda) se
+**27. Morfo até a marca.** Quando: vinheta, abertura ou fecho. Como: formas do objeto (a gota, a folha, a roda) se
 transformam umas nas outras até virar o símbolo da marca; `E.morfo` e curvas com peso. Som: sopro em cada forma,
 `grave` na marca.

@@ -64,16 +64,35 @@ function agrupar(lista) {
 }
 
 // Monta os papéis a partir das cores encontradas.
+// Escuro neutro (preto, grafite, marrom quase preto) numa logo é contorno ou letra, não a cor da marca.
+const contorno = (c) => { const [, s, l] = rgbHsl(c); return l < 0.24 && (s < 0.3 || l < 0.12); };
+// Peso de uma cor candidata a principal: a área que ela ocupa vezes o quanto ela é viva.
+const nota = (c) => c.peso * (0.4 + rgbHsl(c.cor)[1]);
+
 function papeis(cores, dica = {}) {
   const alertas = [];
-  const sat = cores.filter((c) => saturada(c.cor));
-  const escuras = cores.filter((c) => lum(c.cor) < 0.06), claras = cores.filter((c) => lum(c.cor) > 0.75);
+  const doDesenho = !!dica.doDesenho;               // as cores vieram de uma imagem (logo), não de uma lista
+  const sat = cores.filter((c) => saturada(c.cor)).sort((a, b) => nota(b) - nota(a));
+  // Na logo, um escuro só vira fundo se ocupa área de verdade (um selo, uma placa), não um detalhe do desenho.
+  const maior = cores.reduce((m, c) => Math.max(m, c.peso), 0);
+  const escuras = cores.filter((c) => lum(c.cor) < 0.06 && !(doDesenho && (contorno(c.cor) || c.peso < maior / 2)));
+  const claras = cores.filter((c) => lum(c.cor) > 0.75);
+  // Duas cores vivas com área parecida: o script não sabe qual a pessoa reconhece como a da marca.
+  const duvida = !dica.destaque && sat.length >= 2 && nota(sat[1]) >= nota(sat[0]) / 2 && distancia(sat[0].cor, sat[1].cor) > 90;
   let destaque = dica.destaque || (sat[0] && sat[0].cor) || null;
+  let tomFundo = null;
+  if (duvida) {
+    // Proposta de partida: a mais escura das duas dá o tom do fundo, a mais clara fica de destaque (é a que salta).
+    const [x, y] = lum(sat[0].cor) <= lum(sat[1].cor) ? [sat[0], sat[1]] : [sat[1], sat[0]];
+    tomFundo = x.cor; destaque = y.cor;
+  }
   let apoio = (sat.find((c) => destaque && distancia(c.cor, destaque) > 90) || {}).cor || null;
   if (!destaque) { destaque = [255, 92, 56]; alertas.push("Não achei uma cor forte na marca: usei um laranja de partida. Pergunte a cor principal."); }
   const [h, s] = rgbHsl(destaque);
-  // fundo: o escuro da marca, se ela tiver; senão um escuro puxado do tom do destaque
-  let fundo = dica.fundo || (escuras[0] && escuras[0].cor) || hslRgb([h, clamp(s * 0.45, 0.12, 0.4), 0.075]);
+  // fundo: o escuro da marca, se ela tiver (contorno de logo não conta); senão um escuro puxado do tom da cor
+  // mais escura da marca (na dúvida) ou do destaque
+  const [th, ts] = rgbHsl(tomFundo || destaque);
+  let fundo = dica.fundo || (escuras[0] && escuras[0].cor) || hslRgb([th, clamp(ts * 0.45, 0.12, 0.4), 0.075]);
   let tinta = dica.tinta || (claras.find((c) => contraste(c.cor, fundo) >= 7) || {}).cor || hslRgb([h, 0.18, 0.96]);
   if (contraste(tinta, fundo) < 7) tinta = lum(fundo) > 0.4 ? hslRgb([h, 0.3, 0.08]) : hslRgb([h, 0.15, 0.97]);
   if (contraste(destaque, fundo) < 3) {
@@ -84,8 +103,12 @@ function papeis(cores, dica = {}) {
   if (!apoio) apoio = hslRgb([h, clamp(s * 0.6, 0.15, 0.6), lum(fundo) > 0.4 ? 0.85 : 0.2]);
   const suave = (() => { const [fh, fs] = rgbHsl(fundo); return lum(fundo) > 0.4 ? hslRgb([fh, clamp(fs, 0, 0.2), 0.38]) : hslRgb([fh, clamp(fs, 0, 0.2), 0.68]); })();
   const [dh, ds] = rgbHsl(destaque);
-  if (dh >= 36 && dh <= 56 && ds > 0.4 && lum(fundo) < 0.03) alertas.push("Dourado sobre preto tem cara de vídeo feito por I.A.: prefira um fundo com o tom da marca ou um fundo claro.");
-  return { fundo: rgbHex(fundo), tinta: rgbHex(tinta), destaque: rgbHex(destaque), apoio: rgbHex(apoio), suave: rgbHex(suave), alertas,
+  // Só é "dourado sobre preto" se o fundo for neutro (preto, grafite); amarelo sobre azul-noite é marca, não clichê.
+  if (dh >= 36 && dh <= 56 && ds > 0.4 && lum(fundo) < 0.03 && rgbHsl(fundo)[1] < 0.25) alertas.push("Dourado sobre preto tem cara de vídeo feito por I.A.: prefira um fundo com o tom da marca ou um fundo claro.");
+  if (duvida) alertas.push(`Duas cores fortes com área parecida (${sat.slice(0, 3).map((c) => rgbHex(c.cor)).join(", ")}): a principal é decisão sua, não do script (referencias/marca.md, "Qual é a principal"). Proposta de partida: ${rgbHex(destaque)} de destaque e o fundo no tom de ${rgbHex(tomFundo)}.`);
+  const candidatas = sat.slice(0, 4).map((c) => ({ cor: rgbHex(c.cor), area: +c.peso.toFixed(2), viva: +rgbHsl(c.cor)[1].toFixed(2) }));
+  const deContorno = doDesenho ? cores.filter((c) => contorno(c.cor)).slice(0, 3).map((c) => rgbHex(c.cor)) : [];
+  return { candidatas_principal: candidatas, principal_em_duvida: duvida, ...(deContorno.length ? { contorno_ignorado: deContorno } : {}), fundo: rgbHex(fundo), tinta: rgbHex(tinta), destaque: rgbHex(destaque), apoio: rgbHex(apoio), suave: rgbHex(suave), alertas,
     contraste: { tinta_fundo: +contraste(tinta, fundo).toFixed(1), destaque_fundo: +contraste(destaque, fundo).toFixed(1) } };
 }
 
@@ -204,7 +227,7 @@ async function logoArquivo(arq, pasta) {
   const fundoClaro = cores.length && lum(cores[0].cor) > 0.85;
   const alertas = [];
   if (ext === ".jpg" || ext === ".jpeg") alertas.push("A logo é JPG (sem fundo transparente): ela aparece dentro de um cartão claro, ou peça o PNG ou SVG.");
-  const p = papeis(cores.filter((c) => !(lum(c.cor) > 0.92 || lum(c.cor) < 0.004) || saturada(c.cor)));
+  const p = papeis(cores.filter((c) => !(lum(c.cor) > 0.92 || lum(c.cor) < 0.004) || saturada(c.cor)), { doDesenho: true });
   return { origem: basename(arq), cores_encontradas: cores.map((c) => ({ cor: rgbHex(c.cor), peso: +c.peso.toFixed(2) })), fontes_do_site: [], logo: "assets/marca/" + nome, fundo_da_logo_claro: !!fundoClaro, ...p, alertas: [...alertas, ...p.alertas] };
 }
 

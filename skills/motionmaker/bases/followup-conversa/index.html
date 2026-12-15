@@ -1,0 +1,552 @@
+<!doctype html>
+<!--
+  BASE 3 do MotionMaker: follow-up em conversa (o vídeo que o dono manda para quem parou de responder), 16,9 s, sem
+  narração. Leia a FICHA.md desta pasta antes de mexer. Ela separa as duas coisas que estão misturadas aqui:
+
+  [LÓGICA]   a edição: o quadro 0 já com a frase do cliente e o gancho; a conversa que anda (digita no campo, envia, o
+             balão chega e a conversa sobe); o teclado que fecha para o anexo aparecer grande; a câmera que entra no
+             anexo e o abre em tela cheia; o objeto desenhado com o que o cliente gostou; a conta que muda o motivo dele
+             (o número velho riscado, o novo contando); a volta para a conversa com o objeto que fecha; o "digitando"
+             do cliente no último segundo. Um acontecimento grande a cada 0,5 s. Isso se reaproveita: NÃO MEXER no
+             ritmo nem na ordem.
+  [CONTEÚDO] o exemplo (um corretor inventado mandando para uma compradora inventada, a "Marina", a proposta nova de
+             um apartamento inventado): textos, cores, o prédio desenhado, a chave, os números. É só ilustração: TROQUE
+             INTEIRO pelo negócio da pessoa (o orçamento da reforma, o pacote da viagem, o plano da clínica).
+
+  Cada bloco abaixo leva [LÓGICA] ou [CONTEÚDO] no comentário.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Base 3: follow-up em conversa</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/estudio/acabamento.js"></script>
+<script src="assets/estudio/efeitos.js"></script>
+<script src="assets/estudio/estudio.js"></script>
+<style>
+  /* fontes:inicio */
+  @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/bricolage-grotesque-latin-ext-800.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/bricolage-grotesque-latin-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 600; font-display: block; src: url("assets/fonts/inter-tight-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 600; font-display: block; src: url("assets/fonts/inter-tight-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 700; font-display: block; src: url("assets/fonts/inter-tight-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 700; font-display: block; src: url("assets/fonts/inter-tight-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/inter-tight-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/inter-tight-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  /* fontes:fim */
+
+  /* marca:inicio */
+  /* [CONTEÚDO] as cores e as fontes do negócio. Troque pela marca da pessoa (node scripts/marca.mjs). */
+  :root {
+    --fundo: #1E4A42; --tinta: #FFF6E8; --destaque: #D2552B; --apoio: #1E4A42; --suave: #CFE6D8;
+    --fonte-titulo: "Bricolage Grotesque", sans-serif; --fonte-texto: "Inter Tight", sans-serif;
+    --papel: #F4ECDD; --escuro: #1F2A26; --chat: #E9DFCC; --rabisco: #D6C6A8; --visto: #2F8FD0;
+  }
+  /* marca:fim */
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--fundo); }
+  #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--tinta); background: var(--fundo);
+          font-family: var(--fonte-texto); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+  .camada { position: absolute; inset: 0; }
+  .cena { position: absolute; inset: 0; }
+  .cena-in { position: absolute; inset: 0; transform-origin: 50% 55%; }
+  .peca { position: absolute; display: block; }
+  .titulo { font-family: var(--fonte-titulo); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; }
+  .d { color: var(--destaque); }
+
+  /* [CONTEÚDO] o palco das cenas de conversa: a cor da marca com luz vindo de cima e os rabiscos do ramo bem leves. */
+  .palco { position: absolute; left: -80px; right: -80px; top: -80px; bottom: -80px; background: var(--fundo); }
+  .palco::after { content: ""; position: absolute; inset: 0;
+                  background: radial-gradient(120% 70% at 20% 0%, rgba(255,246,232,0.20), rgba(255,246,232,0) 60%),
+                              linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.28) 100%); }
+  .palco svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.16; }
+
+  /* [LÓGICA] o telefone é o objeto da cena: grande (800 px), passa da borda de baixo. O texto dos balões fica entre
+     x 120 e 780 e acima de y 1240 (área segura das redes): por isso os balões dele terminam em x 786 e não na borda. */
+  .fone { position: absolute; left: 70px; width: 800px; height: 1500px; border-radius: 76px; background: #121A17;
+          box-shadow: 0 40px 90px rgba(0,0,0,0.45), inset 0 0 0 3px #2D3934; }
+  .tela { position: absolute; left: 16px; top: 16px; width: 768px; height: 1468px; border-radius: 60px; overflow: hidden;
+          background: var(--chat); }
+  .tela > svg.papel-tela { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .topo-tela { position: absolute; left: 0; top: 0; width: 768px; height: 140px; background: #F7F1E6;
+               border-bottom: 2px solid #DDD2BF; }
+  .topo-tela svg { position: absolute; left: 22px; top: 48px; width: 40px; height: 44px; }
+  .avatar { position: absolute; left: 76px; top: 28px; width: 84px; height: 84px; border-radius: 50%;
+            background: var(--destaque); color: var(--tinta); font-family: var(--fonte-titulo); font-weight: 800;
+            font-size: 46px; line-height: 84px; text-align: center; }
+  .nome { position: absolute; left: 182px; top: 40px; font-weight: 700; font-size: 48px; line-height: 60px; color: var(--escuro); }
+  .area { position: absolute; left: 0; top: 140px; width: 768px; height: 434px; overflow: hidden; }
+  .conv { position: absolute; left: 0; top: 0; width: 768px; height: 1600px; }
+  .bal { position: absolute; max-width: 560px; padding: 24px 30px 28px; border-radius: 34px; font-weight: 600;
+         font-size: 50px; line-height: 1.2; color: var(--escuro); }
+  .bal.ela { left: 30px; background: #FFFBF3; border-top-left-radius: 8px; transform-origin: 0% 0%; }
+  .bal.ele { right: 68px; background: var(--suave); border-top-right-radius: 8px; transform-origin: 100% 0%; }
+  .bal .tk { display: inline-block; width: 46px; height: 28px; margin-left: 12px; vertical-align: -2px; }
+  .tk path { fill: none; stroke: #7E8E86; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+  .barra { position: absolute; left: 0; top: 590px; width: 768px; height: 110px; }
+  .campo { position: absolute; left: 24px; top: 8px; width: 590px; height: 94px; border-radius: 47px; background: #FFFBF3;
+           font-weight: 600; font-size: 44px; line-height: 94px; padding-left: 34px; color: var(--escuro); white-space: nowrap; overflow: hidden; }
+  .enviar { position: absolute; left: 632px; top: 4px; width: 102px; height: 102px; border-radius: 50%; background: var(--apoio); }
+  .enviar svg { position: absolute; left: 26px; top: 26px; width: 50px; height: 50px; }
+  .teclado { position: absolute; left: 0; top: 712px; width: 768px; height: 760px; background: #DCD5C8; }
+  .tecla { position: absolute; height: 92px; border-radius: 14px; background: #F7F2EA; box-shadow: 0 4px 0 #B9B1A2; }
+  .pontos { position: absolute; padding: 30px 34px; border-radius: 34px; background: #FFFBF3; display: flex; gap: 14px; }
+  .pontos i { display: block; width: 20px; height: 20px; border-radius: 50%; background: #8C9A92; }
+
+  /* [CONTEÚDO] o anexo: a proposta como chega no chat. O texto em cima (fica acima de y 1240), o desenho embaixo. */
+  .anexo { position: absolute; right: 68px; width: 680px; border-radius: 34px; overflow: hidden; background: var(--suave);
+           transform-origin: 100% 0%; }
+  .anexo .cab { padding: 26px 30px 22px; color: var(--escuro); }
+  .anexo .cab b { display: block; font-family: var(--fonte-titulo); font-weight: 800; font-size: 54px; line-height: 1.05; }
+  .anexo .cab span { display: block; font-weight: 600; font-size: 42px; line-height: 1.2; margin-top: 6px; }
+  .anexo svg { display: block; width: 680px; height: 520px; background: var(--apoio); }
+
+  /* [CONTEÚDO] o papel da proposta aberta (cena 2): papel claro com a grade da planta. */
+  .folha { position: absolute; left: -80px; right: -80px; top: -80px; bottom: -80px; background-color: var(--papel);
+           background-image: linear-gradient(rgba(30,74,66,0.17) 3px, transparent 3px),
+                             linear-gradient(90deg, rgba(30,74,66,0.17) 3px, transparent 3px);
+           background-size: 54px 54px; }
+  .folha::after { content: ""; position: absolute; inset: 0;
+                  background: radial-gradient(90% 60% at 30% 10%, rgba(255,255,255,0.55), rgba(255,255,255,0) 70%); }
+  .fach path, .fach rect, .fach circle, .fach line { fill: none; stroke: var(--apoio); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .fach .cheio { fill: var(--destaque); stroke: none; }
+  .fach .corpo { fill: #E2D3B8; stroke: none; }
+  .fach .vidro { fill: rgba(30,74,66,0.20); stroke: none; }
+  .pino { position: absolute; padding: 14px 28px 16px; border-radius: 40px; background: var(--apoio); color: var(--tinta);
+          font-weight: 800; font-size: 46px; line-height: 1.1; white-space: nowrap; }
+  .pino::after { content: ""; position: absolute; left: 40px; top: -16px; border: 9px solid transparent;
+                 border-bottom: 9px solid var(--apoio); border-left-width: 14px; border-right-width: 14px; border-top: 0; }
+  .linha-conta { position: absolute; left: 150px; width: 620px; height: 96px; display: flex; align-items: center; gap: 22px;
+                 color: var(--escuro); font-weight: 700; font-size: 46px; line-height: 1.1; }
+  .linha-conta svg { flex: 0 0 80px; width: 80px; height: 80px; }
+  .linha-conta svg * { fill: none; stroke: var(--destaque); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  #c2-velho { position: absolute; left: 150px; top: 958px; color: #6B746F; font-weight: 700; font-size: 58px; line-height: 1.1; white-space: nowrap; }
+  #c2-velho span { display: inline-block; }
+  #c2-novo { position: absolute; left: 142px; top: 1036px; font-family: var(--fonte-titulo); font-weight: 800; font-size: 150px;
+             line-height: 1; letter-spacing: -0.04em; color: var(--destaque); white-space: nowrap; }
+  #carimbo { position: absolute; left: 430px; top: 1300px; text-align: center; padding: 10px 22px; border: 7px solid var(--destaque); border-radius: 14px;
+             color: var(--destaque); font-family: var(--fonte-titulo); font-weight: 800; font-size: 44px; line-height: 1.05;
+             letter-spacing: 0.03em; transform: rotate(-9deg); background: rgba(244,236,221,0.85); }
+
+  /* [CONTEÚDO] a chave com a etiqueta (o objeto do fecho, do ramo do exemplo). */
+  .chave-in path, .chave-in circle, .chave-in rect, .chave-in line { stroke: #3E4A47; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  #etiqueta { position: absolute; left: 170px; top: 336px; width: 330px; padding: 22px 26px 24px 70px; border-radius: 26px 26px 26px 26px;
+              background: var(--destaque); color: var(--tinta); font-family: var(--fonte-titulo); font-weight: 800; font-size: 100px;
+              line-height: 0.92; letter-spacing: -0.03em; transform-origin: 92% 14%; box-shadow: 0 22px 40px rgba(0,0,0,0.30); }
+  #etiqueta::before { content: ""; position: absolute; left: 24px; top: 30px; width: 26px; height: 26px; border-radius: 50%;
+                      background: var(--fundo); box-shadow: inset 0 0 0 5px rgba(255,246,232,0.6); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="16.9" data-fps="30">
+  <!-- [CONTEÚDO] os rabiscos do ramo (casa, chave, folha, coração), usados no fundo da conversa e no palco. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="rabisco" width="230" height="230" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+        <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 70 L55 40 L90 70 V110 H20 Z M45 110 V85 H65 V110" />
+          <path d="M140 40 a18 18 0 1 0 0.1 0 M158 58 L205 105 M190 90 l10 -10 M198 98 l8 -8" />
+          <path d="M40 170 C70 140 110 150 120 185 C90 200 55 200 40 170 Z M40 170 L120 185" />
+          <path d="M170 170 c0 -16 22 -16 22 0 c0 -16 22 -16 22 0 c0 18 -22 30 -22 34 c0 -4 -22 -16 -22 -34 Z" />
+        </g>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div id="tremor" class="camada">
+    <div id="camT" class="camada">
+      <div id="cam" class="camada">
+
+        <!-- Cena 1 [LÓGICA]: quadro 0 com o gancho, a frase do cliente e o motivo marcado. O dono digita, envia, a
+             conversa sobe; o teclado fecha e a proposta chega grande. -->
+        <div id="c1" class="cena">
+          <div id="c1-in" class="cena-in">
+            <div class="palco" data-layout-allow-overflow><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#rabisco)" stroke="#FFF6E8" /></svg></div>
+            <!-- [CONTEÚDO] o gancho: o nome do cliente e o que mudou, nas palavras do dono -->
+            <div id="c1-tit" class="peca titulo" style="left: 160px; top: 352px; width: 720px; font-size: 100px;">
+              <div class="linha">Marina, refiz</div>
+              <div class="linha">a <span class="d" style="color:#FF9A6B">conta do apê</span></div>
+            </div>
+            <div id="fone1" class="fone" style="top: 560px;" data-layout-allow-overflow>
+              <div class="tela">
+                <svg class="papel-tela" aria-hidden="true"><rect width="100%" height="100%" fill="var(--chat)" /><rect width="100%" height="100%" fill="url(#rabisco)" stroke="var(--rabisco)" /></svg>
+                <div class="topo-tela">
+                  <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M28 6 L10 22 L28 38" fill="none" stroke="#1F2A26" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <div class="avatar">M</div>
+                  <div class="nome">Marina</div>
+                </div>
+                <div id="area1" class="area">
+                  <div id="conv1" class="conv">
+                    <!-- o que já estava na conversa no quadro 0: a proposta antiga e a resposta dela -->
+                    <div id="pdf1" class="bal ele" style="top: 20px; display: flex; align-items: center; gap: 18px;">
+                      <svg viewBox="0 0 56 68" style="width: 56px; height: 68px;" aria-hidden="true"><path d="M6 4 H36 L52 20 V64 H6 Z M36 4 V20 H52" fill="#FFFBF3" stroke="#1E4A42" stroke-width="4" stroke-linejoin="round" /></svg>
+                      <span>proposta.pdf</span>
+                    </div>
+                    <!-- [CONTEÚDO] a frase do cliente, exata, copiada da conversa de verdade -->
+                    <div id="ela1" class="bal ela" style="top: 164px;">Amei a varanda. Mas <span id="ela-num" style="display:inline-block; white-space:nowrap;">R$ 4.380</span> por mês não cabe pra mim.</div>
+                    <div id="b1" class="bal ele" style="top: 420px;">Falei com o dono e com o banco.<svg class="tk" viewBox="0 0 46 28" aria-hidden="true"><path d="M3 15 l8 8 L28 5" /><path d="M18 19 l4 4 L43 5" /></svg></div>
+                    <div id="b2" class="bal ele" style="top: 612px;">Olha como ficou:<svg class="tk" viewBox="0 0 46 28" aria-hidden="true"><path d="M3 15 l8 8 L28 5" /><path d="M18 19 l4 4 L43 5" /></svg></div>
+                    <div id="anexo1" class="anexo" style="top: 748px;">
+                      <div class="cab"><b>Proposta nova</b><span>apto 82, com a varanda</span></div>
+                      <svg viewBox="0 0 680 520" aria-hidden="true">
+                        <g fill="none" stroke="#FFF6E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+                          <path d="M200 540 V60 H480 V540 M180 60 H500 M200 140 H480 M200 220 H480 M200 300 H480 M200 380 H480 M200 460 H480" />
+                          <path d="M240 318 h70 v46 h-70 Z M370 318 h70 v46 h-70 Z M240 398 h70 v46 h-70 Z M370 398 h70 v46 h-70 Z M240 478 h70 v46 h-70 Z M370 478 h70 v46 h-70 Z" />
+                          <rect x="240" y="78" width="70" height="46" /><rect x="370" y="78" width="70" height="46" />
+                          <rect x="370" y="158" width="70" height="46" /><rect x="240" y="238" width="70" height="46" /><rect x="370" y="238" width="70" height="46" />
+                          <path d="M170 214 H330 M180 214 V184 H320 V214 M210 184 V214 M240 184 V214 M270 184 V214 M300 184 V214" />
+                          <circle cx="580" cy="70" r="34" />
+                        </g>
+                        <rect x="182" y="186" width="136" height="26" fill="#D2552B" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div id="barra1" class="barra">
+                  <div class="campo"><span id="in1" style="position:absolute; left:34px;">Falei com o dono e com o banco.</span><span id="in2" style="position:absolute; left:34px;">Olha como ficou:</span></div>
+                  <div class="enviar"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M8 25 H40 M26 11 L40 25 L26 39" fill="none" stroke="#FFF6E8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+                </div>
+                <div id="tec1" class="teclado"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cena 2 [LÓGICA]: a câmera entra no anexo e ele vira a tela inteira. Primeiro o objeto, com o que o cliente
+             gostou marcado; depois a conta que derruba o motivo dele: o número velho riscado, o novo contando. -->
+        <div id="c2" class="cena">
+          <div id="c2-in" class="cena-in">
+            <div class="folha" data-layout-allow-overflow></div>
+            <div id="c2-tit" class="peca titulo" style="left: 170px; top: 380px; width: 780px; font-size: 120px; color: var(--escuro);">
+              <div class="linha">O apê da</div>
+              <div class="linha d">varanda</div>
+            </div>
+            <!-- [CONTEÚDO] o objeto desenhado: troque pelo do negócio (a cozinha da reforma, o quarto do hotel, o carro) -->
+            <div id="fach" class="peca" style="left: 90px; top: 560px; width: 900px; height: 1400px; transform-origin: 0% 0%;" data-layout-allow-overflow>
+              <svg class="fach" viewBox="0 0 900 1400" width="900" height="1400" aria-hidden="true">
+                <path class="corpo" d="M170 1420 V130 H730 V1420 Z" />
+                <path class="vidro" d="M240 800 h140 v100 h-140 Z M520 800 h140 v100 h-140 Z M240 960 h140 v100 h-140 Z M520 960 h140 v100 h-140 Z M240 1120 h140 v100 h-140 Z M520 1120 h140 v100 h-140 Z M240 1280 h140 v100 h-140 Z M520 1280 h140 v100 h-140 Z" />
+                <path class="vidro" d="M240 160 h140 v100 h-140 Z M520 160 h140 v100 h-140 Z M520 320 h140 v100 h-140 Z M240 480 h140 v100 h-140 Z M520 480 h140 v100 h-140 Z M240 640 h140 v100 h-140 Z M520 640 h140 v100 h-140 Z" />
+                <rect id="varanda-cheia" class="cheio" x="124" y="372" width="440" height="58" opacity="0" />
+                <path d="M170 1420 V130 H730 V1420" />
+                <path d="M140 130 H760 M220 130 V86 H420 V130" />
+                <path d="M170 290 H730 M170 450 H730 M170 610 H730 M170 770 H730 M170 930 H730 M170 1090 H730 M170 1250 H730" />
+                <path d="M240 800 h140 v100 h-140 Z M520 800 h140 v100 h-140 Z M240 960 h140 v100 h-140 Z M520 960 h140 v100 h-140 Z M240 1120 h140 v100 h-140 Z M520 1120 h140 v100 h-140 Z M240 1280 h140 v100 h-140 Z M520 1280 h140 v100 h-140 Z" />
+                <rect x="240" y="160" width="140" height="100" /><rect x="520" y="160" width="140" height="100" />
+                <rect x="520" y="320" width="140" height="100" />
+                <rect x="240" y="480" width="140" height="100" /><rect x="520" y="480" width="140" height="100" />
+                <rect x="240" y="640" width="140" height="100" /><rect x="520" y="640" width="140" height="100" />
+                <path d="M120 432 H570 M134 432 V368 H556 V432 M190 368 V432 M246 368 V432 M302 368 V432 M358 368 V432 M414 368 V432 M470 368 V432" />
+                <path d="M250 300 V364 M380 300 V364" />
+                <path d="M498 364 C470 330 470 300 500 280 C520 310 522 340 498 364 M498 364 C520 330 548 322 566 330 C560 352 530 364 498 364" />
+                <circle cx="800" cy="70" r="46" />
+                <path d="M800 4 V-10 M866 70 H880 M846 24 L856 14 M754 24 L744 14" />
+              </svg>
+            </div>
+            <div id="pino1" class="pino" style="left: 150px; top: 1010px;">varanda de 9 m²</div>
+            <div id="pino2" class="pino" style="left: 486px; top: 700px;">sol da manhã</div>
+            <div id="pino3" class="pino" style="left: 330px; top: 1150px;">2 quartos</div>
+
+            <!-- [CONTEÚDO] o que mudou na proposta, um por linha, com ícone de traço -->
+            <div id="l1" class="linha-conta" style="top: 650px;">
+              <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M8 38 L38 8 H64 V34 L34 64 Z" /><circle cx="51" cy="21" r="5" /></svg>
+              <span>O dono baixou R$ 22 mil</span>
+            </div>
+            <div id="l2" class="linha-conta" style="top: 750px;">
+              <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="14" width="56" height="50" rx="8" /><path d="M8 30 H64 M24 6 V20 M48 6 V20" /></svg>
+              <span>O banco deu 35 anos</span>
+            </div>
+            <div id="l3" class="linha-conta" style="top: 850px;">
+              <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="16" width="60" height="42" rx="8" /><path d="M6 30 H66 M16 46 H32" /></svg>
+              <span>Entrada em 6 vezes</span>
+            </div>
+            <div id="c2-velho">parcela: <span id="velho">R$ 4.380</span></div>
+            <div id="faixa" class="peca" style="left: 126px; top: 1052px; width: 640px; height: 150px; border-radius: 22px; background: rgba(210,85,43,0.16);"></div>
+            <div id="c2-novo">R$ 4.380</div>
+            <div id="carimbo" data-layout-allow-overlap data-layout-allow-safe-zone><div>PROPOSTA</div><div>NOVA</div></div>
+          </div>
+        </div>
+
+        <!-- Cena 3 [LÓGICA]: de volta à conversa, outro enquadramento. O objeto do fecho (a chave com o dia) chega com
+             peso no topo; a última mensagem pede só uma resposta; o cliente começa a digitar. -->
+        <div id="c3" class="cena">
+          <div id="c3-in" class="cena-in">
+            <div class="palco" data-layout-allow-overflow><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#rabisco)" stroke="#FFF6E8" /></svg></div>
+            <div id="fone3" class="fone" style="top: 600px;" data-layout-allow-overflow>
+              <div class="tela">
+                <svg class="papel-tela" aria-hidden="true"><rect width="100%" height="100%" fill="var(--chat)" /><rect width="100%" height="100%" fill="url(#rabisco)" stroke="var(--rabisco)" /></svg>
+                <div class="topo-tela">
+                  <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M28 6 L10 22 L28 38" fill="none" stroke="#1F2A26" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <div class="avatar">M</div>
+                  <div class="nome">Marina</div>
+                </div>
+                <div id="area3" class="area">
+                  <div id="conv3" class="conv">
+                    <!-- [CONTEÚDO] o anexo já mandado, em uma linha: o objeto e o número novo, sem quebra -->
+                    <div id="mini3" class="bal ele" style="top: 10px; display: flex; align-items: center; gap: 20px; padding: 15px 26px 15px 15px; white-space: nowrap;">
+                      <svg viewBox="0 0 150 150" style="width: 96px; height: 96px; border-radius: 18px; background: #1E4A42; flex: 0 0 96px;" aria-hidden="true">
+                        <g fill="none" stroke="#FFF6E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 160 V30 H120 V160 M30 70 H120 M30 110 H120" /><path d="M22 104 H80 M26 104 V88 H76 V104" /></g>
+                        <rect x="28" y="90" width="46" height="12" fill="#D2552B" />
+                      </svg>
+                      <div><div style="font-size: 40px; line-height: 1.1;">Proposta nova</div><div style="font-family: var(--fonte-titulo); font-weight: 800; font-size: 48px; line-height: 1.1; color: #B7441D;">R$ 3.190/mês</div></div>
+                    </div>
+                    <div id="b3" class="bal ele" style="top: 150px; font-size: 46px;">Separei sábado às 10h pra você ver de novo.<svg class="tk" viewBox="0 0 46 28" aria-hidden="true"><path d="M3 15 l8 8 L28 5" /><path d="M18 19 l4 4 L43 5" /></svg></div>
+                    <div id="b4" class="bal ele" style="top: 385px;">O horário serve?<svg class="tk" viewBox="0 0 46 28" aria-hidden="true"><path d="M3 15 l8 8 L28 5" /><path d="M18 19 l4 4 L43 5" /></svg></div>
+                    <div id="pontos3" class="pontos" style="left: 30px; top: 515px;"><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+                <!-- [LÓGICA] o campo e o teclado ficam abertos: a metade de baixo é o telefone em uso, não papel liso.
+                     O texto do campo pode ficar sob os botões da rede: ele volta logo em seguida como balão. -->
+                <div id="barra3" class="barra">
+                  <div class="campo"><span id="in3" style="position:absolute; left:34px;" data-layout-allow-safe-zone>O horário serve?</span></div>
+                  <div class="enviar"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M8 25 H40 M26 11 L40 25 L26 39" fill="none" stroke="#FFF6E8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+                </div>
+                <div id="tec3" class="teclado"></div>
+              </div>
+            </div>
+            <!-- [CONTEÚDO] o objeto do fecho: a chave do apartamento com a etiqueta do dia da visita -->
+            <div id="chave" class="peca" style="left: 400px; top: 366px; width: 300px; height: 640px; transform-origin: 50% 8%;" data-layout-allow-overflow>
+              <svg class="chave-in" viewBox="0 0 300 640" width="300" height="640" aria-hidden="true">
+                <circle cx="150" cy="60" r="48" fill="none" />
+                <circle cx="150" cy="210" r="96" fill="#A9B4B1" />
+                <circle cx="150" cy="190" r="26" fill="#1E4A42" />
+                <rect x="128" y="300" width="44" height="300" rx="10" fill="#A9B4B1" />
+                <path d="M172 450 H224 V486 H192 V520 H226 V566 H172" fill="#A9B4B1" />
+                <path d="M110 150 C130 130 170 130 190 150" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" />
+              </svg>
+            </div>
+            <div id="etiqueta" data-layout-allow-overlap><div>sáb</div><div>10h</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div id="luzes" class="camada"></div>
+
+  <!-- sons:inicio -->
+  <audio id="som-01" src="assets/sons/trilha-112-pulso.wav" data-start="0.000" data-duration="16.900" data-track-index="40" data-volume="0.2"></audio>
+  <audio id="som-02" src="assets/sons/estalo-1.wav" data-start="0.628" data-duration="0.160" data-track-index="41" data-volume="0.4"></audio>
+  <audio id="som-03" src="assets/sons/digitacao-1-0_7.wav" data-start="1.070" data-duration="0.700" data-track-index="42" data-volume="0.38"></audio>
+  <audio id="som-04" src="assets/sons/mensagem-1.wav" data-start="1.918" data-duration="0.180" data-track-index="43" data-volume="0.34"></audio>
+  <audio id="som-05" src="assets/sons/digitacao-2-0_4.wav" data-start="2.140" data-duration="0.421" data-track-index="44" data-volume="0.38"></audio>
+  <audio id="som-06" src="assets/sons/mensagem-2.wav" data-start="2.718" data-duration="0.189" data-track-index="45" data-volume="0.34"></audio>
+  <audio id="som-07" src="assets/sons/sopro-curto-1.wav" data-start="2.840" data-duration="0.300" data-track-index="46" data-volume="0.3"></audio>
+  <audio id="som-08" src="assets/sons/papel-1.wav" data-start="3.217" data-duration="0.313" data-track-index="47" data-volume="0.3"></audio>
+  <audio id="som-09" src="assets/sons/notificacao-1.wav" data-start="3.297" data-duration="0.900" data-track-index="48" data-volume="0.32"></audio>
+  <audio id="som-10" src="assets/sons/check-1.wav" data-start="3.768" data-duration="0.320" data-track-index="49" data-volume="0.3"></audio>
+  <audio id="som-11" src="assets/sons/sopro-1.wav" data-start="4.027" data-duration="0.656" data-track-index="50" data-volume="0.35"></audio>
+  <audio id="som-12" src="assets/sons/papel-2.wav" data-start="4.448" data-duration="0.253" data-track-index="51" data-volume="0.3"></audio>
+  <audio id="som-13" src="assets/sons/brilho-1.wav" data-start="4.914" data-duration="1.100" data-track-index="52" data-volume="0.26"></audio>
+  <audio id="som-14" src="assets/sons/toque-1.wav" data-start="5.757" data-duration="0.300" data-track-index="53" data-volume="0.45"></audio>
+  <audio id="som-15" src="assets/sons/toque-2.wav" data-start="6.297" data-duration="0.316" data-track-index="54" data-volume="0.45"></audio>
+  <audio id="som-16" src="assets/sons/toque-3.wav" data-start="6.828" data-duration="0.289" data-track-index="55" data-volume="0.45"></audio>
+  <audio id="som-17" src="assets/sons/sopro-curto-2.wav" data-start="7.038" data-duration="0.358" data-track-index="56" data-volume="0.3"></audio>
+  <audio id="som-18" src="assets/sons/estalo-2.wav" data-start="7.588" data-duration="0.168" data-track-index="57" data-volume="0.4"></audio>
+  <audio id="som-19" src="assets/sons/estalo-3.wav" data-start="8.128" data-duration="0.154" data-track-index="58" data-volume="0.4"></audio>
+  <audio id="som-20" src="assets/sons/estalo-4.wav" data-start="8.658" data-duration="0.161" data-track-index="59" data-volume="0.4"></audio>
+  <audio id="som-21" src="assets/sons/batida-1.wav" data-start="9.296" data-duration="1.000" data-track-index="60" data-volume="0.5"></audio>
+  <audio id="som-22" src="assets/sons/picote-1.wav" data-start="9.650" data-duration="0.600" data-track-index="61" data-volume="0.24"></audio>
+  <audio id="som-23" src="assets/sons/tique-1.wav" data-start="9.990" data-duration="0.035" data-track-index="62" data-volume="0.28"></audio>
+  <audio id="som-24" src="assets/sons/tique-2.wav" data-start="10.240" data-duration="0.037" data-track-index="63" data-volume="0.28"></audio>
+  <audio id="som-25" src="assets/sons/tique-3.wav" data-start="10.490" data-duration="0.034" data-track-index="64" data-volume="0.28"></audio>
+  <audio id="som-26" src="assets/sons/carimbo-1.wav" data-start="10.847" data-duration="0.420" data-track-index="65" data-volume="0.5"></audio>
+  <audio id="som-27" src="assets/sons/chicote-1.wav" data-start="11.418" data-duration="0.360" data-track-index="66" data-volume="0.38"></audio>
+  <audio id="som-28" src="assets/sons/mensagem-3.wav" data-start="11.838" data-duration="0.173" data-track-index="67" data-volume="0.34"></audio>
+  <audio id="som-29" src="assets/sons/janela-1.wav" data-start="12.081" data-duration="0.452" data-track-index="68" data-volume="0.34"></audio>
+  <audio id="som-30" src="assets/sons/toque-4.wav" data-start="12.908" data-duration="0.303" data-track-index="69" data-volume="0.45"></audio>
+  <audio id="som-31" src="assets/sons/mensagem-4.wav" data-start="13.438" data-duration="0.182" data-track-index="70" data-volume="0.34"></audio>
+  <audio id="som-32" src="assets/sons/check-2.wav" data-start="13.845" data-duration="0.337" data-track-index="71" data-volume="0.3"></audio>
+  <audio id="som-33" src="assets/sons/digitacao-3-0_5.wav" data-start="14.460" data-duration="0.481" data-track-index="72" data-volume="0.38"></audio>
+  <audio id="som-34" src="assets/sons/sino-1.wav" data-start="15.040" data-duration="1.400" data-track-index="73" data-volume="0.24"></audio>
+  <!-- sons:fim -->
+</div>
+
+<script>
+// [LÓGICA] Grade da trilha a 112 bpm: batida de 0,536 s. Cada acontecimento grande cai numa batida (ou meia); entre
+// eles, a câmera anda. Mudou um tempo aqui, a prancha e os sons acompanham.
+const T = { circ: 0.54, dig1: 1.07, env1: 1.88, dig2: 2.14, env2: 2.68, fecha: 3.0, anexo: 3.3, visto1: 3.85, empurra: 4.0,
+            troca1: 4.29, desenha: 4.45, tit2: 4.55, varanda: 5.09, pin1: 5.62, pin2: 6.16, pin3: 6.69, sobe: 7.23,
+            l1: 7.5, l2: 8.04, l3: 8.57, velho: 9.11, risca: 9.65, conta: 9.9, carimbo: 10.72, brilho: 11.06,
+            troca2: 11.47, chave: 11.55, dig3: 12.5, b4: 13.5, visto2: 13.95, pontos: 14.46, fecho: 15.0, balanca: 15.55, fim: 16.9 };
+
+const CENAS = [
+  { nome: "Conversa: a frase dela, a resposta dele e a proposta chegando", ini: 0, fim: 4.29 },
+  { nome: "A proposta aberta: o apê, o que ela gostou e a conta nova", ini: 4.29, fim: 11.47 },
+  { nome: "Fecho: a chave com o dia e ela digitando", ini: 11.47, fim: 16.9 }
+];
+
+const SONS = [
+  { som: "trilha", bpm: 112, clima: "pulso", quebras: ["carimbo"] },
+  { som: "estalo", em: "circ + 0.1" },
+  { som: "digitacao", em: "dig1", dur: 0.7 },
+  { som: "mensagem", em: "env1 + 0.05" },
+  { som: "digitacao", em: "dig2", dur: 0.4 },
+  { som: "mensagem", em: "env2 + 0.05" },
+  { som: "sopro-curto", em: "fecha" },
+  { som: "papel", em: "anexo" },
+  { som: "notificacao", em: "anexo + 0.12" },
+  { som: "check", em: "visto1" },
+  { som: "sopro", em: "troca1 + 0.1" },
+  { som: "papel", em: "tit2" },
+  { som: "brilho", em: "varanda" },
+  { som: "toque", em: "pin1 + 0.15" },
+  { som: "toque", em: "pin2 + 0.15" },
+  { som: "toque", em: "pin3 + 0.15" },
+  { som: "sopro-curto", em: "sobe" },
+  { som: "estalo", em: "l1 + 0.1" },
+  { som: "estalo", em: "l2 + 0.1" },
+  { som: "estalo", em: "l3 + 0.1" },
+  { som: "batida", em: "velho + 0.2" },
+  { som: "picote", em: "risca" },
+  { som: "tique", em: "conta + 0.1" },
+  { som: "tique", em: "conta + 0.35" },
+  { som: "tique", em: "conta + 0.6" },
+  { som: "carimbo", em: "carimbo + 0.14" },
+  { som: "chicote", em: "troca2 + 0.1" },
+  { som: "janela", em: "chave" },
+  { som: "toque", em: "chave + 0.55" },
+  { som: "digitacao", em: "dig3", dur: 0.7 },
+  { som: "mensagem", em: "b4 + 0.05" },
+  { som: "check", em: "visto2" },
+  { som: "digitacao", em: "pontos", dur: 0.5 },
+  { som: "sino", em: "fecho + 0.1" }
+];
+
+document.fonts.ready.then(function () {
+  // [CONTEÚDO] o teclado do telefone, montado por código (4 fileiras de teclas sem letra).
+  function teclado(id) {
+  var tec = document.getElementById(id), teclas = [];
+  [[10, 0], [9, 38], [9, 38], [5, 0]].forEach(function (f, li) {
+    var n = f[0], larg = li === 3 ? 0 : (768 - 24 - (n - 1) * 12 - f[1] * 2) / n;
+    for (var i = 0; i < n; i++) {
+      var k = document.createElement("div"); k.className = "tecla";
+      var w = li === 3 ? [110, 110, 300, 110, 110][i] : larg;
+      var x = li === 3 ? [12, 134, 256, 568, 690][i] - (i > 2 ? 54 : 0) : 12 + f[1] + i * (larg + 12);
+      k.style.cssText = "left:" + x + "px;top:" + (26 + li * 118) + "px;width:" + w + "px;";
+      tec.appendChild(k); teclas.push(k);
+    }
+  });
+  return teclas;
+  }
+  var teclas1 = teclado("tec1"), teclas3 = teclado("tec3");
+
+  var S = Estudio.iniciar({ fps: 30 });
+  var tl = S.tl;
+  S.cenas(["#c1", "#c2", "#c3"]);
+  S.esconder(["#in1", "#in2", "#b1", "#b2", "#anexo1", "#c2-tit", "#pino1", "#pino2", "#pino3", "#l1", "#l2", "#l3",
+              "#c2-velho", "#c2-novo", "#carimbo", "#in3", "#b4", "#pontos3", "#chave", "#etiqueta"]);
+
+  S.tremor(0, T.fim, 0.4);
+  S.grao(0, T.fim, 0.05);
+
+  // ---------------------------------------------------------------- Cena 1
+  // [LÓGICA] quadro 0: título, frase dela e teclado aberto já estão lá (é a miniatura). Logo, o motivo ganha o círculo.
+  S.deriva("#c1-in", 0, T.troca1 + 0.3, { de: 1.0, escala: 1.04, y: -10 });
+  // [LÓGICA] a câmera vai até a frase dela e volta: o primeiro acontecimento grande, antes de digitar.
+  S.empurrao(T.circ - 0.1, { escala: 1.06, origem: "25% 58%", volta: T.dig1 + 0.25 });
+  S.circular("#ela-num", T.circ);
+  S.pulso("#ela-num", T.circ + 0.3, { escala: 1.12 });
+
+  // [LÓGICA] digitar no campo, com as teclas piscando a cada letra; enviar: o campo esvazia, o balão chega e a
+  // conversa sobe com peso. É o acontecimento grande da conversa: cada mensagem empurra a anterior.
+  function digitar(sel, t, passo, teclas) {
+    var letras = S.entra(sel, t, "maquina", { passo: passo });
+    letras.forEach(function (_, i) {
+      var k = teclas[(i * 7 + 3) % teclas.length];
+      tl.fromTo(k, { backgroundColor: "#FFFFFF", y: 4 }, { backgroundColor: "#F7F2EA", y: 0, duration: 0.14, ease: "power1.out", immediateRender: false }, t + i * passo);
+    });
+  }
+  function enviar(campo, balao, t, sobe, barra, conv) {
+    tl.set(campo, { opacity: 0 }, t);
+    tl.fromTo(barra + " .enviar", { scale: 1 }, { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t - 0.06);
+    S.chega(balao, t, { de: { y: 90, x: 40, scale: 0.8 } });
+    S.salta(conv, t, { y: sobe }, { dur: 0.45 });
+  }
+  digitar("#in1", T.dig1, 0.022, teclas1);
+  enviar("#in1", "#b1", T.env1, -180, "#barra1", "#conv1");
+  digitar("#in2", T.dig2, 0.026, teclas1);
+  enviar("#in2", "#b2", T.env2, -306, "#barra1", "#conv1");
+
+  // [LÓGICA] o teclado fecha e a área da conversa cresce: o anexo chega grande, a peça principal da cena.
+  tl.to("#tec1", { y: 800, duration: 0.38, ease: "acab-acelera" }, T.fecha);
+  tl.to("#barra1", { y: 640, duration: 0.42, ease: "acab-peso" }, T.fecha);
+  tl.to("#area1", { height: 1074, duration: 0.42, ease: "acab-peso" }, T.fecha);
+  S.chega("#anexo1", T.anexo, { de: { y: 160, scale: 0.7 }, dur: 0.48 });
+  S.salta("#conv1", T.anexo, { y: -584 }, { dur: 0.5 });
+  tl.to("#pdf1", { opacity: 0, duration: 0.12 }, T.env2 + 0.3);
+  tl.to(["#ela1", "#b1"], { opacity: 0, duration: 0.12 }, T.anexo + 0.4);
+  tl.to("#b1 .tk path, #b2 .tk path", { stroke: "#2F8FD0", duration: 0.12 }, T.visto1);
+  S.empurrao(T.empurra, { escala: 1.07, origem: "25% 58%", volta: T.troca1 + 0.4 });
+
+  // ---------------------------------------------------------------- Cena 2
+  S.troca("#c1", "#c2", T.troca1, "chicote");
+  S.deriva("#c2-in", T.troca1, T.troca2 + 0.3, { de: 1.03, escala: 1.0, y: -16, giro: -0.6 });
+  // [LÓGICA] o objeto se desenha; o que o cliente gostou acende; cada detalhe pousa preso ao desenho.
+  // [LÓGICA] a cena entra já com o título e a silhueta do objeto (nunca começa só com o fundo); o traço vem por cima.
+  S.desenha("#fach svg", T.desenha, { dur: 0.7, passo: 0.035 });
+  S.entra("#c2-tit", T.troca1 + 0.05, "palavra");
+  tl.to("#varanda-cheia", { opacity: 0.9, duration: 0.25, ease: "power2.out" }, T.varanda);
+  S.anel(T.varanda + 0.05, [430, 960], { tam: 320 });
+  S.chega("#pino1", T.pin1, { de: { y: 40, scale: 0.6 } });
+  S.chega("#pino2", T.pin2, { de: { y: 40, scale: 0.6 } });
+  S.chega("#pino3", T.pin3, { de: { y: 40, scale: 0.6 } });
+
+  // [LÓGICA] o objeto encolhe para o topo (o terço de cima nunca fica vazio) e a conta entra, linha a linha.
+  S.sai(["#pino1", "#pino2", "#pino3"], T.sobe);
+  S.salta("#fach", T.sobe, { x: 67, y: 600, scale: 0.85 }, { dur: 0.55 });
+  S.chega("#l1", T.l1, { de: { x: -140, scale: 0.94 } });
+  S.chega("#l2", T.l2, { de: { x: -140, scale: 0.94 } });
+  S.chega("#l3", T.l3, { de: { x: -140, scale: 0.94 } });
+  [T.l1, T.l2, T.l3].forEach(function (t) { S.impacto(t + 0.3, 0.9); });
+
+  // [LÓGICA] o motivo do cliente (o número velho) bate grande, é riscado, e o número novo conta até o valor.
+  S.chega("#c2-velho", T.velho, { de: { y: -40, scale: 1.2 } });
+  S.impacto(T.velho + 0.3, 0.5);
+  S.risca("#velho", T.risca, { grossura: 10 });
+  S.barra("#faixa", T.conta - 0.1, { dur: 0.45 });
+  S.conta("#c2-novo", T.conta, { de: 4380, ate: 3190, dur: 0.8, prefixo: "R$ " });
+  S.mostrar("#carimbo", T.carimbo);
+  tl.fromTo("#carimbo", { scale: 1.8, rotation: -16 }, { scale: 1, rotation: -9, duration: 0.18, ease: "acab-desacelera", immediateRender: false }, T.carimbo);
+  S.impacto(T.carimbo + 0.16, 0.8);
+  S.brilho("#c2-novo", T.brilho);
+
+  // ---------------------------------------------------------------- Cena 3
+  S.troca("#c2", "#c3", T.troca2, "empurra");
+  S.deriva("#c3-in", T.troca2, T.fim, { de: 1.03, escala: 1.0, y: 10 });
+  // [LÓGICA] o objeto do fecho chega jogado, em arco, e balança preso no topo: o dia da visita é o texto grande.
+  S.mostrar("#chave", T.chave);
+  S.arco("#chave", T.chave, 0.55, { x: 460, y: -420, s: 0.5, r: -30 }, { x: 0, y: 0, s: 0.78, r: -84 }, { altura: 60 });
+  S.mostrar("#etiqueta", T.chave + 0.06);
+  S.arco("#etiqueta", T.chave + 0.06, 0.55, { x: 520, y: -300, s: 0.6, r: 30 }, { x: 0, y: 0, s: 1, r: -8 }, { altura: 40 });
+  S.impacto(T.chave + 0.6, 0.6);
+  S.anel(T.chave + 0.64, "#etiqueta", { tam: 360 });
+  // [LÓGICA] ele digita a pergunta curta e envia: a conversa sobe, o anexo sai por cima.
+  digitar("#in3", T.dig3, 0.045, teclas3);
+  // [LÓGICA] enquanto ele digita, a câmera desce até o campo e o dia pulsa: a pergunta é sobre ele.
+  S.empurrao(T.dig3, { escala: 1.06, origem: "40% 78%", volta: T.b4 + 0.2 });
+  S.pulso("#etiqueta", T.dig3 + 0.54, { escala: 1.12 });
+  enviar("#in3", "#b4", T.b4, -170, "#barra3", "#conv3");
+  // [LÓGICA] o que sobe para fora da conversa some (senão fica escondido atrás do topo da tela).
+  tl.to("#mini3", { opacity: 0, duration: 0.15 }, T.b4 + 0.25);
+  tl.to("#b3 .tk path, #b4 .tk path", { stroke: "#2F8FD0", duration: 0.12 }, T.visto2);
+  // [LÓGICA] o último acontecimento é do cliente: ele começa a digitar. Os pontos pulam até o último quadro.
+  S.chega("#pontos3", T.pontos, { de: { y: 50, x: -30, scale: 0.7 } });
+  S.empurrao(T.pontos, { escala: 1.06, origem: "25% 58%", volta: T.balanca });
+  S.impacto(T.pontos + 0.12, 0.3);
+  var pts = document.querySelectorAll("#pontos3 i");
+  for (var j = 0; j < 3; j++) {
+    tl.fromTo(pts[j], { y: 0 }, { y: -14, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: Math.floor((T.fim - T.pontos - 0.3) / 0.2) - 1, immediateRender: false }, T.pontos + 0.3 + j * 0.12);
+  }
+  S.salta("#etiqueta", T.fecho, { scale: 1.1, rotation: -2 }, { dur: 0.4 });
+  S.salta("#etiqueta", T.fecho + 0.4, { scale: 1, rotation: -8 }, { dur: 0.45 });
+  S.salta("#chave", T.balanca, { rotation: -78 }, { dur: 0.6 });
+  S.salta("#chave", T.balanca + 0.6, { rotation: -87 }, { dur: 0.7 });
+
+  S.fim();
+});
+</script>
+</body>
+</html>
